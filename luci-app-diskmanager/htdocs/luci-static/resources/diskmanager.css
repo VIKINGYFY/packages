@@ -36,49 +36,8 @@ table.mdm-partitions {
 	padding: .4rem .55rem;
 }
 
-.mdm-partitions thead .th {
-	position: static;
-}
-
-.mdm-partitions .mdm-size {
-	text-align: end;
-	white-space: nowrap;
-}
-
-.mdm-device {
-	display: flex;
-	align-items: center;
-	gap: .35rem;
-	margin: 0;
-	white-space: nowrap;
-}
-
-.mdm-partitions tr:has(input:checked) > td {
-	background: color-mix(in srgb, currentColor 7%, transparent);
-}
-
 .mdm-field[hidden] {
 	display: none;
-}
-
-.mdm-layout {
-	display: flex;
-	gap: 2px;
-	min-width: 0;
-	height: 1.5rem;
-}
-
-.mdm-segment {
-	--mdm-segment: #7c8791;
-	flex-basis: 0;
-	min-width: 4px;
-	padding: 0;
-	border: 0;
-	border-radius: 2px;
-}
-
-.mdm-segment:not(:disabled) {
-	cursor: pointer;
 }
 
 .mdm-log {

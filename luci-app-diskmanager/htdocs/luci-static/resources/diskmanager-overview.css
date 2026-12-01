@@ -1,0 +1,360 @@
+/* Copyright 2025-2026 Rafał Wabik (IceG). SPDX-License-Identifier: MIT */
+
+.mdm-overview {
+	--partition-edge: #d0d4d8;
+	--partition-red-text: #ad2639;
+	--partition-green-text: #236939;
+	--partition-yellow-text: #795705;
+	--partition-blue-text: #2456a2;
+	--partition-black-text: #252a31;
+	--partition-cyan-text: #096d76;
+}
+
+:root[data-darkmode="true"] .mdm-overview {
+	--partition-edge: #555b62;
+	--partition-red-text: #ff919c;
+	--partition-green-text: #8edba3;
+	--partition-yellow-text: #f3cf55;
+	--partition-blue-text: #8abaff;
+	--partition-black-text: #d1d6de;
+	--partition-cyan-text: #77dce5;
+}
+
+.mdm-overview .controls {
+	display: grid;
+	grid-template-columns: 1fr 1fr 2fr;
+	gap: .5em .75em;
+	margin: .5em 0 1em;
+}
+
+.mdm-overview .controls > div {
+	min-width: 0;
+}
+
+.mdm-overview .controls > div:first-child {
+	grid-column: 1 / -1;
+}
+
+.mdm-overview .control-group {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .375em;
+}
+
+.mdm-overview .controls > div:first-child > .control-group,
+.mdm-overview .controls > div:last-child > .control-group {
+	max-inline-size: none;
+}
+
+.mdm-overview #mdm-disk {
+	flex: 0 1 auto;
+	width: auto;
+	min-inline-size: min(17.5rem, 100%);
+}
+
+.mdm-overview .mount-status {
+	margin: 1.5em 0;
+	font-size: .9em;
+}
+
+.mdm-overview .mount-status span {
+	text-transform: uppercase;
+}
+
+.mdm-overview .mount-status .mounted {
+	color: var(--success-text, #15803d);
+}
+
+.mdm-overview .selection-info:not([hidden]) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5em;
+}
+
+.mdm-overview .partition-layout-section {
+	margin: 0 0 1.5rem;
+	min-width: 0;
+}
+
+.mdm-overview .ifacebox {
+	display: flex;
+	flex-direction: column;
+	inline-size: 100%;
+	max-inline-size: 100%;
+	min-inline-size: 0;
+	margin: 0;
+	box-sizing: border-box;
+	border: 1px solid var(--line, var(--partition-edge));
+	border-radius: .5rem;
+	overflow: hidden;
+}
+
+.mdm-overview .ifacebox-head {
+	padding: .55rem .75rem;
+	text-align: center;
+	font-weight: bold;
+	border-bottom: 1px solid var(--line, var(--partition-edge));
+	background: var(--s3, #ebedef);
+}
+
+.mdm-overview .ifacebox-body {
+	min-inline-size: 0;
+	padding: 1.4rem .625rem 1.75rem;
+	background: var(--s2, #fff);
+}
+
+.mdm-overview .partition-bar {
+	display: flex;
+	gap: 1px;
+	inline-size: 100%;
+	min-inline-size: 0;
+	block-size: 2.25rem;
+	padding: .1875rem;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: thin;
+	border: 1px solid var(--partition-edge);
+	border-radius: .25rem;
+	box-sizing: border-box;
+}
+
+.mdm-overview [data-category="protected"] {
+	--partition-fill: #b6293d;
+	--partition-label-color: var(--partition-red-text);
+}
+
+.mdm-overview [data-category="filesystem"] {
+	--partition-fill: #26713d;
+	--partition-label-color: var(--partition-green-text);
+}
+
+.mdm-overview [data-category="unallocated"] {
+	--partition-fill: #e6ba36;
+	--partition-label-color: var(--partition-yellow-text);
+}
+
+.mdm-overview [data-category="other"] {
+	--partition-fill: #265caa;
+	--partition-label-color: var(--partition-blue-text);
+}
+
+.mdm-overview [data-category="system"] {
+	--partition-fill: #272b32;
+	--partition-label-color: var(--partition-black-text);
+}
+
+.mdm-overview [data-category="swap"] {
+	--partition-fill: #087682;
+	--partition-label-color: var(--partition-cyan-text);
+}
+
+.mdm-overview button.partition-segment {
+	flex: var(--partition-weight) 0 0;
+	min-inline-size: clamp(.4rem, 1.5vw, .8rem);
+	min-block-size: 0;
+	padding: 0;
+	border: 1px solid var(--partition-edge);
+	border-radius: .2rem;
+	overflow: hidden;
+	background: var(--partition-fill);
+	opacity: 1;
+	cursor: pointer;
+}
+
+.mdm-overview button.partition-segment[aria-expanded="true"],
+.mdm-overview button.partition-segment:focus-visible {
+	outline: 2px solid white;
+	outline-offset: -3px;
+	box-shadow: inset 0 0 0 3px #242831;
+}
+
+.mdm-overview .partition-detail {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: .625rem;
+	min-block-size: 3rem;
+	margin-block-start: .5rem;
+	padding: .35rem .625rem;
+	box-sizing: border-box;
+	border: 1px solid var(--partition-edge);
+	border-inline-start: .25rem solid var(--partition-fill);
+	border-radius: .25rem;
+	background: color-mix(in srgb, var(--partition-fill) 7%, var(--s2, white));
+}
+
+.mdm-overview .partition-detail-label {
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.mdm-overview .partition-detail-label > strong {
+	color: var(--partition-label-color);
+}
+
+.mdm-overview .partition-detail-size {
+	white-space: nowrap;
+}
+
+.mdm-overview .partition-legend {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: .35em 1em;
+	margin: 1rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-weight: bold;
+	font-size: .9em;
+}
+
+.mdm-overview .partition-legend li {
+	display: inline-flex;
+	align-items: center;
+	gap: .35em;
+	color: var(--partition-label-color);
+}
+
+.mdm-overview .partition-legend li::before {
+	inline-size: .8em;
+	block-size: .8em;
+	box-sizing: border-box;
+	border: 1px solid var(--partition-edge);
+	border-radius: .15em;
+	background: var(--partition-fill);
+	content: "";
+}
+
+.mdm-overview .partition-label {
+	color: var(--partition-label-color);
+	font-weight: 600;
+}
+
+.mdm-overview .partition-table {
+	width: 100%;
+	table-layout: auto;
+	border-collapse: collapse;
+	border: 1px solid var(--line, var(--partition-edge));
+	font-size: 12px;
+}
+
+.mdm-overview .partition-table :is(th, td) {
+	box-sizing: border-box;
+	padding: .5rem .625rem;
+	border-block-end: 1px solid var(--line, var(--partition-edge));
+	text-align: start;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.mdm-overview .partition-table th {
+	background: var(--s1, #edf0f2);
+}
+
+.mdm-overview .partition-table th:first-child {
+	width: 20%;
+}
+
+.mdm-overview .partition-table th:nth-child(3) {
+	width: 21%;
+}
+
+.mdm-overview .partition-table th:nth-child(4) {
+	width: 13%;
+}
+
+.mdm-overview .partition-table th:nth-child(n+5) {
+	width: 1%;
+}
+
+.mdm-overview .partition-table :is(th, td):nth-child(n+5) {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	overflow-wrap: normal;
+}
+
+.mdm-overview .partition-choice {
+	display: inline-flex;
+	align-items: center;
+	gap: .4em;
+	margin: 0;
+	max-width: 100%;
+}
+
+.mdm-overview .partition-choice > input {
+	flex: none;
+}
+
+.mdm-overview .partition-choice > span {
+	min-width: 0;
+}
+
+.mdm-overview .partition-lock {
+	display: inline-block;
+	position: relative;
+	inline-size: .8em;
+	block-size: .9em;
+	vertical-align: baseline;
+}
+
+.mdm-overview .partition-lock::before,
+.mdm-overview .partition-lock::after {
+	position: absolute;
+	box-sizing: border-box;
+	content: "";
+}
+
+.mdm-overview .partition-lock::before {
+	inset-inline-end: .18em;
+	inset-block-start: 0;
+	inline-size: .44em;
+	block-size: .55em;
+	border: 1px solid currentColor;
+	border-radius: 50% 50% 0 0;
+}
+
+.mdm-overview .partition-lock::after {
+	inset-inline-end: 0;
+	inset-block-end: 0;
+	inline-size: .8em;
+	block-size: .5em;
+	border-radius: .1em;
+	background-color: currentColor;
+}
+
+.mdm-overview .partition-table tr:has(input:checked) > td {
+	background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+@media (max-width: 840px) {
+	.mdm-overview .controls {
+		grid-template-columns: 1fr 1fr;
+	}
+	.mdm-overview .controls > div:last-child {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 550px) {
+	.mdm-overview #mdm-disk {
+		flex: 1 1 9em;
+		min-inline-size: 0;
+	}
+	.mdm-overview .control-group .btn {
+		flex-grow: 1;
+	}
+	.mdm-overview .partition-table :is(th, td) {
+		padding-inline: .25rem;
+	}
+}
+
+@media (max-width: 380px) {
+	.mdm-overview .partition-table :is(th, td) {
+		padding-inline: .16rem;
+	}
+}

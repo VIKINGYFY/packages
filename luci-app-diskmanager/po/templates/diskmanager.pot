@@ -1,12 +1,36 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:515
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:620
 msgid "%s · Current %s · Maximum %s"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:17
+#: luci-app-diskmanager/htdocs/luci-static/resources/preload/diskmanager-warning.js:40
+msgid ""
+"%s: A protected partition was formatted on this disk. Formatting takes "
+"effect immediately. Verify the changes before rebooting."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/preload/diskmanager-warning.js:39
+msgid ""
+"%s: Partition changes will take effect after reboot. Verify the new "
+"partition table before rebooting. An incorrect layout can brick the device."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:119
+msgid "A selected partition is mounted or in use."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:115
+msgid "A selected partition is used by the system or is read-only."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:24
 msgid "ATA/SATA Drivers"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:204
+msgid "Actions on partitions"
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:26
@@ -14,10 +38,26 @@ msgstr ""
 msgid "Airflow Temperature"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:200
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:202
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:135
+msgid "All four MBR primary partition slots are in use."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:126
+msgid "An extended partition cannot hold a filesystem."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:95
+msgid "An unselected partition is between the selected partitions."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:198
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:204
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:206
 msgid "Attribute"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:322
+msgid "Available"
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:62
@@ -41,7 +81,7 @@ msgstr ""
 msgid "Calibration Retry Count"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:74
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:78
 msgid "Cancel"
 msgstr ""
 
@@ -49,15 +89,19 @@ msgstr ""
 msgid "Capacity"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:72
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:82
 msgid "Clear"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:180
+msgid "Clear selection"
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:179
 msgid "Close"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:76
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:86
 #: luci-app-diskmanager/root/usr/share/luci/menu.d/luci-app-diskmanager.json:14
 msgid "Configuration"
 msgstr ""
@@ -67,20 +111,20 @@ msgstr ""
 msgid "Controller Busy Time"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:428
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:534
 msgid "Could not start the disk operation."
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:209
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:480
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:205
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:583
 msgid "Create"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:480
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:583
 msgid "Create Partition"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:485
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:588
 msgid "Creating partition..."
 msgstr ""
 
@@ -107,16 +151,16 @@ msgstr ""
 msgid "Data Units Written"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:211
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:504
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:207
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:610
 msgid "Delete"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:502
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:606
 msgid "Delete Partition"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:505
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:611
 msgid "Deleting partition..."
 msgstr ""
 
@@ -124,36 +168,48 @@ msgstr ""
 msgid "Device Model"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:197
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:201
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:185
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:193
 msgid "Disk"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:219
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:218
 #: luci-app-diskmanager/root/usr/share/luci/menu.d/luci-app-diskmanager.json:3
 #: luci-app-diskmanager/root/usr/share/luci/menu.d/luci-app-diskmanager.json:9
 msgid "Disk Manager"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:36
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:88
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:46
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:98
 msgid "Disk Manager Log"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/preload/diskmanager-warning.js:41
+msgid "Disk Manager Warning"
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:110
 msgid "Disk Shift"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:435
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:541
 msgid "Disk operation failed."
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:558
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:708
 msgid "Disk wiped successfully"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:56
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:66
 msgid "Download"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:195
+msgid "Download Partition Table"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:196
+msgid "Download Previous Table"
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:86
@@ -169,6 +225,10 @@ msgstr ""
 msgid "Endurance Remaining"
 msgstr ""
 
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:681
+msgid "Enter a mount point."
+msgstr ""
+
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:42
 msgid "Erase Fail Count"
 msgstr ""
@@ -182,21 +242,11 @@ msgstr ""
 msgid "Error Log Entries"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:210
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:517
-msgid "Expand"
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:121
+msgid "Ext volume labels are limited to 16 bytes."
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:514
-msgid "Expand Partition"
-msgstr ""
-
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:521
-msgid "Expanding partition..."
-msgstr ""
-
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:314
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:461
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:568
 msgid "Extended"
 msgstr ""
 
@@ -204,9 +254,13 @@ msgstr ""
 msgid "FAILED"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:110
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:364
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:123
+msgid "FAT volume labels are limited to 11 bytes."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:115
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:334
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:454
 msgid "File system"
 msgstr ""
 
@@ -214,29 +268,25 @@ msgstr ""
 msgid "Firmware Version"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
-msgid "Flags"
-msgstr ""
-
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:104
 msgid "Flying Height"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:212
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:495
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:208
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:599
 msgid "Format"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:492
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:595
 msgid "Format Partition"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:496
-msgid "Formatting partition..."
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:596
+msgid "Formatting erases all data on the following partitions."
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
-msgid "Free"
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:600
+msgid "Formatting partition..."
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:54
@@ -288,23 +338,32 @@ msgstr ""
 msgid "Host Writes 32MiB"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:198
 msgid "Id"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:82
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:92
 msgid "Installed"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:85
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:95
 msgid "Install…"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:135
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:146
 msgid "Invalid partition size."
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:126
+msgid "Invalid reserved space."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:664
+msgid "Keep %s and remove the following partitions and their data."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:321
+msgctxt "Disk Manager partition table"
 msgid "Label"
 msgstr ""
 
@@ -316,7 +375,7 @@ msgstr ""
 msgid "Lifetime Writes GiB"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:19
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:26
 msgid "Linux file systems"
 msgstr ""
 
@@ -349,12 +408,15 @@ msgstr ""
 msgid "Loading S.M.A.R.T. data..."
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:276
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:285
 msgid "Loading disk information..."
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:314
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:459
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:477
+msgid "Lock"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:566
 msgid "Logical"
 msgstr ""
 
@@ -375,30 +437,62 @@ msgstr ""
 msgid "Media Wearout Indicator"
 msgstr ""
 
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:210
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:668
+msgid "Merge"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:663
+msgid "Merge Partitions"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:150
+msgid "Merge unavailable. %s"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:671
+msgid "Merging partitions..."
+msgstr ""
+
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:58
 msgid "Minimum W/E Cycle"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:207
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:530
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:200
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:679
 msgid "Mount"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:530
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:321
+msgid "Mount Point"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:437
+msgid "Mount Status"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:679
 msgid "Mount options"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:530
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:544
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:679
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:694
 msgid "Mount point"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:533
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:438
+msgid "Mounted"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:684
 msgid "Mounted to %s"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:533
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:199
+msgid "Mounting actions"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:684
 msgid "Mounting..."
 msgstr ""
 
@@ -410,16 +504,28 @@ msgstr ""
 msgid "NAND Writes 32MiB"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:16
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:23
 msgid "NVMe Drivers"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:351
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:106
+msgid "No disk selected."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:138
+msgid "No filesystem formatting tools are installed."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:428
 msgid "No partitions found."
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:272
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:281
 msgid "No supported disks found."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:438
+msgid "Not mounted"
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:107
@@ -430,8 +536,29 @@ msgstr ""
 msgid "Offline Uncorrectable"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:96
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:622
+msgid ""
+"Only the end of the running rootfs will move. The new size takes effect "
+"after reboot. Check the layout and firmware before flashing."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:665
+msgid ""
+"Only the partition table will change. The new size takes effect after reboot."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:623
+msgid ""
+"Only the partition table will change. The new size takes effect after "
+"reboot. Shrinking the partition can truncate existing data."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:101
 msgid "Optional"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:335
+msgid "Other partitions"
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:153
@@ -442,49 +569,53 @@ msgstr ""
 msgid "POR Recovery Count"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:77
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:87
 msgid "Packages & Drivers"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
-msgid "Partition"
-msgstr ""
-
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:310
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:366
 msgid "Partition %d"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:298
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:362
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:337
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:448
 msgid "Partition Layout"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:485
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:588
 msgid "Partition created successfully"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:505
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:611
 msgid "Partition deleted successfully"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:521
-msgid "Partition expanded successfully"
-msgstr ""
-
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:496
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:600
 msgid "Partition formatted successfully"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:478
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:629
+msgid "Partition resized successfully"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:581
 msgid "Partition table"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:479
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:582
 msgid "Partition type"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:365
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:455
 msgid "Partitions"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:671
+msgid "Partitions merged successfully"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:321
+msgid "Path"
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:65
@@ -524,8 +655,7 @@ msgstr ""
 msgid "Power-Off Retract Count"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:314
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:459
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:566
 msgid "Primary"
 msgstr ""
 
@@ -537,12 +667,11 @@ msgstr ""
 msgid "Program Fail Count Total"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:322
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:345
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:334
 msgid "Protected"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:198
 msgid "Raw"
 msgstr ""
 
@@ -570,9 +699,17 @@ msgstr ""
 msgid "Reallocated Sector Count"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:48
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:203
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:121
+msgid "Reboot to activate the new partition table before accessing this disk."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:58
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:194
 msgid "Refresh"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:116
+msgid "Refresh the disk to verify the selected partitions."
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:66
@@ -587,11 +724,11 @@ msgstr ""
 msgid "Remaining Lifetime Percentage"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:503
-msgid "Remove the partition entry for %s?"
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:607
+msgid "Remove the following partition entries?"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:553
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:703
 msgid "Remove the partition table and filesystem signatures from %s?"
 msgstr ""
 
@@ -599,8 +736,21 @@ msgstr ""
 msgid "Reported Uncorrectable Errors"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:99
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:104
 msgid "Reserved space"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:206
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:625
+msgid "Resize"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:619
+msgid "Resize Partition"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:629
+msgid "Resizing partition..."
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:149
@@ -617,15 +767,15 @@ msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:153
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:176
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:204
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:203
 msgid "S.M.A.R.T. Status"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:18
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:25
 msgid "S.M.A.R.T. Tools"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:205
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:209
 msgid "S.M.A.R.T. data is unavailable for this device."
 msgstr ""
 
@@ -645,6 +795,45 @@ msgstr ""
 msgid "Seek Time Performance"
 msgstr ""
 
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:220
+msgid "Select a disk to view its partitions"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:142
+msgid "Select a protected partition to unlock or lock."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:137
+msgid ""
+"Select all logical partitions inside the extended partition to delete it."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:141
+msgid "Select at least two partitions to merge."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:114
+msgid "Select one or more partitions."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:124
+msgid "Select one partition."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:133
+msgid "Select one unallocated region."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:90
+msgid ""
+"Select primary partitions or logical partitions from the same extended "
+"partition."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:484
+msgid "Selected partitions: %d"
+msgstr ""
+
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:147
 msgid "Serial Number"
 msgstr ""
@@ -661,8 +850,12 @@ msgstr ""
 msgid "Shock Rate Write Operation"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:126
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:203
+msgid "Show"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:137
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:322
 msgid "Size"
 msgstr ""
 
@@ -698,6 +891,14 @@ msgstr ""
 msgid "Start Stop Count"
 msgstr ""
 
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:335
+msgid "Swap"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:335
+msgid "System or read-only"
+msgstr ""
+
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:101
 msgid "TA Increase Count"
 msgstr ""
@@ -719,23 +920,76 @@ msgstr ""
 msgid "Temperature Exceed Count"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:557
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:136
+msgid "The aligned free region is too small."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:651
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:670
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:707
 msgid "The device path does not match."
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:520
-msgid "The new size must be at least the current size."
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:146
+msgid "The disk is blank, protected or in use."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:108
+msgid "The disk is read-only or in use as a whole device."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:608
+msgid "The new partition table takes effect after reboot."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:107
+msgid "The partition table could not be verified."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:134
+msgid "The partition table does not allow creating a partition here."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:110
+msgid "The partition table is not editable."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:120
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:628
+msgid "The running rootfs can only be expanded."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:97
+msgid "The running rootfs must be the first partition in a merge."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:140
+msgid ""
+"The running rootfs needs adjacent unallocated space or an adjacent partition "
+"to merge."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:92
+msgid "The selected partitions overlap."
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:72
 msgid "Thermal Throttle Status"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:493
-msgid "This will erase all data on %s."
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:144
+msgid "This partition has no mountable filesystem."
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:145
+msgid "This partition is not mounted."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:106
+msgid "This session has read-only access."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:198
 msgid "Thresh"
 msgstr ""
 
@@ -763,7 +1017,12 @@ msgstr ""
 msgid "Transfer Error Rate"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:554
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:667
+msgid "Type %s to confirm"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:648
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:704
 msgid "Type the device path to confirm"
 msgstr ""
 
@@ -771,16 +1030,24 @@ msgstr ""
 msgid "UDMA CRC Error Count"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:15
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:22
 msgid "USB Drivers"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:313
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:513
+msgid "Unable to read the partition table."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:334
 msgid "Unallocated"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:309
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:365
 msgid "Unallocated space"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:484
+msgid "Unallocated space selected."
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:40
@@ -791,27 +1058,59 @@ msgstr ""
 msgid "Unexpected Power Loss Count"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:94
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:99
 msgid "Unformatted"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:100
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:125
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:105
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:136
 msgid "Unit"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:208
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:544
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:209
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:477
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:649
+msgid "Unlock"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:649
+msgid "Unlock Partition"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:649
+msgid "Unlock Selected Partitions"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:117
+msgid "Unlock the selected protected partitions first."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:644
+msgid ""
+"Unlock these partitions for this page. Editing firmware partitions can "
+"prevent the device from booting."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:386
+msgid "Unlocked"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:201
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:694
 msgid "Unmount"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:542
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:545
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:110
+msgid "Unmount all partitions before editing an MBR disk."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:692
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:695
 msgid "Unmounted %s"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:542
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:545
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:692
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:695
 msgid "Unmounting..."
 msgstr ""
 
@@ -828,11 +1127,16 @@ msgstr ""
 msgid "Unused Reserved Block Count Total"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:123
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:126
+msgid "Use a reserved percentage from 0 to 50."
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:134
 msgid "Use maximum"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:322
+msgctxt "Disk Manager partition table"
 msgid "Used"
 msgstr ""
 
@@ -844,9 +1148,9 @@ msgstr ""
 msgid "Used Reserved Block Count Total"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:200
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:202
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:198
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:204
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:206
 msgid "Value"
 msgstr ""
 
@@ -858,7 +1162,8 @@ msgstr ""
 msgid "Vibration During Write"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:102
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:107
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:321
 msgid "Volume label"
 msgstr ""
 
@@ -866,20 +1171,20 @@ msgstr ""
 msgid "Wear Leveling Count"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:20
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:27
 msgid "Windows file systems"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:213
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:555
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:705
 msgid "Wipe"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:552
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:197
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:702
 msgid "Wipe Disk"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:558
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:708
 msgid "Wiping disk..."
 msgstr ""
 
@@ -895,7 +1200,7 @@ msgstr ""
 msgid "Workload Timer"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:198
 msgid "Worst"
 msgstr ""
 

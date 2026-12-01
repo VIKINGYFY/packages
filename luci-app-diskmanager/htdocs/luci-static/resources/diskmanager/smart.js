@@ -129,18 +129,18 @@ const attributes = {
 function table(headers, rows) {
 	const parts = [];
 	if (headers)
-		parts.push(E('thead', {}, [E('tr', { class: 'tr table-titles' }, headers.map(
-			(label) => E('th', { class: 'th', scope: 'col' }, label)
+		parts.push(E('thead', {}, [E('tr', {}, headers.map(
+			(label) => E('th', { scope: 'col' }, label)
 		))]));
-	parts.push(E('tbody', {}, rows.map((row) => E('tr', { class: 'tr' },
-		row.map((value) => E('td', { class: 'td' }, String(value ?? '–')))
+	parts.push(E('tbody', {}, rows.map((row) => E('tr', {},
+		row.map((value) => E('td', {}, String(value ?? '–')))
 	))));
 	return E('div', { class: 'mdm-table-scroll' }, [E('table', { class: 'mdm-partitions' }, parts)]);
 }
 
 function deviceInfo(data, nvme, identity) {
 	const status = data.smart_status?.passed;
-	const temperature = data.temperature?.current ?? (nvme?.temperature > 273 ? nvme.temperature - 273 : nvme?.temperature);
+	const temperature = data.temperature?.current ?? nvme?.temperature;
 	return [
 		[_('Device Model'), data.model_name ?? data.scsi_model_name ?? identity?.mn?.trim()],
 		[_('Vendor'), data.vendor],
@@ -166,8 +166,8 @@ function nvmeRows(log) {
 		unsafe_shutdowns: _('Unsafe Shutdowns'), media_errors: _('Media Errors'),
 		num_err_log_entries: _('Error Log Entries'), controller_busy_time: _('Controller Busy Time')
 	};
-	return Object.entries(log).filter(([, value]) => typeof value !== 'object')
-		.map(([key, value]) => [names[key] || key.replace(/_/g, ' '), value]);
+	return Object.entries(log).filter(([, value]) => value != null && typeof value !== 'object')
+		.map(([key, value]) => [names[key] || key.replace(/_/g, ' '), key === 'temperature' ? value + ' °C' : value]);
 }
 
 return baseclass.extend({
@@ -183,7 +183,11 @@ return baseclass.extend({
 			if (response.error)
 				throw new Error(response.error);
 			const data = response.result ? JSON.parse(response.result) : {};
-			const nvme = data.nvme_smart_health_information_log ?? (response.nvme ? JSON.parse(response.nvme) : null);
+			const fallback = response.nvme ? JSON.parse(response.nvme) : null;
+			// nvme-cli JSON reports composite temperature in kelvins, smartctl in Celsius.
+			if (fallback)
+				fallback.temperature = fallback.temperature > 0 ? Math.round(fallback.temperature - 273.15) : null;
+			const nvme = data.nvme_smart_health_information_log ?? fallback;
 			const identity = response.identity ? JSON.parse(response.identity) : null;
 			const info = deviceInfo(data, nvme, identity);
 			const ata = data.ata_smart_attributes?.table ?? [];

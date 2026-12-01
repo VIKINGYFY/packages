@@ -11,6 +11,13 @@ const packages = rpc.declare({ object, method: 'packages', reject: true });
 const operationLog = rpc.declare({ object, method: 'operation_log', reject: true });
 const clearLog = rpc.declare({ object, method: 'clear_log', reject: true });
 
+async function readLog() {
+	const result = await operationLog();
+	if (result.error)
+		throw new Error(result.error);
+	return result.log ?? '';
+}
+
 const groups = [
 	[_('USB Drivers'), ['kmod-usb-core', 'kmod-usb-storage', 'kmod-usb-storage-uas', 'kmod-usb-storage-extras', 'kmod-usb2', 'kmod-usb3']],
 	[_('NVMe Drivers'), ['kmod-nvme', 'libnvme']],
@@ -25,8 +32,11 @@ return view.extend({
 	handleSaveApply: null,
 	handleReset: null,
 
-	load() {
-		return Promise.all([packages(), operationLog()]);
+	async load() {
+		const [data, log] = await Promise.all([packages(), readLog()]);
+		if (data.error)
+			throw new Error(data.error);
+		return [data, log];
 	},
 
 	render([data, latest]) {
@@ -34,10 +44,10 @@ return view.extend({
 		const log = E('textarea', {
 			class: 'cbi-input-textarea mdm-log', id: 'mdm-log', readonly: true, rows: 12,
 			'aria-label': _('Disk Manager Log')
-		}, latest.log || '');
+		}, latest);
 		const refresh = async () => {
 			try {
-				log.value = (await operationLog()).log || '';
+				log.value = await readLog();
 			}
 			catch (error) {
 				ui.addNotification(null, E('p', {}, error.message), 'error');

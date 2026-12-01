@@ -4,7 +4,7 @@
 		"read": {
 			"ubus": {
 				"diskmanager": [
-					"list_disks", "disk_info", "capabilities", "packages", "smart",
+				"list_disks", "disk_info", "partition_table", "partition_warnings", "capabilities", "packages", "smart",
 					"check_operation", "operation_log"
 				]
 			}
@@ -12,7 +12,7 @@
 		"write": {
 			"ubus": {
 				"diskmanager": [
-					"create_partition", "delete_partition", "format_partition", "resize_partition", "wipe_disk",
+					"create_partition", "delete_partition", "format_partition", "resize_partition", "merge_partitions", "wipe_disk",
 					"mount_partition", "unmount_partition", "clear_log"
 				]
 			}
