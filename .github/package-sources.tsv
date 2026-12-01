@@ -1,2 +1,3 @@
+luci-app-diskmanager	https://github.com/4IceG/luci-app-mini-diskmanager
 luci-app-homeproxy	https://github.com/VIKINGYFY/packages
 luci-app-upnp	https://github.com/immortalwrt/luci/tree/master/applications/luci-app-upnp

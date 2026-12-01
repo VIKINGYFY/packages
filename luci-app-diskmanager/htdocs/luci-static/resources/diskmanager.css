@@ -1,0 +1,89 @@
+.mdm-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem;
+	margin-block: .75rem;
+}
+
+.mdm-actions.right {
+	justify-content: flex-end;
+}
+
+#mdm-disk {
+	inline-size: auto;
+	max-inline-size: 100%;
+}
+
+.mdm-table-scroll {
+	max-inline-size: 100%;
+	overflow-x: auto;
+}
+
+table.mdm-partitions {
+	display: table;
+	width: 100%;
+	table-layout: auto;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.mdm-partitions td,
+.mdm-partitions th {
+	overflow-wrap: anywhere;
+	vertical-align: middle;
+	border-bottom: 1px solid var(--line, var(--border-color-medium, #8886));
+	padding: .4rem .55rem;
+}
+
+.mdm-partitions thead .th {
+	position: static;
+}
+
+.mdm-partitions .mdm-size {
+	text-align: end;
+	white-space: nowrap;
+}
+
+.mdm-device {
+	display: flex;
+	align-items: center;
+	gap: .35rem;
+	margin: 0;
+	white-space: nowrap;
+}
+
+.mdm-partitions tr:has(input:checked) > td {
+	background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.mdm-field[hidden] {
+	display: none;
+}
+
+.mdm-layout {
+	display: flex;
+	gap: 2px;
+	min-width: 0;
+	height: 1.5rem;
+}
+
+.mdm-segment {
+	--mdm-segment: #7c8791;
+	flex-basis: 0;
+	min-width: 4px;
+	padding: 0;
+	border: 0;
+	border-radius: 2px;
+}
+
+.mdm-segment:not(:disabled) {
+	cursor: pointer;
+}
+
+.mdm-log {
+	max-height: 45vh;
+	overflow: auto;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}

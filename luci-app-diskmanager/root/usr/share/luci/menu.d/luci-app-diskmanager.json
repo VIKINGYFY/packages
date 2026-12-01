@@ -1,0 +1,18 @@
+{
+	"admin/system/diskmanager": {
+		"title": "Disk Manager",
+		"order": 60,
+		"action": { "type": "firstchild" },
+		"depends": { "acl": [ "luci-app-diskmanager" ] }
+	},
+	"admin/system/diskmanager/overview": {
+		"title": "Disk Manager",
+		"order": 10,
+		"action": { "type": "view", "path": "diskmanager" }
+	},
+	"admin/system/diskmanager/configuration": {
+		"title": "Configuration",
+		"order": 20,
+		"action": { "type": "view", "path": "diskmanager-settings" }
+	}
+}

@@ -1,0 +1,914 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-diskmanager\n"
+"Language-Team: Rafał Wabik (IceG)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:515
+msgid "%s · Current %s · Maximum %s"
+msgstr "%s · 当前 %s · 最大 %s"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:17
+msgid "ATA/SATA Drivers"
+msgstr "ATA/SATA 驱动"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:26
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:45
+msgid "Airflow Temperature"
+msgstr "气流温度"
+
+# SMART
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:200
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:202
+msgid "Attribute"
+msgstr "属性"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:62
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:69
+msgid "Available Reserved Space"
+msgstr "可用保留空间"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:160
+msgid "Available Spare"
+msgstr "可用备用"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:160
+msgid "Available Spare Threshold"
+msgstr "可用备用阈值"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:60
+msgid "Average W/E Cycle"
+msgstr "平均写入/擦除循环"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:23
+msgid "Calibration Retry Count"
+msgstr "校准重试次数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:74
+msgid "Cancel"
+msgstr "取消"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:150
+msgid "Capacity"
+msgstr "容量"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:72
+msgid "Clear"
+msgstr "清除"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:179
+msgid "Close"
+msgstr "关闭"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:76
+#: luci-app-diskmanager/root/usr/share/luci/menu.d/luci-app-diskmanager.json:14
+msgid "Configuration"
+msgstr "配置"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:122
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:167
+msgid "Controller Busy Time"
+msgstr "控制器忙碌时间"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:428
+msgid "Could not start the disk operation."
+msgstr "无法启动磁盘操作。"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:209
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:480
+msgid "Create"
+msgstr "创建"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:480
+msgid "Create Partition"
+msgstr "创建分区"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:485
+msgid "Creating partition..."
+msgstr "正在创建分区..."
+
+# NVMe
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:116
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:159
+msgid "Critical Warning"
+msgstr "严重警告"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:29
+msgid "Current Pending Sector"
+msgstr "不稳定扇区"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:98
+msgid "Data Address Mark Errors"
+msgstr "数据地址标记错误"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:118
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:162
+msgid "Data Units Read"
+msgstr "读取数据单元"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:119
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:162
+msgid "Data Units Written"
+msgstr "写入数据单元"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:211
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:504
+msgid "Delete"
+msgstr "删除"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:502
+msgid "Delete Partition"
+msgstr "删除分区"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:505
+msgid "Deleting partition..."
+msgstr "正在删除分区..."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:145
+msgid "Device Model"
+msgstr "设备型号"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:197
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:201
+msgid "Disk"
+msgstr "磁盘"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:219
+#: luci-app-diskmanager/root/usr/share/luci/menu.d/luci-app-diskmanager.json:3
+#: luci-app-diskmanager/root/usr/share/luci/menu.d/luci-app-diskmanager.json:9
+msgid "Disk Manager"
+msgstr "磁盘管理器"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:36
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:88
+msgid "Disk Manager Log"
+msgstr "磁盘管理器日志"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:110
+msgid "Disk Shift"
+msgstr "磁盘偏移"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:435
+msgid "Disk operation failed."
+msgstr "磁盘操作失败。"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:558
+msgid "Disk wiped successfully"
+msgstr "磁盘已清理"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:56
+msgid "Download"
+msgstr "下载"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:86
+msgid "Drive Temperature"
+msgstr "驱动器温度"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:73
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:74
+msgid "End-to-End Error"
+msgstr "端到端错误"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:87
+msgid "Endurance Remaining"
+msgstr "剩余耐久性"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:42
+msgid "Erase Fail Count"
+msgstr "擦除失败计数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:38
+msgid "Erase Fail Count Total"
+msgstr "擦除失败计数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:126
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:167
+msgid "Error Log Entries"
+msgstr "错误日志条目"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:210
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:517
+msgid "Expand"
+msgstr "扩展"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:514
+msgid "Expand Partition"
+msgstr "扩展分区"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:521
+msgid "Expanding partition..."
+msgstr "正在扩展分区…"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:314
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:461
+msgid "Extended"
+msgstr "扩展分区"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:153
+msgid "FAILED"
+msgstr "失败"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:110
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:364
+msgid "File system"
+msgstr "文件系统"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:148
+msgid "Firmware Version"
+msgstr "固件版本"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+msgid "Flags"
+msgstr "标志"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:104
+msgid "Flying Height"
+msgstr "磁头飞行高度"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:212
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:495
+msgid "Format"
+msgstr "格式化"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:492
+msgid "Format Partition"
+msgstr "格式化分区"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:496
+msgid "Formatting partition..."
+msgstr "正在格式化分区..."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+msgid "Free"
+msgstr "可用"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:54
+msgid "Free Fall Sensor"
+msgstr "自由落体传感器"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:46
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:47
+msgid "G-Sense Error Rate"
+msgstr "G感应错误率"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:85
+msgid "GMR Head Amplitude"
+msgstr "GMR磁头振幅"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:96
+msgid "Grown Bad Block Count"
+msgstr "新增坏块数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:28
+msgid "Hardware ECC Recovered"
+msgstr "硬件ECC已恢复"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:80
+msgid "Head Flying Hours"
+msgstr "磁头飞行小时数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:89
+msgid "Head Health"
+msgstr "磁头状态"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:44
+msgid "High Fly Writes"
+msgstr "高飞写入"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:120
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:163
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:164
+msgid "Host Read Commands"
+msgstr "主机读取命令"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:121
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:163
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:164
+msgid "Host Write Commands"
+msgstr "主机写入命令"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:93
+msgid "Host Writes 32MiB"
+msgstr "主机写入(32MiB)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+msgid "Id"
+msgstr "Id"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:82
+msgid "Installed"
+msgstr "已安装"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:85
+msgid "Install…"
+msgstr "安装…"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:135
+msgid "Invalid partition size."
+msgstr "分区大小无效。"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+msgid "Label"
+msgstr "标签"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:68
+msgid "Lifetime Reads GiB"
+msgstr "读取数据(GiB)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:67
+msgid "Lifetime Writes GiB"
+msgstr "写入数据(GiB)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:19
+msgid "Linux file systems"
+msgstr "Linux 文件系统"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:50
+msgid "Load Cycle Count"
+msgstr "磁头停靠循环次数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:112
+msgid "Load Friction"
+msgstr "加载摩擦"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:111
+msgid "Load Retry Count"
+msgstr "加载重试次数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:113
+msgid "Load-in Time"
+msgstr "加载时间"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:83
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:84
+msgid "Load/Unload Retry Count"
+msgstr "停靠/解除停靠重试次数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:82
+msgid "Loaded Hours"
+msgstr "非停靠运行时间"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:175
+msgid "Loading S.M.A.R.T. data..."
+msgstr "正在加载 S.M.A.R.T. 数据..."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:276
+msgid "Loading disk information..."
+msgstr "正在加载磁盘信息..."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:314
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:459
+msgid "Logical"
+msgstr "逻辑分区"
+
+#: luci-app-diskmanager/root/usr/share/rpcd/acl.d/luci-app-diskmanager.json:3
+msgid "Manage disks and partitions"
+msgstr "管理磁盘与分区"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:59
+msgid "Maximum W/E Cycle"
+msgstr "最大写入/擦除循环"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:125
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:166
+msgid "Media Errors"
+msgstr "介质错误"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:61
+msgid "Media Wearout Indicator"
+msgstr "介质磨损指示器"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:58
+msgid "Minimum W/E Cycle"
+msgstr "最小写入/擦除循环"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:207
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:530
+msgid "Mount"
+msgstr "挂载"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:530
+msgid "Mount options"
+msgstr "挂载选项"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:530
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:544
+msgid "Mount point"
+msgstr "挂载点"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:533
+msgid "Mounted to %s"
+msgstr "已挂载到 %s"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:533
+msgid "Mounting..."
+msgstr "正在挂载…"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:32
+msgid "Multi Zone Error Rate"
+msgstr "多区错误率"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:94
+msgid "NAND Writes 32MiB"
+msgstr "NAND写入(32MiB)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:16
+msgid "NVMe Drivers"
+msgstr "NVMe 驱动"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:351
+msgid "No partitions found."
+msgstr "未找到分区。"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:272
+msgid "No supported disks found."
+msgstr "未找到受支持的磁盘。"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:107
+msgid "Offline Seek Performance"
+msgstr "离线寻道性能"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:30
+msgid "Offline Uncorrectable"
+msgstr "离线不可纠正扇区"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:96
+msgid "Optional"
+msgstr "可选"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:153
+msgid "PASSED"
+msgstr "通过"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:90
+msgid "POR Recovery Count"
+msgstr "POR恢复次数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:77
+msgid "Packages & Drivers"
+msgstr "软件包和驱动程序"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+msgid "Partition"
+msgstr "分区"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:310
+msgid "Partition %d"
+msgstr "分区 %d"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:298
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:362
+msgid "Partition Layout"
+msgstr "分区布局"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:485
+msgid "Partition created successfully"
+msgstr "分区创建成功"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:505
+msgid "Partition deleted successfully"
+msgstr "分区删除成功"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:521
+msgid "Partition expanded successfully"
+msgstr "分区已扩展"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:496
+msgid "Partition formatted successfully"
+msgstr "分区格式化成功"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:478
+msgid "Partition table"
+msgstr "分区表"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:479
+msgid "Partition type"
+msgstr "分区类型"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:365
+msgid "Partitions"
+msgstr "分区"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:65
+msgid "Percentage Lifetime Remaining"
+msgstr "剩余寿命百分比"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:79
+msgid "Percentage Rated Life Used"
+msgstr "已用额定寿命百分比"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:117
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:161
+msgid "Percentage Used"
+msgstr "使用百分比"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:24
+msgid "Power Cycle Count"
+msgstr "电源循环次数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:123
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:165
+msgid "Power Cycles"
+msgstr "电源循环"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:21
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:152
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:165
+msgid "Power On Hours"
+msgstr "通电小时数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:88
+msgid "Power On Hours and Milliseconds"
+msgstr "通电时间(小时和毫秒)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:48
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:49
+msgid "Power-Off Retract Count"
+msgstr "断电时磁头收回次数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:314
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:459
+msgid "Primary"
+msgstr "主分区"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:70
+msgid "Program Fail Count"
+msgstr "编程失败计数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:37
+msgid "Program Fail Count Total"
+msgstr "写入失败计数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:322
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:345
+msgid "Protected"
+msgstr "受保护"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+msgid "Raw"
+msgstr "原始值"
+
+# SMART & Disk Info
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:14
+msgid "Raw Read Error Rate"
+msgstr "原始读取错误率"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:81
+msgid "Read Channel Margin"
+msgstr "读取通道裕量"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:57
+msgid "Read Error Retry Rate"
+msgstr "读取重试率"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:25
+msgid "Read Soft Error Rate"
+msgstr "软读取错误率"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:52
+msgid "Reallocated Event Count"
+msgstr "重新分配事件计数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:18
+msgid "Reallocated Sector Count"
+msgstr "重新分配扇区计数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:48
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:203
+msgid "Refresh"
+msgstr "刷新"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:66
+msgid "Remaining Life"
+msgstr "剩余寿命"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:95
+msgid "Remaining Life Left"
+msgstr "剩余寿命"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:64
+msgid "Remaining Lifetime Percentage"
+msgstr "剩余寿命百分比"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:503
+msgid "Remove the partition entry for %s?"
+msgstr "删除 %s 的分区表项？"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:553
+msgid "Remove the partition table and filesystem signatures from %s?"
+msgstr "清除 %s 上的分区表和文件系统签名？"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:43
+msgid "Reported Uncorrectable Errors"
+msgstr "报告的不可纠正错误"
+
+# Reserved space
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:99
+msgid "Reserved space"
+msgstr "预留空间"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:149
+msgid "Rotation Rate"
+msgstr "转速"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:99
+msgid "Run Out Cancel"
+msgstr "溢出取消"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:39
+msgid "Runtime Bad Block"
+msgstr "坏块"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:153
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:176
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:204
+msgid "S.M.A.R.T. Status"
+msgstr "S.M.A.R.T. 状态"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:18
+msgid "S.M.A.R.T. Tools"
+msgstr "S.M.A.R.T. 工具"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:205
+msgid "S.M.A.R.T. data is unavailable for this device."
+msgstr "此设备没有可用的 S.M.A.R.T. 数据。"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:63
+msgid "SSD Life Left"
+msgstr "SSD剩余寿命"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:92
+msgid "SSD Protect Mode"
+msgstr "SSD保护模式"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:19
+msgid "Seek Error Rate"
+msgstr "寻道错误率"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:20
+msgid "Seek Time Performance"
+msgstr "寻道时间性能"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:147
+msgid "Serial Number"
+msgstr "序列号"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:102
+msgid "Shock Count Write Operation"
+msgstr "写入时冲击次数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:109
+msgid "Shock During Write"
+msgstr "写入时冲击"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:103
+msgid "Shock Rate Write Operation"
+msgstr "写入时冲击率"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:126
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+msgid "Size"
+msgstr "大小"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:100
+msgid "Soft ECC Correction"
+msgstr "软ECC纠正"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:97
+msgid "Soft Read Error Rate"
+msgstr "软读取错误率"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:149
+msgid "Solid State Device"
+msgstr "固态硬盘"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:106
+msgid "Spin Buzz"
+msgstr "启动噪音"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:105
+msgid "Spin High Current"
+msgstr "启动高电流"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:22
+msgid "Spin Retry Count"
+msgstr "启动重试次数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:16
+msgid "Spin Up Time"
+msgstr "启动时间"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:17
+msgid "Start Stop Count"
+msgstr "启动/停止次数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:101
+msgid "TA Increase Count"
+msgstr "TA增加计数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:151
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:159
+msgid "Temperature"
+msgstr "温度"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:51
+msgid "Temperature Case"
+msgstr "外壳温度"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:27
+msgid "Temperature Celsius"
+msgstr "温度"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:41
+msgid "Temperature Exceed Count"
+msgstr "温度超标次数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:557
+msgid "The device path does not match."
+msgstr "设备路径不匹配。"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:520
+msgid "The new size must be at least the current size."
+msgstr "新大小必须大于或等于当前大小。"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:72
+msgid "Thermal Throttle Status"
+msgstr "温控降速状态"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:493
+msgid "This will erase all data on %s."
+msgstr "这将清除 %s 上的全部数据。"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+msgid "Thresh"
+msgstr "阈值"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:15
+msgid "Throughput Performance"
+msgstr "吞吐量性能"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:77
+msgid "Timed Workload Media Wear"
+msgstr "介质磨损(定时工作负载)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:114
+msgid "Torque Amplification Count"
+msgstr "扭矩放大次数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:56
+msgid "Total LBAs Read"
+msgstr "读取LBA总数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:55
+msgid "Total LBAs Written"
+msgstr "写入LBA总数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:53
+msgid "Transfer Error Rate"
+msgstr "传输错误率"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:554
+msgid "Type the device path to confirm"
+msgstr "输入设备路径以确认"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:31
+msgid "UDMA CRC Error Count"
+msgstr "UDMA CRC错误计数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:15
+msgid "USB Drivers"
+msgstr "USB 驱动"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:313
+msgid "Unallocated"
+msgstr "未分配"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:309
+msgid "Unallocated space"
+msgstr "未分配空间"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:40
+msgid "Uncorrectable Error Count"
+msgstr "不可纠正错误计数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:71
+msgid "Unexpected Power Loss Count"
+msgstr "意外断电次数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:94
+msgid "Unformatted"
+msgstr "未格式化"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:100
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:125
+msgid "Unit"
+msgstr "单位"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:208
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:544
+msgid "Unmount"
+msgstr "卸载"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:542
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:545
+msgid "Unmounted %s"
+msgstr "已卸载 %s"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:542
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:545
+msgid "Unmounting..."
+msgstr "正在卸载…"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:124
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:166
+msgid "Unsafe Shutdowns"
+msgstr "非安全关机"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:91
+msgid "Unused Reserve NAND Blocks"
+msgstr "未用NAND保留块"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:36
+msgid "Unused Reserved Block Count Total"
+msgstr "未用保留块"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:123
+msgid "Use maximum"
+msgstr "使用最大空间"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+msgid "Used"
+msgstr "已用"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:35
+msgid "Used Reserved Block Count Chip"
+msgstr "已用保留块计数(芯片)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:34
+msgid "Used Reserved Block Count Total"
+msgstr "已用保留块计数(总计)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:200
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:202
+msgid "Value"
+msgstr "当前值"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:146
+msgid "Vendor"
+msgstr "厂商"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:108
+msgid "Vibration During Write"
+msgstr "写入时振动"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:102
+msgid "Volume label"
+msgstr "卷标签"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:33
+msgid "Wear Leveling Count"
+msgstr "磨损平衡计数"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:20
+msgid "Windows file systems"
+msgstr "Windows 文件系统"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:213
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:555
+msgid "Wipe"
+msgstr "擦除"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:552
+msgid "Wipe Disk"
+msgstr "擦除磁盘"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:558
+msgid "Wiping disk..."
+msgstr "正在清理磁盘…"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:75
+msgid "Workload Host Reads Percentage"
+msgstr "主机读取百分比"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:76
+msgid "Workload Media Wear Indicator"
+msgstr "介质磨损指示器(工作负载)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:78
+msgid "Workload Timer"
+msgstr "工作负载计时器"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+msgid "Worst"
+msgstr "最差值"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:115
+msgid "Write Error Rate"
+msgstr "写入错误率"

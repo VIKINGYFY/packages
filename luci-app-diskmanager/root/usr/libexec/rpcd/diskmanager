@@ -1,0 +1,801 @@
+#!/bin/sh
+# Copyright 2025-2026 Rafał Wabik (IceG)
+# SPDX-License-Identifier: MIT
+# shellcheck shell=dash disable=SC1091,SC2034,SC2154
+
+. /usr/share/libubox/jshn.sh
+
+export LC_ALL=C
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+umask 077
+STATE=/tmp/diskmanager
+
+error() {
+	printf '%s\n' "$*" >&2
+	return 1
+}
+
+reply_error() {
+	json_init
+	json_add_boolean success 0
+	json_add_string error "$*"
+	json_dump
+}
+
+disk_name() {
+	printf '%s\n' "$1" | grep -Eq '^(sd[a-z]+|hd[a-z]+|sata[a-z]+|vd[a-z]+|md[0-9]+|mmcblk[0-9]+|nvme[0-9]+n[0-9]+)$'
+}
+
+resolve_device() {
+	local name="${1#/dev/}"
+	# Require a kernel block node, not an alias or an arbitrary path.
+	case "$name" in ''|*[!a-z0-9]*) return 1 ;; esac
+	[ -b "/dev/$name" ] && [ ! -L "/dev/$name" ] || return 1
+	sys="$(readlink -f "/sys/class/block/$name")"
+	[ -r "$sys/dev" ] || return 1
+	node="/dev/$name"
+	disk="$node"
+	number=
+	if [ -r "$sys/partition" ]; then
+		disk="/dev/$(basename "${sys%/*}")"
+		number="$(cat "$sys/partition")"
+	fi
+	disk_name "${disk##*/}"
+}
+
+mounts_for() {
+	local name="${1##*/}"
+	awk -v node="$1" -v id="$(cat "/sys/class/block/$name/dev")" '
+		$3 == id { print $5; next }
+		{
+			for (i = 7; i < NF - 2; i++)
+				if ($i == "-" && $(i + 2) == node) { print $5; break }
+		}
+	' /proc/self/mountinfo
+}
+
+system_path() {
+	case "$1" in
+		/|/boot|/boot/*|/efi|/efi/*|/rom|/rom/*|/overlay|/overlay/*|/bin|/bin/*|/sbin|/sbin/*|/lib|/lib/*|/usr|/usr/*|/etc|/etc/*|/www|/www/*|/proc|/proc/*|/sys|/sys/*|/dev|/dev/*|/tmp|/tmp/*|/var|/var/*|/run|/run/*|/root|/root/*)
+			return 0 ;;
+	esac
+	return 1
+}
+
+system_device() {
+	local target
+	for target in $(mounts_for "$1"); do
+		system_path "$target" && return 0
+	done
+	return 1
+}
+
+internal_mmc() {
+	[ "$1" = /dev/mmcblk0 ] || [ "$(cat "/sys/class/block/${1##*/}/device/type" 2>/dev/null)" = MMC ]
+}
+
+partition_protected() {
+	local part="$1" parent="$2"
+	system_device "$part" && return 0
+	if internal_mmc "$parent"; then
+		grep -Fxq 'PARTNAME=storage' "/sys/class/block/${part##*/}/uevent" || return 0
+	fi
+	return 1
+}
+
+is_busy() {
+	local path="$1" name="${1##*/}" entry source
+	[ -z "$(mounts_for "$path")" ] || return 0
+	for entry in /sys/class/block/"$name"/holders/* /sys/fs/btrfs/*/devices/"$name"; do
+		[ -e "$entry" ] && return 0
+	done
+	while read -r source _; do
+		case "$source" in
+			/dev/*) [ "$(readlink -f "$source")" = "$path" ] && return 0 ;;
+		esac
+	done < /proc/swaps
+	for entry in /sys/block/loop*/loop/backing_file; do
+		[ -r "$entry" ] || continue
+		read -r source < "$entry"
+		[ "$source" = "$path" ] && return 0
+	done
+	return 1
+}
+
+table_writable() {
+	local path="$1" directory="/sys/class/block/${1##*/}" child
+	[ "$(cat "$directory/ro")" = 0 ] && ! internal_mmc "$path" && ! is_busy "$path" || return 1
+	for child in "$directory"/*/partition; do
+		[ -f "$child" ] || continue
+		child="${child%/*}"
+		is_busy "/dev/${child##*/}" && return 1
+	done
+	return 0
+}
+
+parted_table() {
+	parted -s -j -- "$1" unit s print free
+}
+
+# GNU Parted reports exact logical sectors. Keep the free regions and their
+# extended-partition boundaries together for validation before touching a table.
+read_geometry() {
+	local info key keys start end kind part entry_type
+	if [ "$#" -gt 1 ]; then info="$2"; else info="$(parted_table "$1" 2>/dev/null)"; fi
+	json_load "$info" && json_select disk || return 1
+	json_get_var layout label
+	json_get_var sector_size logical-sector-size
+	case "$sector_size" in 512|1024|2048|4096) ;; *) return 1 ;; esac
+	rows=
+	extended_start=
+	extended_end=
+	if json_get_type entry_type partitions && [ "$entry_type" = array ] && json_select partitions; then
+		json_get_keys keys
+		for key in $keys; do
+			json_select "$key" || return 1
+			json_get_vars start end
+			json_get_var kind type
+			json_get_var part number
+			json_select ..
+			start="${start%s}"
+			end="${end%s}"
+			uint "$start" && uint "$end" && uint "$part" || return 1
+			case "$kind" in
+				extended) extended_start="$start"; extended_end="$end" ;;
+				free|primary|logical) ;;
+				*) continue ;;
+			esac
+			rows="$rows $part:$start:$end:$kind"
+		done
+		json_select ..
+	fi
+	json_select ..
+}
+
+uint() {
+	case "$1" in
+		''|*[!0-9]*|0[0-9]*) return 1 ;;
+	esac
+	[ "${#1}" -le 16 ] && [ "$1" -le 9007199254740991 ]
+}
+
+disk_sequence() {
+	cat "/sys/class/block/${1##*/}/diskseq" 2>/dev/null || :
+}
+
+partition_identity() {
+	local entry="/sys/class/block/${1##*/}"
+	printf '%s:%s:%s' "$(cat "$entry/start")" "$(cat "$entry/size")" \
+		"$(sed -n 's/^PARTUUID=//p' "$entry/uevent")"
+}
+
+same_disk() {
+	[ "$disk" = "$job_disk" ] && [ "$(disk_sequence "$disk")" = "$seq" ] ||
+		error 'The disk changed. Refresh the partition list.'
+}
+
+write_allowed() {
+	[ "$(cat "$sys/ro")" = 0 ] && ! partition_protected "$node" "$disk" && ! is_busy "$node" ||
+		error 'The partition is protected, read-only or in use.'
+}
+
+formatter() {
+	case "$1" in
+		ext2|ext3|ext4|f2fs|btrfs|exfat) command -v "mkfs.$1" ;;
+		vfat|fat32) command -v mkfs.fat || command -v mkfs.vfat ;;
+		fat16) command -v mkfs.fat || command -v mkfs.vfat ;;
+		ntfs) command -v mkfs.ntfs || command -v mkntfs ;;
+		swap) command -v mkswap ;;
+		*) return 1 ;;
+	esac
+}
+
+format_args_valid() {
+	local fs="$1" volume="$2" reserve="$3" unit="$4"
+	formatter "$fs" >/dev/null || { error 'The requested filesystem tool is unavailable.'; return 1; }
+	case "$volume" in
+		*[[:cntrl:]]*) error 'The volume label contains a control character.'; return 1 ;;
+	esac
+	case "$fs" in
+		ext2|ext3|ext4)
+			[ "${#volume}" -le 16 ] || { error 'Ext volume labels are limited to 16 bytes.'; return 1; }
+			case "$unit" in
+				'') ;;
+				'%') uint "$reserve" && [ "$reserve" -le 50 ] || { error 'Use a reserved percentage from 0 to 50.'; return 1; } ;;
+				MB|GB|TB)
+					command -v tune2fs >/dev/null || { error 'Install tune2fs to reserve a fixed amount of space.'; return 1; }
+					uint "$reserve" && [ "$reserve" -le 8388608 ] || { error 'Invalid reserved space.'; return 1; }
+					;;
+				*) error 'Invalid reserved-space unit.'; return 1 ;;
+			esac
+			;;
+		vfat|fat32|fat16)
+			[ "${#volume}" -le 11 ] || { error 'FAT volume labels are limited to 11 bytes.'; return 1; }
+			;;
+	esac
+	return 0
+}
+
+reserved_blocks() {
+	case "$2" in
+		MB) printf '%s' "$(( $1 * 256 ))" ;;
+		GB) printf '%s' "$(( $1 * 262144 ))" ;;
+		TB) printf '%s' "$(( $1 * 268435456 ))" ;;
+	esac
+}
+
+format_node() {
+	local fs="$1" volume="$2" reserve="$3" unit="$4" cmd blocks='' sectors flags
+	format_args_valid "$@" && same_disk && write_allowed || return 1
+	cmd="$(formatter "$fs")" || return 1
+	set --
+	case "$fs" in
+		ext2|ext3|ext4)
+			set -- -F
+			case "$unit" in
+				'%') set -- "$@" -m "$reserve" ;;
+				MB|GB|TB)
+					blocks="$(reserved_blocks "$reserve" "$unit")"
+					sectors="$(cat "$sys/size")"
+					[ "$((blocks * 8))" -lt "$sectors" ] || { error 'Reserved space exceeds the partition capacity.'; return 1; }
+					set -- "$@" -b 4096 -m 0
+					;;
+			esac
+			flags=-L
+			;;
+		f2fs) set -- -f; flags=-l ;;
+		btrfs) set -- -f; flags=-L ;;
+		ntfs) set -- -f; flags=-L ;;
+		vfat|fat32) set -- -F 32; flags=-n ;;
+		fat16) set -- -F 16; flags=-n ;;
+		exfat) flags=-L ;;
+		swap) flags=-L ;;
+	esac
+	[ -z "$volume" ] || set -- "$@" "$flags" "$volume"
+	printf 'Formatting %s (%s)\n' "$node" "$fs"
+	"$cmd" "$@" "$node" || return 1
+	[ -z "$blocks" ] || tune2fs -r "$blocks" "$node"
+}
+
+find_partition() {
+	local wanted="$1" candidate name
+	for candidate in "/sys/class/block/${disk##*/}"/*/partition; do
+		[ -r "$candidate" ] && [ "$(cat "$candidate")" = "$wanted" ] || continue
+		name="${candidate%/*}"
+		resolve_device "${name##*/}" && return 0
+	done
+	return 1
+}
+
+# The kernel expresses start and size in 512-byte units even on 4Kn disks.
+wait_geometry() {
+	local wanted="$1" start="$2" end="$3" n
+	for n in 1 2 3 4 5 6 7 8 9 10; do
+		if find_partition "$wanted" &&
+		   [ "$(cat "$sys/start")" = "$((start * sector_size / 512))" ] &&
+		   [ "$(cat "$sys/size")" = "$(((end - start + 1) * sector_size / 512))" ]; then
+			same_disk
+			return
+		fi
+		sleep 1
+	done
+	error 'The partition table changed, but the kernel did not expose the expected partition geometry.'
+}
+
+create_partition() {
+	local kind="$1" start_arg="$2" end_arg="$3" bytes="$4" requested="$5"
+	local fs="$6" volume="$7" reserve="$8" unit="$9"
+	local row region_start region_end inside start end alignment part hint signatures
+	same_disk && table_writable "$disk" || { error 'The partition table is protected or the disk is in use.'; return 1; }
+	case "$kind" in primary|extended|logical) ;; *) error 'Invalid partition type.'; return 1 ;; esac
+	[ -z "$bytes" ] || { uint "$bytes" && [ "$bytes" -gt 0 ]; } || { error 'Invalid partition size.'; return 1; }
+	if [ "$kind" = extended ]; then
+		[ -z "$fs" ] || { error 'An extended partition cannot hold a filesystem.'; return 1; }
+	elif [ -n "$fs" ]; then
+		format_args_valid "$fs" "$volume" "$reserve" "$unit" || return 1
+	fi
+	read_geometry "$disk" || { error 'Unable to read the partition table.'; return 1; }
+	case "$layout" in
+		unknown)
+			case "$requested:$kind:$start_arg:$end_arg" in
+				gpt:primary::|msdos:primary::|msdos:extended::) ;;
+				*) error 'Select a partition table for the blank disk.'; return 1 ;;
+			esac
+			signatures="$(wipefs --noheadings --output TYPE "$disk")" || return 1
+			[ -z "$signatures" ] && [ -z "$rows" ] || { error 'The disk already contains a filesystem or partition table.'; return 1; }
+			alignment=$((1048576 / sector_size))
+			part="$(cat "/sys/class/block/${disk##*/}/size")"
+			[ -z "$bytes" ] || { [ "$bytes" -ge "$sector_size" ] && [ "$((bytes / sector_size))" -le "$((part * 512 / sector_size - alignment - 34))" ]; } ||
+				{ error 'The requested size exceeds the available space.'; return 1; }
+			parted -s -- "$disk" mklabel "$requested" || return 1
+			read_geometry "$disk" || return 1
+			;;
+		gpt|msdos)
+			[ "$requested" = "$layout" ] && uint "$start_arg" && uint "$end_arg" ||
+				{ error 'The partition layout changed. Refresh the disk.'; return 1; }
+			;;
+		*) error 'This partition table is read-only in Disk Manager.'; return 1 ;;
+	esac
+	[ "$kind:$layout" = primary:gpt ] || [ "$layout" = msdos ] || return 1
+	[ "$kind" != extended ] || [ -z "$extended_start" ] || { error 'The disk already has an extended partition.'; return 1; }
+
+	alignment=$((1048576 / sector_size))
+	for row in $rows; do
+		[ "${row##*:}" = free ] || continue
+		IFS=: read -r part region_start region_end inside <<EOF
+$row
+EOF
+		inside=no
+		if [ -n "$extended_start" ] && [ "$region_start" -ge "$extended_start" ] && [ "$region_end" -le "$extended_end" ]; then
+			inside=yes
+		fi
+		case "$kind:$inside" in logical:yes|primary:no|extended:no) ;; *) continue ;; esac
+		[ -z "$start_arg" ] || { [ "$start_arg" = "$region_start" ] && [ "$end_arg" = "$region_end" ]; } || continue
+		start=$(((region_start + alignment - 1) / alignment * alignment))
+		# Leave room for the EBR when a logical partition starts at an aligned gap.
+		[ "$kind" != logical ] || [ "$start" -gt "$region_start" ] || start=$((start + alignment))
+		end="$region_end"
+		if [ -n "$bytes" ]; then
+			[ "$bytes" -ge "$sector_size" ] || return 1
+			end=$((start + bytes / sector_size - 1))
+		fi
+		[ "$end" -ge "$start" ] && [ "$end" -le "$region_end" ] && break
+		start=
+	done
+	[ -n "$start" ] || { error 'The selected free region cannot fit the requested partition.'; return 1; }
+	case "$fs:$unit" in
+		ext[234]:MB|ext[234]:GB|ext[234]:TB)
+			local blocks
+			blocks="$(reserved_blocks "$reserve" "$unit")"
+			[ "$((blocks * 4096))" -lt "$(((end - start + 1) * sector_size))" ] ||
+				{ error 'Reserved space exceeds the partition capacity.'; return 1; }
+			;;
+	esac
+
+	case "$fs" in
+		ext2|ext3|ext4|ntfs|btrfs|f2fs|fat16) hint="$fs" ;;
+		vfat|fat32|exfat) hint=fat32 ;;
+		swap) hint=linux-swap ;;
+		*) hint=ext2 ;;
+	esac
+	case "$kind" in
+		extended) set -- "$kind" ;;
+		*) set -- "$kind" "$hint" ;;
+	esac
+	parted -s -a optimal -- "$disk" mkpart "$@" "${start}s" "${end}s" || return 1
+	[ "$kind" != extended ] || return 0
+
+	read_geometry "$disk" || return 1
+	for row in $rows; do
+		case "$row" in
+			*:"$start":"$end":"$kind")
+				part="${row%%:*}"
+				wait_geometry "$part" "$start" "$end" || return 1
+				[ -z "$fs" ] || format_node "$fs" "$volume" "$reserve" "$unit" ||
+					{ error 'The partition was created, but formatting failed.'; return 1; }
+				return 0
+				;;
+		esac
+	done
+	error 'The new partition could not be identified by its sector range.'
+}
+
+delete_partition() {
+	local row
+	same_disk && table_writable "$disk" && read_geometry "$disk" || return 1
+	case "$layout" in gpt|msdos) ;; *) return 1 ;; esac
+	for row in $rows; do
+		case "$row" in
+			"$number":*:extended)
+				case "$rows" in
+					*:logical*) error 'Delete the logical partitions before deleting the extended partition.'; return 1 ;;
+				esac
+				;;
+		esac
+	done
+	parted -s -- "$disk" rm "$number"
+}
+
+resize_partition() {
+	local bytes="$1" row part start end kind first last new_end limit fs rc target members
+	uint "$bytes" && same_disk && table_writable "$disk" && read_geometry "$disk" ||
+		{ error 'Invalid size, or the partition table is protected or in use.'; return 1; }
+	case "$layout" in gpt|msdos) ;; *) return 1 ;; esac
+	fs="$(blkid -p -o value -s TYPE "$node")" || return 1
+	case "$fs" in
+		ext2|ext3|ext4) command -v e2fsck >/dev/null && command -v resize2fs >/dev/null || return 1 ;;
+		btrfs) command -v btrfs >/dev/null || return 1 ;;
+		*) error 'This filesystem does not support expansion.'; return 1 ;;
+	esac
+	for row in $rows; do
+		case "$row" in
+			"$number":*:primary|"$number":*:logical)
+				IFS=: read -r part start end kind <<EOF
+$row
+EOF
+				break ;;
+		esac
+	done
+	[ -n "$start" ] || return 1
+	limit="$end"
+	for row in $rows; do
+		[ "${row##*:}" = free ] || continue
+		IFS=: read -r part first last kind <<EOF
+$row
+EOF
+		[ "$first" -eq "$((end + 1))" ] || continue
+		case "$extended_end" in
+			'') ;;
+			*) [ "$start" -gt "$extended_end" ] || [ "$start" -lt "$extended_start" ] || [ "$last" -le "$extended_end" ] || continue ;;
+		esac
+		limit="$last"
+		break
+	done
+	new_end=$((start + bytes / sector_size - 1))
+	[ "$new_end" -ge "$end" ] && [ "$new_end" -le "$limit" ] ||
+		{ error 'The new size must fit the adjacent free space.'; return 1; }
+
+	case "$fs" in
+		ext2|ext3|ext4)
+			rc=0
+			e2fsck -f -p "$node" || rc=$?
+			[ "$rc" -le 1 ] || { error 'Filesystem check failed. The partition was not changed.'; return 1; }
+			;;
+		btrfs)
+			members="$(btrfs filesystem show --raw "$node")" || return 1
+			printf '%s\n' "$members" | grep -Eq '^[[:space:]]*Total devices 1[[:space:]]' ||
+				{ error 'Only single-device Btrfs filesystems can be expanded.'; return 1; }
+			btrfs check --readonly "$node" || return 1
+			;;
+	esac
+	part="$number"
+	if [ "$new_end" -gt "$end" ]; then
+		parted -s -- "$disk" resizepart "$part" "${new_end}s" &&
+			wait_geometry "$part" "$start" "$new_end" || return 1
+	fi
+	case "$fs" in
+		ext2|ext3|ext4)
+			resize2fs "$node" || { error 'Filesystem expansion failed. Retry with the current partition size.'; return 1; }
+			;;
+		btrfs)
+			target="$job/mount"
+			mkdir "$target" && mount -t btrfs -o nosuid,nodev "$node" "$target" || return 1
+			rc=0
+			btrfs filesystem resize max "$target" || rc=1
+			umount "$target" && rmdir "$target" || rc=1
+			return "$rc"
+			;;
+	esac
+}
+
+valid_target() {
+	case "$1" in
+		/mnt/*|/media/*|/srv/*|/opt/*) ;;
+		*) return 1 ;;
+	esac
+	case "$1/" in
+		*//*|*/./*|*/../*|*[[:cntrl:]]*) return 1 ;;
+	esac
+	# Canonicalize each existing component before mkdir can follow a link.
+	local target="$1"
+	while [ ! -e "$target" ] && [ ! -L "$target" ]; do target="${target%/*}"; done
+	[ "$(readlink -f "$target")" = "$target" ]
+}
+
+encode_mountpoint() {
+	printf '%s' "$1" | sed 's/\\/\\134/g; s/ /\\040/g; s/\t/\\011/g'
+}
+
+mount_partition() {
+	local target="$1" options="$2" fs option source
+	same_disk && ! partition_protected "$node" "$disk" && ! is_busy "$node" ||
+		{ error 'The partition is protected or in use.'; return 1; }
+	valid_target "$target" || { error 'Use a mount point below /mnt, /media, /srv or /opt.'; return 1; }
+	fs="$(blkid -p -o value -s TYPE "$node")" || { error 'No filesystem found.'; return 1; }
+	case "$fs" in
+		''|swap|*[!a-zA-Z0-9_+-]*) error 'This filesystem cannot be mounted.'; return 1 ;;
+		ntfs)
+			if grep -qw ntfs3 /proc/filesystems || [ -f "/lib/modules/$(uname -r)/ntfs3.ko" ]; then fs=ntfs3; fi
+			;;
+	esac
+	options="${options:-defaults}"
+	case "$options" in *[!a-zA-Z0-9_,=.:-]*) error 'Invalid mount options.'; return 1 ;; esac
+	source="$options"
+	while [ -n "$source" ]; do
+		option="${source%%,*}"
+		case "$option" in
+			defaults|ro|rw|nosuid|nodev|noexec|sync|async|dirsync|noatime|nodiratime|relatime|strictatime|discard|uid=[0-9]*|gid=[0-9]*|umask=[0-7]*|dmask=[0-7]*|fmask=[0-7]*|subvolid=[0-9]*|compress=*|errors=continue|errors=remount-ro)
+				;;
+			*) error 'Unsupported mount option.'; return 1 ;;
+		esac
+		case "$source" in *,*) source="${source#*,}" ;; *) break ;; esac
+	done
+	# Refuse to cover a mounted filesystem or nonempty directory.
+	MDM_MOUNT="$(encode_mountpoint "$target")" awk '$5 == ENVIRON["MDM_MOUNT"] { found = 1 } END { exit !found }' /proc/self/mountinfo &&
+		{ error 'The mount point is already in use.'; return 1; }
+	mkdir -p "$target" && [ -z "$(ls -A "$target")" ] ||
+		{ error 'The mount point must be an empty directory.'; return 1; }
+	mount -t "$fs" -o "$options" "$node" "$target"
+}
+
+unmount_partition() {
+	local target="$1" encoded
+	same_disk && ! partition_protected "$node" "$disk" && ! system_path "$target" || return 1
+	# mountinfo escapes spaces and backslashes. Compare the requested target
+	# literally with the block node's mount, then pass it as one argument.
+	encoded="$(encode_mountpoint "$target")"
+	case "$target" in /*) ;; *) return 1 ;; esac
+	mounts_for "$node" | grep -Fxq -- "$encoded" || { error 'The partition is no longer mounted at that path.'; return 1; }
+	[ "$(MDM_MOUNT="$encoded" awk '$5 == ENVIRON["MDM_MOUNT"] { ++n } END { print n + 0 }' /proc/self/mountinfo)" -le 1 ] || return 1
+	umount "$target"
+}
+
+disk_list() {
+	local entry
+	set --
+	for entry in /sys/class/block/*; do
+		disk_name "${entry##*/}" && [ -b "/dev/${entry##*/}" ] && set -- "$@" "/dev/${entry##*/}"
+	done
+	local inventory='{"blockdevices":[]}'
+	[ "$#" -eq 0 ] || inventory="$(lsblk -d -J -b -o NAME,SIZE,VENDOR,MODEL -- "$@")" || return 1
+	json_init
+	json_add_string inventory "$inventory"
+	json_dump
+}
+
+disk_info() {
+	local inventory table entry name part table_ok=0 blank=0
+	resolve_device "$1" && [ -z "$number" ] || { reply_error 'Disk unavailable.'; return; }
+	inventory="$(lsblk -J -b -o NAME,TYPE,SIZE,RO,FSTYPE,LABEL,UUID,PARTLABEL,PARTUUID,PARTN,MOUNTPOINTS,FSUSED,FSAVAIL "$disk")" ||
+		{ reply_error 'Unable to read disk information.'; return; }
+	table="$(parted_table "$disk" 2>/dev/null)"
+	table_writable "$disk" && table_ok=1
+	if [ "$table_ok" = 1 ] && read_geometry "$disk" "$table" && [ "$layout" = unknown ]; then
+		local signatures
+		signatures="$(wipefs --noheadings --output TYPE "$disk" 2>/dev/null)" &&
+			[ -z "$signatures" ] && blank=1
+	fi
+
+	json_init
+	json_add_string inventory "$inventory"
+	json_add_string table "$table"
+	json_add_boolean table_writable "$table_ok"
+	json_add_boolean blank "$blank"
+	json_add_string seq "$(disk_sequence "$disk")"
+	json_add_object partitions
+	for entry in "/sys/class/block/${disk##*/}"/*/partition; do
+		[ -r "$entry" ] || continue
+		name="${entry%/*}"
+		name="${name##*/}"
+		part="/dev/$name"
+		json_add_object "$name"
+		json_add_string identity "$(partition_identity "$part")"
+		if partition_protected "$part" "$disk"; then json_add_boolean protected 1; fi
+		if is_busy "$part"; then json_add_boolean busy 1; fi
+		json_close_object
+	done
+	json_close_object
+	json_dump
+}
+
+capabilities() {
+	local fs resize_ext=0 resize_btrfs=0 reserve_blocks=0
+	command -v resize2fs >/dev/null && command -v e2fsck >/dev/null && resize_ext=1
+	command -v btrfs >/dev/null && resize_btrfs=1
+	command -v tune2fs >/dev/null && reserve_blocks=1
+	json_init
+	json_add_array filesystems
+	for fs in ext4 ext3 ext2 f2fs btrfs vfat fat16 ntfs exfat swap; do
+		formatter "$fs" >/dev/null && json_add_string '' "$fs"
+	done
+	json_close_array
+	json_add_boolean resize_ext "$resize_ext"
+	json_add_boolean resize_btrfs "$resize_btrfs"
+	json_add_boolean reserve_blocks "$reserve_blocks"
+	json_dump
+}
+
+packages() {
+	local installed manager
+	if command -v apk >/dev/null; then
+		installed="$(apk info)" || return 1
+		manager=package-manager
+	else
+		installed="$(opkg list-installed | awk '{print $1}')"
+		manager=opkg
+	fi
+	json_init
+	json_add_string installed "$installed"
+	json_add_string manager "$manager"
+	json_dump
+}
+
+smart() {
+	local data identity rc=1 type
+	resolve_device "$1" && [ -z "$number" ] || { reply_error 'Disk unavailable.'; return; }
+	if command -v smartctl >/dev/null; then
+		for type in auto sat ata; do
+			data="$(smartctl -a -j -d "$type" "$disk" 2>/dev/null)"
+			rc=$?
+			[ "$((rc & 3))" -ne 0 ] || break
+			case "$disk" in /dev/sd*) ;; *) break ;; esac
+		done
+	fi
+	json_init
+	if [ "$((rc & 3))" -eq 0 ]; then
+		json_add_string result "$data"
+	elif [ "${disk#/dev/nvme}" != "$disk" ] && command -v nvme >/dev/null; then
+		data="$(nvme smart-log "$disk" -o json 2>/dev/null)" &&
+			identity="$(nvme id-ctrl "$disk" -o json 2>/dev/null)" &&
+			json_add_string nvme "$data" && json_add_string identity "$identity"
+	fi
+	json_dump
+}
+
+run_operation() {
+	local method="$1" row
+	resolve_device "$device" || { error 'Block device unavailable.'; return 1; }
+	job_disk="$disk"
+	same_disk || return 1
+	if [ -n "$number" ] && [ "$(partition_identity "$node")" != "$identity" ]; then
+		error 'The partition changed. Refresh the partition list.'
+		return 1
+	fi
+	printf '%s: %s\n' "$method" "$node"
+	case "$method:$number" in
+		create_partition:) create_partition "$type" "$start" "$end" "$size" "$layout" "$fstype" "$label" "$reserved_space" "$reserved_unit" ;;
+		wipe_disk:)
+			table_writable "$disk" || { error 'The partition table is protected or the disk is in use.'; return 1; }
+			wipefs --all "$disk"
+			;;
+		delete_partition:[0-9]*) delete_partition ;;
+		resize_partition:[0-9]*) resize_partition "$new_size" ;;
+		format_partition:[0-9]*)
+			read_geometry "$disk" || return 1
+			for row in $rows; do
+				case "$row" in
+					"$number":*:extended) error 'An extended partition cannot hold a filesystem.'; return 1 ;;
+				esac
+			done
+			format_node "$fstype" "$label" "$reserved_space" "$reserved_unit"
+			;;
+		mount_partition:[0-9]*) mount_partition "$target" "$options" ;;
+		unmount_partition:[0-9]*) unmount_partition "$target" ;;
+		*) error 'Unexpected device type for this operation.' ;;
+	esac
+}
+
+open_state() {
+	[ -d "$STATE" ] || mkdir -m 0700 "$STATE" 2>/dev/null || :
+	[ ! -L "$STATE" ] && ls -ldn -- "$STATE" | awk '
+		$1 == "drwx------" && $3 == 0 { own = 1 }
+		END { exit !own }
+	'
+}
+
+start_operation() {
+	local method="$1" rc current old
+	open_state || { reply_error 'Unable to open operation state.'; return; }
+	exec 9>>"$STATE/lock"
+	flock -n 9 || { reply_error 'Another disk operation is running.'; return; }
+	job="$(mktemp -d "$STATE/job.XXXXXXXX")" || { reply_error 'Unable to create an operation.'; return; }
+	current="${job##*/}"
+	# Record order explicitly because multiple jobs can finish in one second.
+	{
+		printf '%s\n' "$current"
+		if [ -r "$STATE/history" ]; then head -n 7 "$STATE/history"; fi
+	} > "$job/history" || { reply_error 'Unable to record the operation.'; return; }
+	if [ -r "$STATE/history" ]; then
+		sed -n '8,$p' "$STATE/history" | while read -r old; do
+			if valid_job "$old" && [ ! -d "$STATE/$old/mount" ]; then rm -r -- "${STATE:?}/${old:?}"; fi
+		done
+	fi
+	mv "$job/history" "$STATE/history" || { reply_error 'Unable to record the operation.'; return; }
+	(
+		rc=0
+		run_operation "$method" || rc=$?
+		if [ "$rc" -eq 0 ]; then
+			printf 'Operation completed.\n'
+		else
+			printf 'Operation failed (exit %s).\n' "$rc"
+		fi
+		printf '%s\n' "$rc" > "$job/result.new"
+		mv "$job/result.new" "$job/result"
+	) </dev/null >"$job/log" 2>&1 &
+	json_init
+	json_add_boolean success 1
+	json_add_string id "$current"
+	json_dump
+}
+
+valid_job() {
+	printf '%s\n' "$1" | grep -Eq '^job\.[A-Za-z0-9]{8}$' && [ -d "$STATE/$1" ] && [ ! -L "$STATE/$1" ]
+}
+
+check_operation() {
+	local path="$STATE/$1" running=0 result=1
+	open_state && valid_job "$1" || { reply_error 'Disk operation not found.'; return; }
+	if [ ! -r "$path/result" ] && [ "$(head -n 1 "$STATE/history")" = "$1" ]; then
+		exec 9>>"$STATE/lock"
+		flock -n 9 || running=1
+	fi
+	json_init
+	json_add_boolean running "$running"
+	if [ "$running" = 0 ]; then
+		[ ! -r "$path/result" ] || read -r result < "$path/result"
+		json_add_int exitcode "$result"
+		json_add_string log "$(tail -c 16384 "$path/log")"
+	fi
+	json_dump
+}
+
+operation_log() {
+	local current
+	open_state || { reply_error 'Unable to open operation state.'; return; }
+	current="$(head -n 1 "$STATE/history" 2>/dev/null)"
+	json_init
+	if valid_job "$current"; then
+		json_add_string log "$(tail -c 16384 "$STATE/$current/log")"
+	fi
+	json_dump
+}
+
+clear_log() {
+	local current
+	open_state || { reply_error 'Unable to open operation state.'; return; }
+	exec 9>>"$STATE/lock"
+	flock -n 9 || { reply_error 'Another disk operation is running.'; return; }
+	current="$(head -n 1 "$STATE/history" 2>/dev/null)"
+	if valid_job "$current"; then : > "$STATE/$current/log"; fi
+	json_init
+	json_add_boolean success 1
+	json_dump
+}
+
+signature() {
+	local field
+	json_add_object "$1"
+	shift
+	for field in "$@"; do json_add_string "$field" string; done
+	json_close_object
+}
+
+case "$1" in
+	list)
+		json_init
+		signature list_disks
+		signature disk_info device
+		signature capabilities
+		signature packages
+		signature smart device
+		signature check_operation id
+		signature operation_log
+		signature clear_log
+		signature create_partition device seq type start end size layout fstype label reserved_space reserved_unit
+		signature delete_partition device seq identity
+		signature resize_partition device seq identity new_size
+		signature format_partition device seq identity fstype label reserved_space reserved_unit
+		signature wipe_disk device seq
+		signature mount_partition device seq identity target options
+		signature unmount_partition device seq identity target
+		json_dump
+		;;
+	call)
+		read -r input
+		json_load "$input" || { reply_error 'Invalid disk operation.'; exit 0; }
+		json_get_vars device seq identity type start end size layout fstype label reserved_space reserved_unit new_size target options id
+		case "$2" in
+			list_disks) disk_list ;;
+			disk_info) disk_info "$device" ;;
+			capabilities) capabilities ;;
+			packages) packages ;;
+			smart) smart "$device" ;;
+			check_operation) check_operation "$id" ;;
+			operation_log) operation_log ;;
+			clear_log) clear_log ;;
+			create_partition|delete_partition|resize_partition|format_partition|wipe_disk|mount_partition|unmount_partition)
+				start_operation "$2" ;;
+			*) reply_error 'Unknown disk operation.' ;;
+		esac
+		;;
+esac

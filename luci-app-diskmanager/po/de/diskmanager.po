@@ -1,0 +1,914 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-diskmanager\n"
+"Language-Team: Rafał Wabik (IceG)\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:515
+msgid "%s · Current %s · Maximum %s"
+msgstr "%s · Aktuell %s · Maximal %s"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:17
+msgid "ATA/SATA Drivers"
+msgstr "ATA-/SATA-Treiber"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:26
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:45
+msgid "Airflow Temperature"
+msgstr "Luftstromtemperatur"
+
+# SMART
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:200
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:202
+msgid "Attribute"
+msgstr "Attribut"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:62
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:69
+msgid "Available Reserved Space"
+msgstr "Verfügbarer reservierter Speicherplatz"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:160
+msgid "Available Spare"
+msgstr "Verfügbare Reserve"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:160
+msgid "Available Spare Threshold"
+msgstr "Verfügbare Reservenschwelle"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:60
+msgid "Average W/E Cycle"
+msgstr "Durchschnittlicher Schreib-/Löschzyklus"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:23
+msgid "Calibration Retry Count"
+msgstr "Anzahl Kalibrierungswiederholungen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:74
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:150
+msgid "Capacity"
+msgstr "Kapazität"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:72
+msgid "Clear"
+msgstr "Löschen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:179
+msgid "Close"
+msgstr "Schließen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:76
+#: luci-app-diskmanager/root/usr/share/luci/menu.d/luci-app-diskmanager.json:14
+msgid "Configuration"
+msgstr "Konfiguration"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:122
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:167
+msgid "Controller Busy Time"
+msgstr "Controller-Auslastungszeit"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:428
+msgid "Could not start the disk operation."
+msgstr "Der Datenträgervorgang konnte nicht gestartet werden."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:209
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:480
+msgid "Create"
+msgstr "Erstellen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:480
+msgid "Create Partition"
+msgstr "Partition erstellen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:485
+msgid "Creating partition..."
+msgstr "Partition wird erstellt..."
+
+# NVMe
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:116
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:159
+msgid "Critical Warning"
+msgstr "Kritische Warnung"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:29
+msgid "Current Pending Sector"
+msgstr "Instabile Sektoren"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:98
+msgid "Data Address Mark Errors"
+msgstr "Datenadressmarkierungsfehler"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:118
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:162
+msgid "Data Units Read"
+msgstr "Gelesene Dateneinheiten"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:119
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:162
+msgid "Data Units Written"
+msgstr "Geschriebene Dateneinheiten"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:211
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:504
+msgid "Delete"
+msgstr "Löschen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:502
+msgid "Delete Partition"
+msgstr "Partition löschen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:505
+msgid "Deleting partition..."
+msgstr "Partition wird gelöscht..."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:145
+msgid "Device Model"
+msgstr "Gerätemodell"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:197
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:201
+msgid "Disk"
+msgstr "Datenträger"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:219
+#: luci-app-diskmanager/root/usr/share/luci/menu.d/luci-app-diskmanager.json:3
+#: luci-app-diskmanager/root/usr/share/luci/menu.d/luci-app-diskmanager.json:9
+msgid "Disk Manager"
+msgstr "Datenträgerverwaltung"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:36
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:88
+msgid "Disk Manager Log"
+msgstr "Protokoll der Datenträgerverwaltung"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:110
+msgid "Disk Shift"
+msgstr "Festplattenverschiebung"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:435
+msgid "Disk operation failed."
+msgstr "Datenträgervorgang fehlgeschlagen."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:558
+msgid "Disk wiped successfully"
+msgstr "Datenträger wurde bereinigt"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:56
+msgid "Download"
+msgstr "Herunterladen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:86
+msgid "Drive Temperature"
+msgstr "Laufwerkstemperatur"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:73
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:74
+msgid "End-to-End Error"
+msgstr "End-to-End-Fehler"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:87
+msgid "Endurance Remaining"
+msgstr "Verbleibende Ausdauer"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:42
+msgid "Erase Fail Count"
+msgstr "Anzahl Löschfehler"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:38
+msgid "Erase Fail Count Total"
+msgstr "Anzahl Löschfehler"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:126
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:167
+msgid "Error Log Entries"
+msgstr "Fehlerprotokolleinträge"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:210
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:517
+msgid "Expand"
+msgstr "Erweitern"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:514
+msgid "Expand Partition"
+msgstr "Partition vergrößern"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:521
+msgid "Expanding partition..."
+msgstr "Partition wird vergrößert …"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:314
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:461
+msgid "Extended"
+msgstr "Erweitert"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:153
+msgid "FAILED"
+msgstr "FEHLGESCHLAGEN"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:110
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:364
+msgid "File system"
+msgstr "Dateisystem"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:148
+msgid "Firmware Version"
+msgstr "Firmware-Version"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+msgid "Flags"
+msgstr "Flags"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:104
+msgid "Flying Height"
+msgstr "Flughöhe"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:212
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:495
+msgid "Format"
+msgstr "Formatieren"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:492
+msgid "Format Partition"
+msgstr "Partition formatieren"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:496
+msgid "Formatting partition..."
+msgstr "Partition wird formatiert..."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+msgid "Free"
+msgstr "Frei"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:54
+msgid "Free Fall Sensor"
+msgstr "Freifallsensor"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:46
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:47
+msgid "G-Sense Error Rate"
+msgstr "G-Sensor-Fehlerrate"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:85
+msgid "GMR Head Amplitude"
+msgstr "GMR-Kopfamplitude"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:96
+msgid "Grown Bad Block Count"
+msgstr "Anzahl neuer fehlerhafter Blöcke"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:28
+msgid "Hardware ECC Recovered"
+msgstr "Hardware-ECC wiederhergestellt"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:80
+msgid "Head Flying Hours"
+msgstr "Kopfflugstunden"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:89
+msgid "Head Health"
+msgstr "Kopfzustand"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:44
+msgid "High Fly Writes"
+msgstr "High-Fly-Schreibvorgänge"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:120
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:163
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:164
+msgid "Host Read Commands"
+msgstr "Host-Lesebefehle"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:121
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:163
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:164
+msgid "Host Write Commands"
+msgstr "Host-Schreibbefehle"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:93
+msgid "Host Writes 32MiB"
+msgstr "Host-Schreibvorgänge (32MiB)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+msgid "Id"
+msgstr "Id"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:82
+msgid "Installed"
+msgstr "Installiert"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:85
+msgid "Install…"
+msgstr "Installieren…"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:135
+msgid "Invalid partition size."
+msgstr "Ungültige Partitionsgröße."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+msgid "Label"
+msgstr "Bezeichnung"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:68
+msgid "Lifetime Reads GiB"
+msgstr "Gelesene Daten (GiB)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:67
+msgid "Lifetime Writes GiB"
+msgstr "Geschriebene Daten (GiB)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:19
+msgid "Linux file systems"
+msgstr "Linux-Dateisysteme"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:50
+msgid "Load Cycle Count"
+msgstr "Anzahl Parkzyklen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:112
+msgid "Load Friction"
+msgstr "Ladereibung"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:111
+msgid "Load Retry Count"
+msgstr "Anzahl Ladewiederholungen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:113
+msgid "Load-in Time"
+msgstr "Ladezeit"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:83
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:84
+msgid "Load/Unload Retry Count"
+msgstr "Anzahl Park-/Entparkwiederholungen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:82
+msgid "Loaded Hours"
+msgstr "Betriebsstunden entparkt"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:175
+msgid "Loading S.M.A.R.T. data..."
+msgstr "Lade S.M.A.R.T.-Daten..."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:276
+msgid "Loading disk information..."
+msgstr "Datenträgerinformationen werden geladen..."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:314
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:459
+msgid "Logical"
+msgstr "Logisch"
+
+#: luci-app-diskmanager/root/usr/share/rpcd/acl.d/luci-app-diskmanager.json:3
+msgid "Manage disks and partitions"
+msgstr "Datenträger und Partitionen verwalten"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:59
+msgid "Maximum W/E Cycle"
+msgstr "Maximaler Schreib-/Löschzyklus"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:125
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:166
+msgid "Media Errors"
+msgstr "Medienfehler"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:61
+msgid "Media Wearout Indicator"
+msgstr "Medienabnutzungsindikator"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:58
+msgid "Minimum W/E Cycle"
+msgstr "Minimaler Schreib-/Löschzyklus"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:207
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:530
+msgid "Mount"
+msgstr "Einhängen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:530
+msgid "Mount options"
+msgstr "Einhängeoptionen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:530
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:544
+msgid "Mount point"
+msgstr "Einhängepunkt"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:533
+msgid "Mounted to %s"
+msgstr "Eingehängt unter %s"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:533
+msgid "Mounting..."
+msgstr "Wird eingehängt …"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:32
+msgid "Multi Zone Error Rate"
+msgstr "Mehrzonen-Fehlerrate"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:94
+msgid "NAND Writes 32MiB"
+msgstr "NAND-Schreibvorgänge (32MiB)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:16
+msgid "NVMe Drivers"
+msgstr "NVMe-Treiber"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:351
+msgid "No partitions found."
+msgstr "Keine Partitionen gefunden."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:272
+msgid "No supported disks found."
+msgstr "Keine unterstützten Datenträger gefunden."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:107
+msgid "Offline Seek Performance"
+msgstr "Offline-Positionierungsleistung"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:30
+msgid "Offline Uncorrectable"
+msgstr "Offline nicht korrigierbar"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:96
+msgid "Optional"
+msgstr "Optional"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:153
+msgid "PASSED"
+msgstr "BESTANDEN"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:90
+msgid "POR Recovery Count"
+msgstr "POR-Wiederherstellungsanzahl"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:77
+msgid "Packages & Drivers"
+msgstr "Pakete und Treiber"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+msgid "Partition"
+msgstr "Partition"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:310
+msgid "Partition %d"
+msgstr "Partition %d"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:298
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:362
+msgid "Partition Layout"
+msgstr "Partitionslayout"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:485
+msgid "Partition created successfully"
+msgstr "Partition erfolgreich erstellt"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:505
+msgid "Partition deleted successfully"
+msgstr "Partition erfolgreich gelöscht"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:521
+msgid "Partition expanded successfully"
+msgstr "Partition wurde vergrößert"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:496
+msgid "Partition formatted successfully"
+msgstr "Partition erfolgreich formatiert"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:478
+msgid "Partition table"
+msgstr "Partitionstabelle"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:479
+msgid "Partition type"
+msgstr "Partitionstyp"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:365
+msgid "Partitions"
+msgstr "Partitionen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:65
+msgid "Percentage Lifetime Remaining"
+msgstr "Prozent verbleibende Lebensdauer"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:79
+msgid "Percentage Rated Life Used"
+msgstr "Prozent verbrauchte Lebensdauer"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:117
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:161
+msgid "Percentage Used"
+msgstr "Prozentsatz verwendet"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:24
+msgid "Power Cycle Count"
+msgstr "Anzahl Einschaltzyklen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:123
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:165
+msgid "Power Cycles"
+msgstr "Einschaltzyklen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:21
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:152
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:165
+msgid "Power On Hours"
+msgstr "Betriebsstunden"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:88
+msgid "Power On Hours and Milliseconds"
+msgstr "Betriebsstunden (Stunden und Millisekunden)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:48
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:49
+msgid "Power-Off Retract Count"
+msgstr "Anzahl Kopfrückzüge beim Ausschalten"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:314
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:459
+msgid "Primary"
+msgstr "Primär"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:70
+msgid "Program Fail Count"
+msgstr "Anzahl Programmierfehler"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:37
+msgid "Program Fail Count Total"
+msgstr "Anzahl Programmierfehler"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:322
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:345
+msgid "Protected"
+msgstr "Geschützt"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+msgid "Raw"
+msgstr "Raw"
+
+# SMART & Disk Info
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:14
+msgid "Raw Read Error Rate"
+msgstr "Lesefehlerrate"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:81
+msgid "Read Channel Margin"
+msgstr "Lesekanalreserve"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:57
+msgid "Read Error Retry Rate"
+msgstr "Lesewiederholungsrate"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:25
+msgid "Read Soft Error Rate"
+msgstr "Soft-Lesefehlerrate"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:52
+msgid "Reallocated Event Count"
+msgstr "Anzahl Neuzuordnungsereignisse"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:18
+msgid "Reallocated Sector Count"
+msgstr "Anzahl neu zugeordneter Sektoren"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:48
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:203
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:66
+msgid "Remaining Life"
+msgstr "Verbleibende Lebensdauer"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:95
+msgid "Remaining Life Left"
+msgstr "Verbleibende Lebensdauer"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:64
+msgid "Remaining Lifetime Percentage"
+msgstr "Verbleibende Lebensdauer (Prozent)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:503
+msgid "Remove the partition entry for %s?"
+msgstr "Partitionseintrag für %s entfernen?"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:553
+msgid "Remove the partition table and filesystem signatures from %s?"
+msgstr "Partitionstabelle und Dateisystemsignaturen von %s entfernen?"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:43
+msgid "Reported Uncorrectable Errors"
+msgstr "Gemeldete nicht korrigierbare Fehler"
+
+# Reserved space
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:99
+msgid "Reserved space"
+msgstr "Reservierter Speicherplatz"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:149
+msgid "Rotation Rate"
+msgstr "Drehzahl"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:99
+msgid "Run Out Cancel"
+msgstr "Überlaufabbruch"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:39
+msgid "Runtime Bad Block"
+msgstr "Fehlerhafte Blöcke"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:153
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:176
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:204
+msgid "S.M.A.R.T. Status"
+msgstr "S.M.A.R.T.-Status"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:18
+msgid "S.M.A.R.T. Tools"
+msgstr "S.M.A.R.T.-Werkzeuge"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:205
+msgid "S.M.A.R.T. data is unavailable for this device."
+msgstr "Für dieses Gerät sind keine S.M.A.R.T.-Daten verfügbar."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:63
+msgid "SSD Life Left"
+msgstr "Verbleibende SSD-Lebensdauer"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:92
+msgid "SSD Protect Mode"
+msgstr "SSD-Schutzmodus"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:19
+msgid "Seek Error Rate"
+msgstr "Positionierungsfehlerrate"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:20
+msgid "Seek Time Performance"
+msgstr "Positionierungsleistung"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:147
+msgid "Serial Number"
+msgstr "Seriennummer"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:102
+msgid "Shock Count Write Operation"
+msgstr "Anzahl Erschütterungen beim Schreiben"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:109
+msgid "Shock During Write"
+msgstr "Erschütterungen beim Schreiben"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:103
+msgid "Shock Rate Write Operation"
+msgstr "Erschütterungsrate beim Schreiben"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:126
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+msgid "Size"
+msgstr "Größe"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:100
+msgid "Soft ECC Correction"
+msgstr "Soft-ECC-Korrektur"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:97
+msgid "Soft Read Error Rate"
+msgstr "Soft-Lesefehlerrate"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:149
+msgid "Solid State Device"
+msgstr "Solid State Disk"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:106
+msgid "Spin Buzz"
+msgstr "Anlauf-Buzz"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:105
+msgid "Spin High Current"
+msgstr "Hoher Anlaufstrom"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:22
+msgid "Spin Retry Count"
+msgstr "Anzahl Anlaufwiederholungen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:16
+msgid "Spin Up Time"
+msgstr "Anlaufzeit"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:17
+msgid "Start Stop Count"
+msgstr "Start/Stopp-Anzahl"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:101
+msgid "TA Increase Count"
+msgstr "TA-Erhöhungsanzahl"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:151
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:159
+msgid "Temperature"
+msgstr "Temperatur"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:51
+msgid "Temperature Case"
+msgstr "Gehäusetemperatur"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:27
+msgid "Temperature Celsius"
+msgstr "Temperatur"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:41
+msgid "Temperature Exceed Count"
+msgstr "Anzahl Temperaturüberschreitungen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:557
+msgid "The device path does not match."
+msgstr "Der Gerätepfad stimmt nicht überein."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:520
+msgid "The new size must be at least the current size."
+msgstr "Die neue Größe muss mindestens der aktuellen Größe entsprechen."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:72
+msgid "Thermal Throttle Status"
+msgstr "Thermische Drosselungsstatus"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:493
+msgid "This will erase all data on %s."
+msgstr "Dadurch werden alle Daten auf %s gelöscht."
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+msgid "Thresh"
+msgstr "Schwelle"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:15
+msgid "Throughput Performance"
+msgstr "Durchsatzleistung"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:77
+msgid "Timed Workload Media Wear"
+msgstr "Zeitbasierte Workload-Medienabnutzung"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:114
+msgid "Torque Amplification Count"
+msgstr "Anzahl Drehmomentverstärkungen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:56
+msgid "Total LBAs Read"
+msgstr "Gesamtanzahl gelesener LBAs"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:55
+msgid "Total LBAs Written"
+msgstr "Gesamtanzahl geschriebener LBAs"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:53
+msgid "Transfer Error Rate"
+msgstr "Übertragungsfehlerrate"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:554
+msgid "Type the device path to confirm"
+msgstr "Gerätepfad zur Bestätigung eingeben"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:31
+msgid "UDMA CRC Error Count"
+msgstr "UDMA-CRC-Fehleranzahl"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:15
+msgid "USB Drivers"
+msgstr "USB-Treiber"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:313
+msgid "Unallocated"
+msgstr "Nicht zugewiesen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:309
+msgid "Unallocated space"
+msgstr "Nicht zugewiesener Speicherplatz"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:40
+msgid "Uncorrectable Error Count"
+msgstr "Anzahl nicht korrigierbarer Fehler"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:71
+msgid "Unexpected Power Loss Count"
+msgstr "Anzahl unerwarteter Stromausfälle"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:94
+msgid "Unformatted"
+msgstr "Unformatiert"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:100
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:125
+msgid "Unit"
+msgstr "Einheit"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:208
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:544
+msgid "Unmount"
+msgstr "Aushängen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:542
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:545
+msgid "Unmounted %s"
+msgstr "%s ausgehängt"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:542
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:545
+msgid "Unmounting..."
+msgstr "Wird ausgehängt …"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:124
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:166
+msgid "Unsafe Shutdowns"
+msgstr "Unsichere Abschaltungen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:91
+msgid "Unused Reserve NAND Blocks"
+msgstr "Ungenutzte NAND-Reserveblöcke"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:36
+msgid "Unused Reserved Block Count Total"
+msgstr "Ungenutzte reservierte Blöcke"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:123
+msgid "Use maximum"
+msgstr "Maximum verwenden"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:353
+msgid "Used"
+msgstr "Belegt"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:35
+msgid "Used Reserved Block Count Chip"
+msgstr "Verwendete reservierte Blöcke (Chip)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:34
+msgid "Used Reserved Block Count Total"
+msgstr "Verwendete reservierte Blöcke (gesamt)"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:200
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:202
+msgid "Value"
+msgstr "Wert"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:146
+msgid "Vendor"
+msgstr "Hersteller"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:108
+msgid "Vibration During Write"
+msgstr "Vibrationen beim Schreiben"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:102
+msgid "Volume label"
+msgstr "Datenträgerbezeichnung"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:33
+msgid "Wear Leveling Count"
+msgstr "Abnutzungsausgleichszähler"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:20
+msgid "Windows file systems"
+msgstr "Windows-Dateisysteme"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:213
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:555
+msgid "Wipe"
+msgstr "Löschen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:552
+msgid "Wipe Disk"
+msgstr "Festplatte löschen"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:558
+msgid "Wiping disk..."
+msgstr "Datenträger wird bereinigt …"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:75
+msgid "Workload Host Reads Percentage"
+msgstr "Prozentsatz Host-Lesevorgänge"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:76
+msgid "Workload Media Wear Indicator"
+msgstr "Workload-Medienabnutzungsindikator"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:78
+msgid "Workload Timer"
+msgstr "Workload-Timer"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:194
+msgid "Worst"
+msgstr "Schlechtester"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:115
+msgid "Write Error Rate"
+msgstr "Schreibfehlerrate"
