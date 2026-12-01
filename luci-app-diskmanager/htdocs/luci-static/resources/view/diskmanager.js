@@ -288,9 +288,7 @@ return view.extend({
 				throw new Error(data.error);
 			const disk = this.disk = JSON.parse(data.inventory).blockdevices[0];
 			const geometry = data.table ? JSON.parse(data.table).disk : null;
-			const layout = partitions.layout(geometry, disk, data.partitions, data.usable_lbas);
-			if (data.pending_reboot)
-				layout.rows = layout.rows.filter((row) => row.free || row.kind);
+			const layout = partitions.layout(geometry, disk, data.partitions, data.usable_lbas, data.pending_reboot);
 			if (data.blank)
 				layout.rows = [{ free: true, bytes: disk.size, available: disk.size, state: {} }];
 			const identities = new Set();
@@ -363,7 +361,7 @@ return view.extend({
 		for (const row of rows) {
 			const device = row.device;
 			const name = row.free ? _('Unallocated space') :
-				(device ? '/dev/' + device.name : _('Partition %d').format(row.number));
+				(row.pendingPath || (device ? partitions.path(row) : _('Partition %d').format(row.number)));
 			const fstype = partitions.filesystem(row);
 			const partLabel = device?.partlabel || row.name;
 			const labelText = partLabel && fstype ? '%s(%s)'.format(partLabel, fstype) : (partLabel || fstype || '-');
@@ -390,6 +388,8 @@ return view.extend({
 				value: device?.name || (row.free ? 'free-' + row.start : row.number),
 				'aria-label': name, change: () => choose(row, row.checkbox.checked)
 			});
+			if (row.pendingPath)
+				row.checkbox.title = _('The new partition table takes effect after reboot.');
 
 			if (segments.includes(row)) {
 				const caption = [E('strong', {}, labelText === '-' ? name : labelText)];
@@ -432,7 +432,7 @@ return view.extend({
 			tbody
 		]);
 
-		const mounted = (disk.mountpoints ?? []).some(Boolean) || rows.some((row) => partitions.mountpoints(row).length > 0);
+		const mounted = [disk, ...(disk.children ?? [])].some((device) => device.mountpoints?.some(Boolean));
 		const status = E('p', { class: 'mount-status' }, [
 			_('Mount Status') + ': ',
 			E('span', { class: mounted ? 'mounted' : '' }, mounted ? _('Mounted') : _('Not mounted'))
@@ -535,13 +535,25 @@ return view.extend({
 			const job = await call(request);
 			if (!job.success || !job.id)
 				throw new Error(job.error || _('Could not start the disk operation.'));
-			let state;
-			do {
+			let failures = 0;
+			for (;;) {
 				await new Promise((resolve) => window.setTimeout(resolve, 700));
-				state = await checkOperation(job.id);
-			} while (state.running);
-			if (state.exitcode !== 0)
-				throw new Error(state.error || state.log || _('Disk operation failed.'));
+				let state;
+				try {
+					state = await checkOperation(job.id);
+				}
+				catch (error) {
+					if (++failures === 5)
+						throw new Error(_('Unable to check disk operation %s. Check the operation log before retrying.').format(job.id));
+					continue;
+				}
+				failures = 0;
+				if (state.running)
+					continue;
+				if (state.exitcode !== 0)
+					throw new Error(state.error || state.log || _('Disk operation failed.'));
+				break;
+			}
 			ui.addTimeLimitedNotification(null, E('p', {}, success), 5000, 'info');
 		}
 		catch (error) {
@@ -552,8 +564,7 @@ return view.extend({
 			this.status.classList.remove('spinning');
 			this.status.textContent = '';
 			this.status.hidden = true;
-			await warnings.update();
-			await this.refreshDisk();
+			await Promise.all([this.refreshDisk(), warnings.update()]);
 		}
 	},
 

@@ -151,7 +151,8 @@ read_geometry() {
 	[ -n "$layout" ] || return 1
 	json_get_var sector_size logical-sector-size
 	case "$sector_size" in 512|1024|2048|4096) ;; *) return 1 ;; esac
-	if [ "$layout" = gpt ] && usable="$(gpt_usable_lbas "$1" "$sector_size")"; then
+	if [ "$layout" = gpt ]; then
+		usable="$(gpt_usable_lbas "$1" "$sector_size")" || return 1
 		read -r gpt_first gpt_last <<EOF
 $usable
 EOF
@@ -373,7 +374,7 @@ wait_geometry() {
 create_partition() {
 	local kind="$1" start_arg="$2" end_arg="$3" bytes="$4" requested="$5"
 	local fs="$6" volume="$7" reserve="$8" unit="$9"
-	local row region_start region_end inside start end alignment part signatures
+	local row region_start region_end inside start end alignment part signatures capacity
 	same_disk && disk_writable "$disk" || { error 'The disk is read-only or used as a whole device.'; return 1; }
 	case "$kind" in primary|extended|logical) ;; *) error 'Invalid partition type.'; return 1 ;; esac
 	[ -z "$bytes" ] || { uint "$bytes" && [ "$bytes" -gt 0 ]; } || { error 'Invalid partition size.'; return 1; }
@@ -396,9 +397,15 @@ create_partition() {
 			signatures="$(wipefs --noheadings --output TYPE "$disk")" || return 1
 			[ -z "$signatures" ] && [ -z "$rows" ] || { error 'The disk already contains a filesystem or partition table.'; return 1; }
 			alignment=$((1048576 / sector_size))
-			part="$(cat "/sys/class/block/${disk##*/}/size")"
-			[ -z "$bytes" ] || { [ "$bytes" -ge "$sector_size" ] && [ "$((bytes / sector_size))" -le "$((part * 512 / sector_size - alignment - 34))" ]; } ||
+			read -r part < "/sys/class/block/${disk##*/}/size" && uint "$part" || return 1
+			capacity=$((part / (sector_size / 512) - alignment))
+			# Parted uses a 16 KiB entry array and one backup header sector for a new GPT.
+			[ "$requested" != gpt ] || capacity=$((capacity - 16384 / sector_size - 1))
+			[ "$capacity" -gt 0 ] || { error 'The selected free region cannot fit the requested partition.'; return 1; }
+			[ -z "$bytes" ] || { [ "$bytes" -ge "$sector_size" ] && [ "$((bytes / sector_size))" -le "$capacity" ]; } ||
 				{ error 'The requested size exceeds the available space.'; return 1; }
+			[ -z "$bytes" ] || capacity=$((bytes / sector_size))
+			reserve_fits "$fs" "$reserve" "$unit" "$((capacity * (sector_size / 512)))" || return 1
 			parted -s -- "$disk" mklabel "$requested" || return 1
 			read_geometry "$disk" || return 1
 			;;
@@ -533,6 +540,8 @@ EOF
 
 select_partitions() {
 	local action="$1" anchor="$node" peers_type key keys peer_device peer_id peer_confirmation
+	[ "$action" = format ] || sfdisk --dump -- "$disk" > "$job/table.before" ||
+		{ error 'Unable to read the partition table.'; return 1; }
 	read_geometry "$disk" || { error 'Unable to verify the partition table.'; return 1; }
 	disk_writable "$disk" ||
 		{ error 'The disk is read-only or used as a whole device.'; return 1; }
@@ -636,7 +645,6 @@ add_gpt_partition() {
 
 prepare_table() {
 	local keep="$1" drop="$2" sectors="$3" prefix="$disk"
-	sfdisk --dump -- "$disk" > "$job/table.before" || return 1
 	case "$disk" in *[0-9]) prefix="${disk}p" ;; esac
 	# Preserve the disk ID and all untouched entries. The retained entry keeps
 	# its start sector, partition type, GPT attributes, name and UUID.
@@ -695,8 +703,13 @@ save_reboot_table() {
 		record_warning reboot
 }
 
+clear_reboot_table() {
+	local name="${disk##*/}"
+	rm -f -- "$STATE/reboot.$name" "$STATE/before.$name" "$STATE/before.$name.gpt"
+}
+
 apply_table() {
-	local item anchor="$node" had_warning=0 name="${disk##*/}"
+	local item anchor="$node" had_warning=0
 	same_disk && disk_writable "$disk" || return 1
 	[ "$layout" != msdos ] || table_idle "$disk" || { error 'Unmount all partitions before editing an MBR disk.'; return 1; }
 	for item in $targets; do
@@ -712,6 +725,11 @@ apply_table() {
 	else
 		save_reboot_table || { error 'Unable to save the current partition table.'; return 1; }
 	fi
+	if ! same_disk || ! table_matches "$job/table.before"; then
+		[ "$had_warning" = 1 ] || clear_reboot_table
+		error 'The partition table changed. Refresh the disk.'
+		return 1
+	fi
 
 	# Keep the running kernel's mapping, including the mounted SquashFS root.
 	if write_table < "$job/table.after" && table_matches "$job/table.after" &&
@@ -719,11 +737,9 @@ apply_table() {
 		printf '%s\n' 'Partition table written. The running kernel will use the new layout after a reboot.'
 		return 0
 	fi
-	if same_disk && write_table < "$job/table.before" && table_matches "$job/table.before"; then
-		if [ "$had_warning" = 0 ]; then
-			rm -- "$STATE/reboot.$name" "$STATE/before.$name"
-			[ ! -e "$STATE/before.$name.gpt" ] || rm -- "$STATE/before.$name.gpt"
-		fi
+	if same_disk && { table_matches "$job/table.before" ||
+	   { disk_writable "$disk" && write_table < "$job/table.before" && table_matches "$job/table.before"; }; }; then
+		[ "$had_warning" = 1 ] || clear_reboot_table
 		error 'The previous partition table was restored.'
 		return 1
 	fi
@@ -1102,17 +1118,21 @@ run_operation() {
 	esac
 }
 
-open_state() {
-	[ -d "$STATE" ] || mkdir -m 0700 "$STATE" 2>/dev/null || :
-	[ ! -L "$STATE" ] && ls -ldn -- "$STATE" | awk '
+valid_state() {
+	[ -d "$STATE" ] && [ ! -L "$STATE" ] && ls -ldn -- "$STATE" | awk '
 		$1 == "drwx------" && $3 == 0 { own = 1 }
 		END { exit !own }
 	'
 }
 
+open_state() {
+	[ -d "$STATE" ] || mkdir -m 0700 "$STATE" 2>/dev/null || :
+	valid_state
+}
+
 pending_layout() {
 	local path="$STATE/reboot.${1##*/}" previous
-	[ -r "$path" ] && read -r previous < "$path" && [ "$previous" = "$(disk_sequence "$1")" ]
+	valid_state && [ -r "$path" ] && read -r previous < "$path" && [ "$previous" = "$(disk_sequence "$1")" ]
 }
 
 record_warning() {
@@ -1125,17 +1145,19 @@ partition_warnings() {
 	local warning path device previous
 	json_init
 	json_add_array warnings
-	for path in "$STATE"/reboot.* "$STATE"/formatted.*; do
-		[ -f "$path" ] || continue
-		warning="${path##*/}"
-		device="/dev/${warning#*.}"
-		disk_name "${device##*/}" && [ -b "$device" ] || continue
-		read -r previous < "$path" && [ "$previous" = "$(disk_sequence "$device")" ] || continue
-		json_add_object ''
-		json_add_string device "$device"
-		json_add_string kind "${warning%%.*}"
-		json_close_object
-	done
+	if valid_state; then
+		for path in "$STATE"/reboot.* "$STATE"/formatted.*; do
+			[ -f "$path" ] || continue
+			warning="${path##*/}"
+			device="/dev/${warning#*.}"
+			disk_name "${device##*/}" && [ -b "$device" ] || continue
+			read -r previous < "$path" && [ "$previous" = "$(disk_sequence "$device")" ] || continue
+			json_add_object ''
+			json_add_string device "$device"
+			json_add_string kind "${warning%%.*}"
+			json_close_object
+		done
+	fi
 	json_close_array
 	json_dump
 }
@@ -1187,7 +1209,7 @@ start_operation() {
 	{
 		printf '%s\n' "$current"
 		if [ -r "$STATE/history" ]; then head -n 7 "$STATE/history"; fi
-	} > "$job/history" || { reply_error 'Unable to record the operation.'; return; }
+	} > "$job/history" && : > "$job/log" || { reply_error 'Unable to record the operation.'; return; }
 	if [ -r "$STATE/history" ]; then
 		sed -n '8,$p' "$STATE/history" | while read -r old; do
 			if valid_job "$old" && [ ! -d "$STATE/$old/mount" ]; then rm -r -- "${STATE:?}/${old:?}"; fi
@@ -1227,7 +1249,7 @@ check_operation() {
 	if [ "$running" = 0 ]; then
 		[ ! -r "$path/result" ] || read -r result < "$path/result"
 		json_add_int exitcode "$result"
-		json_add_string log "$(tail -c 16384 "$path/log")"
+		json_add_string log "$(tail -c 16384 "$path/log" 2>/dev/null)"
 	fi
 	json_dump
 }
@@ -1238,7 +1260,7 @@ operation_log() {
 	current="$(head -n 1 "$STATE/history" 2>/dev/null)"
 	json_init
 	if valid_job "$current"; then
-		json_add_string log "$(tail -c 16384 "$STATE/$current/log")"
+		json_add_string log "$(tail -c 16384 "$STATE/$current/log" 2>/dev/null)"
 	fi
 	json_dump
 }

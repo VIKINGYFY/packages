@@ -9,9 +9,10 @@ function sector(value) {
 	return Number(String(value).replace(/s$/, ''));
 }
 
-function layout(geometry, disk, states, usableLbas) {
+function layout(geometry, disk, states, usableLbas, pending) {
 	const label = geometry?.label;
 	const sectorSize = geometry?.['logical-sector-size'] ?? 512;
+	const prefix = /\d$/.test(disk.name) ? disk.name + 'p' : disk.name;
 	const entries = geometry?.partitions ?? [];
 	const extended = entries.find((entry) => entry.type === 'extended');
 	const devices = new Map((disk.children ?? []).filter((entry) => entry.type === 'part')
@@ -34,18 +35,27 @@ function layout(geometry, disk, states, usableLbas) {
 			if (inside && aligned === start)
 				aligned += alignment;
 			const available = aligned <= end ? (end - aligned + 1) * sectorSize : 0;
-			rows.push({ free: true, inside, start, end, bytes, available });
+			rows.push({ free: true, inside, start, end, bytes, available, state: {} });
 			continue;
 		}
 		const number = Number(entry.number);
-		const device = devices.get(number);
+		const current = devices.get(number);
+		const state = states?.[current?.name] ?? {};
+		const device = pending && !state.identity ? null : current;
 		devices.delete(number);
-		rows.push({ number, kind: entry.type, name: entry.name, inside, start, end, bytes, device });
+		const row = { number, kind: entry.type, name: entry.name, inside, start, end, bytes, device, state };
+		if (pending && !device) {
+			row.pendingPath = '/dev/' + prefix + number;
+			row.state = label === 'gpt' ? {
+				protected: state.protected, system: state.system, running_root: state.running_root
+			} : {};
+		}
+		rows.push(row);
 	}
-	for (const [number, device] of devices)
-		rows.push({ number, device, bytes: device.size });
-	for (const row of rows)
-		row.state = states?.[row.device?.name] ?? {};
+	if (!pending) {
+		for (const [number, device] of devices)
+			rows.push({ number, device, bytes: device.size, state: states?.[device.name] ?? {} });
+	}
 	return { rows, sectorSize, label, extended: Boolean(extended) };
 }
 
@@ -76,7 +86,7 @@ function protectedPartition(row) {
 }
 
 function selectable(row) {
-	return row.free || (row.device && !row.device.ro && (!system(row) || row.state.running_root));
+	return row.free || (row.device && row.state.identity && !row.device.ro && (!system(row) || row.state.running_root));
 }
 
 function resizeMaximum(row, layout) {

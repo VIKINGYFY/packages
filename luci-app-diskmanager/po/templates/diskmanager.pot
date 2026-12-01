@@ -1034,6 +1034,11 @@ msgstr ""
 msgid "USB Drivers"
 msgstr ""
 
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:547
+msgid ""
+"Unable to check disk operation %s. Check the operation log before retrying."
+msgstr ""
+
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:513
 msgid "Unable to read the partition table."
 msgstr ""
