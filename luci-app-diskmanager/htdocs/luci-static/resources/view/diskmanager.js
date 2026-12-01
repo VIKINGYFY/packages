@@ -203,11 +203,11 @@ return view.extend({
 			controls(_('S.M.A.R.T. Status'), [this.button('smart', _('Show'), () => smart.show(this.selector.value))]),
 			controls(_('Actions on partitions'), [
 				this.button('create', _('Create'), this.showCreate, 'positive'),
-				this.button('resize', _('Resize'), this.showResize),
-				this.button('delete', _('Delete'), this.showDelete, 'negative'),
-				this.button('format', _('Format'), this.showFormat, 'negative important'),
 				this.button('unlock', _('Unlock'), this.showUnlock),
-				this.button('merge', _('Merge'), this.showMerge)
+				this.button('merge', _('Merge'), this.showMerge),
+				this.button('resize', _('Resize', 'Disk Manager partition action'), this.showResize),
+				this.button('delete', _('Delete'), this.showDelete, 'negative'),
+				this.button('format', _('Format'), this.showFormat, 'negative important')
 			])
 		]);
 		this.setDisks(data);
@@ -653,16 +653,10 @@ return view.extend({
 			return;
 		}
 		const keys = locked.map((row) => partitions.key(this.data.seq, row));
-		const verify = single ? input('mdm-unlock-name', { autocomplete: 'off' }) : null;
-		const body = [
+		confirm(single ? _('Unlock Partition') : _('Unlock Selected Partitions'), [
 			E('p', { class: 'alert-message warning' }, _('Unlock these partitions for this page. Editing firmware partitions can prevent the device from booting.')),
 			targetList(locked)
-		];
-		if (verify)
-			body.push(field(_('Type the device path to confirm'), verify));
-		confirm(verify ? _('Unlock Partition') : _('Unlock Selected Partitions'), body, _('Unlock'), () => {
-			if (verify && verify.value !== partitions.path(single))
-				throw new Error(_('The device path does not match.'));
+		], _('Unlock'), () => {
 			for (const key of keys)
 				this.unlocked.add(key);
 			this.renderDisk(this.disk);
@@ -672,16 +666,11 @@ return view.extend({
 
 	showMerge({ merge }) {
 		const request = this.selectionRequest(merge);
-		const last = partitions.path(merge[merge.length - 1]);
-		const verify = input('mdm-merge-name', { autocomplete: 'off' });
 		confirm(_('Merge Partitions'), [
 			E('p', { class: 'alert-message warning' }, _('Keep %s and remove the following partitions and their data.').format(request.device)),
 			E('p', {}, _('Only the partition table will change. The new size takes effect after reboot.')),
-			targetList(merge.slice(1)),
-			field(_('Type %s to confirm').format(last), verify)
+			targetList(merge.slice(1))
 		], _('Merge'), () => {
-			if (verify.value !== last)
-				throw new Error(_('The device path does not match.'));
 			this.run(mergePartitions, request, _('Merging partitions...'), _('Partitions merged successfully'));
 		}, true);
 	},
@@ -712,13 +701,9 @@ return view.extend({
 
 	showWipe() {
 		const request = this.request();
-		const name = input('mdm-wipe-name', { autocomplete: 'off' });
 		confirm(_('Wipe Disk'), [
-			E('p', { class: 'alert-message warning' }, _('Remove the partition table and filesystem signatures from %s?').format(request.device)),
-			field(_('Type the device path to confirm'), name)
+			E('p', { class: 'alert-message warning' }, _('Remove the partition table and filesystem signatures from %s?').format(request.device))
 		], _('Wipe'), () => {
-			if (name.value !== request.device)
-				throw new Error(_('The device path does not match.'));
 			this.run(wipeDisk, request, _('Wiping disk...'), _('Disk wiped successfully'));
 		}, true);
 	}

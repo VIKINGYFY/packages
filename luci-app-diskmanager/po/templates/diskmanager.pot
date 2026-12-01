@@ -740,12 +740,16 @@ msgstr ""
 msgid "Reserved space"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:206
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:625
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:639
 msgid "Resize"
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:619
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:208
+msgctxt "Disk Manager partition action"
+msgid "Resize"
+msgstr ""
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:633
 msgid "Resize Partition"
 msgstr ""
 
@@ -924,12 +928,6 @@ msgstr ""
 msgid "The aligned free region is too small."
 msgstr ""
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:651
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:670
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:707
-msgid "The device path does not match."
-msgstr ""
-
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:146
 msgid "The disk is blank, protected or in use."
 msgstr ""
@@ -1015,15 +1013,6 @@ msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:53
 msgid "Transfer Error Rate"
-msgstr ""
-
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:667
-msgid "Type %s to confirm"
-msgstr ""
-
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:648
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:704
-msgid "Type the device path to confirm"
 msgstr ""
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:31

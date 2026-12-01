@@ -750,12 +750,16 @@ msgstr "报告的不可纠正错误"
 msgid "Reserved space"
 msgstr "预留空间"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:206
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:625
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:639
 msgid "Resize"
 msgstr "调整大小"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:619
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:208
+msgctxt "Disk Manager partition action"
+msgid "Resize"
+msgstr "调整"
+
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:633
 msgid "Resize Partition"
 msgstr "调整分区大小"
 
@@ -934,12 +938,6 @@ msgstr "温度超标次数"
 msgid "The aligned free region is too small."
 msgstr "对齐后的空闲空间过小。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:651
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:670
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:707
-msgid "The device path does not match."
-msgstr "设备路径不匹配。"
-
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:146
 msgid "The disk is blank, protected or in use."
 msgstr "磁盘为空、受保护或正在占用。"
@@ -1026,15 +1024,6 @@ msgstr "写入LBA总数"
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:53
 msgid "Transfer Error Rate"
 msgstr "传输错误率"
-
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:667
-msgid "Type %s to confirm"
-msgstr "输入 %s 以确认"
-
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:648
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:704
-msgid "Type the device path to confirm"
-msgstr "输入设备路径以确认"
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:31
 msgid "UDMA CRC Error Count"
