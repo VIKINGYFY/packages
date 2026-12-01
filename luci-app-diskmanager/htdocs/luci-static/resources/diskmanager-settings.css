@@ -1,0 +1,70 @@
+.mdm-settings {
+	--mdm-settings-border: var(--line, var(--border-color-medium, #8886));
+	padding: var(--card-py, 1rem) var(--card-px, 1rem);
+	background: var(--s1, var(--background-color-high, Canvas));
+	border: 1px solid var(--mdm-settings-border);
+	border-radius: var(--r-lg, .5rem);
+}
+
+.mdm-settings > h2 {
+	margin: 0;
+	font-size: var(--fs-2xl, 1.4rem);
+	font-weight: 600;
+}
+
+.mdm-settings-groups {
+	overflow: hidden;
+	border: 1px solid var(--mdm-settings-border);
+	border-radius: var(--r, .375rem);
+	background: var(--s2, var(--background-color-high, Canvas));
+}
+
+.mdm-settings-groups > details + details {
+	border-top: 1px solid var(--mdm-settings-border);
+}
+
+.mdm-settings-groups summary {
+	display: list-item;
+	list-style: disclosure-closed inside;
+	padding: .6rem .8rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.mdm-settings-groups details[open] > summary {
+	list-style-type: disclosure-open;
+	background: var(--s3, var(--background-color-medium, rgba(127, 127, 127, .13)));
+}
+
+.mdm-settings-groups details > summary:hover {
+	background: var(--s4, var(--background-color-medium, rgba(127, 127, 127, .2)));
+}
+
+.mdm-settings-groups summary:focus-visible {
+	outline: 2px solid var(--focus, var(--primary-color, currentColor));
+	outline-offset: -2px;
+}
+
+.mdm-settings-groups ul {
+	margin: 0;
+	padding: .6rem .8rem .6rem 2rem;
+	overflow-wrap: anywhere;
+}
+
+.mdm-package-installed {
+	color: #15803d;
+}
+
+html[data-darkmode="true"] .mdm-package-installed {
+	color: #4ade80;
+}
+
+.mdm-settings .mdm-log {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.mdm-settings .mdm-actions {
+	margin-bottom: 0;
+}

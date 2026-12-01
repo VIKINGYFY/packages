@@ -87,7 +87,7 @@
 	margin: 0;
 	box-sizing: border-box;
 	border: 1px solid var(--line, var(--partition-edge));
-	border-radius: .5rem;
+	border-radius: var(--r-sm, 4px);
 	overflow: hidden;
 }
 
@@ -237,8 +237,12 @@
 .mdm-overview .partition-table {
 	width: 100%;
 	table-layout: auto;
-	border-collapse: collapse;
+	border-collapse: separate;
+	border-spacing: 0;
 	border: 1px solid var(--line, var(--partition-edge));
+	border-radius: var(--r-sm, 4px);
+	overflow: hidden;
+	background: var(--s2, var(--background-color-high, Canvas));
 	font-size: 12px;
 }
 
@@ -251,8 +255,12 @@
 	overflow-wrap: anywhere;
 }
 
+.mdm-overview .partition-table tbody tr:last-child > td {
+	border-block-end: 0;
+}
+
 .mdm-overview .partition-table th {
-	background: var(--s1, #edf0f2);
+	background: var(--s3, var(--background-color-medium, #edf0f2));
 }
 
 .mdm-overview .partition-table th:first-child {
@@ -354,7 +362,11 @@
 }
 
 @media (max-width: 380px) {
+	.mdm-overview .partition-table-container {
+		margin-inline: calc(-1 * var(--card-px, 0px));
+	}
+
 	.mdm-overview .partition-table :is(th, td) {
-		padding-inline: .16rem;
+		padding-inline: 1px;
 	}
 }

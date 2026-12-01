@@ -83,20 +83,23 @@ return view.extend({
 		}
 		return E([
 			E('link', { rel: 'stylesheet', href: L.resource('diskmanager.css') }),
-			E('h2', {}, _('Configuration')),
-			E('h3', {}, _('Packages & Drivers')),
-			...groups.map(([label, names]) => E('details', {}, [
-				E('summary', {}, label),
-				E('ul', {}, names.map((name) => E('li', {}, [
-					E('span', {}, name + ' · '),
-					installed.has(name) ? E('span', {}, _('Installed')) : E('a', {
-						href: L.url('admin/system/' + manager) + '?query=' + encodeURIComponent(name),
-						target: '_blank', rel: 'noopener'
-					}, _('Install…'))
-				])))
-			])),
-			E('h3', {}, _('Disk Manager Log')), log,
-			E('div', { class: 'right mdm-actions' }, buttons)
+			E('link', { rel: 'stylesheet', href: L.resource('diskmanager-settings.css') }),
+			E('section', { class: 'cbi-section mdm-settings', 'aria-labelledby': 'mdm-settings-title' }, [
+				E('h2', { id: 'mdm-settings-title' }, _('Configuration')),
+				E('h3', {}, _('Packages & Drivers')),
+				E('div', { class: 'mdm-settings-groups' }, groups.map(([label, names]) => E('details', {}, [
+					E('summary', {}, label),
+					E('ul', {}, names.map((name) => E('li', {}, [
+						E('span', {}, name + ' · '),
+						installed.has(name) ? E('span', { class: 'mdm-package-installed' }, _('Installed')) : E('a', {
+							href: L.url('admin/system/' + manager) + '?query=' + encodeURIComponent(name),
+							target: '_blank', rel: 'noopener'
+						}, _('Install…'))
+					])))
+				]))),
+				E('h3', {}, _('Disk Manager Log')), log,
+				E('div', { class: 'right mdm-actions' }, buttons)
+			])
 		]);
 	}
 });
