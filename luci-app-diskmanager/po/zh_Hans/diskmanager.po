@@ -7,27 +7,29 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:620
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:634
 msgid "%s · Current %s · Maximum %s"
 msgstr "%s · 当前 %s · 最大 %s"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/preload/diskmanager-warning.js:40
+#: luci-app-diskmanager/htdocs/luci-static/resources/preload/diskmanager-warning.js:41
 msgid ""
 "%s: A protected partition was formatted on this disk. Formatting takes "
 "effect immediately. Verify the changes before rebooting."
 msgstr "%s 上的受保护分区已执行格式化。格式化会立即写入，请在重启前核对操作。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/preload/diskmanager-warning.js:39
+#: luci-app-diskmanager/htdocs/luci-static/resources/preload/diskmanager-warning.js:40
 msgid ""
 "%s: Partition changes will take effect after reboot. Verify the new "
 "partition table before rebooting. An incorrect layout can brick the device."
-msgstr "%s 的分区调整将在重启后生效。请在重启前核对新分区表，布局错误可能导致设备变砖。"
+msgstr ""
+"%s 的分区调整将在重启后生效。请在重启前核对新分区表，布局错误可能导致设备变"
+"砖。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:119
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:129
 msgid "A selected partition is mounted or in use."
 msgstr "所选分区中有正在挂载或使用的分区。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:115
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:125
 msgid "A selected partition is used by the system or is read-only."
 msgstr "所选分区中有系统正在使用的分区或只读分区。"
 
@@ -44,15 +46,15 @@ msgstr "分区操作"
 msgid "Airflow Temperature"
 msgstr "气流温度"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:135
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:145
 msgid "All four MBR primary partition slots are in use."
 msgstr "MBR 的四个主分区位置均已使用。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:126
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:136
 msgid "An extended partition cannot hold a filesystem."
 msgstr "扩展分区不能直接容纳文件系统。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:95
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:105
 msgid "An unselected partition is between the selected partitions."
 msgstr "所选分区之间存在未勾选的分区。"
 
@@ -63,7 +65,7 @@ msgstr "所选分区之间存在未勾选的分区。"
 msgid "Attribute"
 msgstr "属性"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:322
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:320
 msgid "Available"
 msgstr "可用"
 
@@ -108,7 +110,7 @@ msgstr "清除勾选"
 msgid "Close"
 msgstr "关闭"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:86
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:88
 #: luci-app-diskmanager/root/usr/share/luci/menu.d/luci-app-diskmanager.json:14
 msgid "Configuration"
 msgstr "配置"
@@ -118,20 +120,20 @@ msgstr "配置"
 msgid "Controller Busy Time"
 msgstr "控制器忙碌时间"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:534
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:537
 msgid "Could not start the disk operation."
 msgstr "无法启动磁盘操作。"
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:205
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:583
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:597
 msgid "Create"
 msgstr "创建"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:583
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:597
 msgid "Create Partition"
 msgstr "创建分区"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:588
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:602
 msgid "Creating partition..."
 msgstr "正在创建分区..."
 
@@ -159,16 +161,16 @@ msgstr "读取数据单元"
 msgid "Data Units Written"
 msgstr "写入数据单元"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:207
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:610
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:209
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:624
 msgid "Delete"
 msgstr "删除"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:606
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:620
 msgid "Delete Partition"
 msgstr "删除分区"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:611
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:625
 msgid "Deleting partition..."
 msgstr "正在删除分区..."
 
@@ -188,11 +190,11 @@ msgid "Disk Manager"
 msgstr "磁盘管理器"
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:46
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:98
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:100
 msgid "Disk Manager Log"
 msgstr "磁盘管理器日志"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/preload/diskmanager-warning.js:41
+#: luci-app-diskmanager/htdocs/luci-static/resources/preload/diskmanager-warning.js:42
 msgid "Disk Manager Warning"
 msgstr "磁盘管理器警告"
 
@@ -200,11 +202,11 @@ msgstr "磁盘管理器警告"
 msgid "Disk Shift"
 msgstr "磁盘偏移"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:541
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:554
 msgid "Disk operation failed."
 msgstr "磁盘操作失败。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:708
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:707
 msgid "Disk wiped successfully"
 msgstr "磁盘已清理"
 
@@ -233,7 +235,7 @@ msgstr "端到端错误"
 msgid "Endurance Remaining"
 msgstr "剩余耐久性"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:681
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:684
 msgid "Enter a mount point."
 msgstr "请输入挂载点。"
 
@@ -254,7 +256,7 @@ msgstr "错误日志条目"
 msgid "Ext volume labels are limited to 16 bytes."
 msgstr "Ext 卷标最多 16 字节。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:568
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:582
 msgid "Extended"
 msgstr "扩展分区"
 
@@ -267,7 +269,7 @@ msgid "FAT volume labels are limited to 11 bytes."
 msgstr "FAT 卷标最多 11 字节。"
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:115
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:334
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:332
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:454
 msgid "File system"
 msgstr "文件系统"
@@ -280,20 +282,20 @@ msgstr "固件版本"
 msgid "Flying Height"
 msgstr "磁头飞行高度"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:208
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:599
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:210
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:613
 msgid "Format"
 msgstr "格式化"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:595
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:609
 msgid "Format Partition"
 msgstr "格式化分区"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:596
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:610
 msgid "Formatting erases all data on the following partitions."
 msgstr "格式化将清除以下分区中的全部数据。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:600
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:614
 msgid "Formatting partition..."
 msgstr "正在格式化分区..."
 
@@ -350,11 +352,11 @@ msgstr "主机写入(32MiB)"
 msgid "Id"
 msgstr "Id"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:92
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:94
 msgid "Installed"
 msgstr "已安装"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:95
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:97
 msgid "Install…"
 msgstr "安装…"
 
@@ -366,11 +368,11 @@ msgstr "分区大小无效。"
 msgid "Invalid reserved space."
 msgstr "预留空间无效。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:664
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:670
 msgid "Keep %s and remove the following partitions and their data."
 msgstr "保留 %s，删除以下分区及其数据。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:321
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:319
 msgctxt "Disk Manager partition table"
 msgid "Label"
 msgstr "标签"
@@ -424,7 +426,7 @@ msgstr "正在加载磁盘信息..."
 msgid "Lock"
 msgstr "锁定"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:566
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:580
 msgid "Logical"
 msgstr "逻辑分区"
 
@@ -445,20 +447,20 @@ msgstr "介质错误"
 msgid "Media Wearout Indicator"
 msgstr "介质磨损指示器"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:210
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:668
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:207
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:673
 msgid "Merge"
 msgstr "合并"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:663
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:669
 msgid "Merge Partitions"
 msgstr "合并分区"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:150
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:160
 msgid "Merge unavailable. %s"
 msgstr "无法合并。%s"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:671
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:674
 msgid "Merging partitions..."
 msgstr "正在合并分区…"
 
@@ -467,11 +469,11 @@ msgid "Minimum W/E Cycle"
 msgstr "最小写入/擦除循环"
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:200
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:679
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:682
 msgid "Mount"
 msgstr "挂载"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:321
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:319
 msgid "Mount Point"
 msgstr "挂载点"
 
@@ -479,12 +481,12 @@ msgstr "挂载点"
 msgid "Mount Status"
 msgstr "挂载状态"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:679
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:682
 msgid "Mount options"
 msgstr "挂载选项"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:679
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:694
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:682
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:697
 msgid "Mount point"
 msgstr "挂载点"
 
@@ -492,7 +494,7 @@ msgstr "挂载点"
 msgid "Mounted"
 msgstr "已挂载"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:684
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:687
 msgid "Mounted to %s"
 msgstr "已挂载到 %s"
 
@@ -500,7 +502,7 @@ msgstr "已挂载到 %s"
 msgid "Mounting actions"
 msgstr "挂载操作"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:684
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:687
 msgid "Mounting..."
 msgstr "正在挂载…"
 
@@ -516,11 +518,11 @@ msgstr "NAND写入(32MiB)"
 msgid "NVMe Drivers"
 msgstr "NVMe 驱动"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:106
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:116
 msgid "No disk selected."
 msgstr "未选择磁盘。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:138
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:148
 msgid "No filesystem formatting tools are installed."
 msgstr "尚未安装文件系统格式化工具。"
 
@@ -544,18 +546,18 @@ msgstr "离线寻道性能"
 msgid "Offline Uncorrectable"
 msgstr "离线不可纠正扇区"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:622
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:636
 msgid ""
 "Only the end of the running rootfs will move. The new size takes effect "
 "after reboot. Check the layout and firmware before flashing."
 msgstr "仅扩大运行中 rootfs 的末端，重启后生效。请在刷机前核对分区布局和固件。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:665
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:671
 msgid ""
 "Only the partition table will change. The new size takes effect after reboot."
 msgstr "仅调整分区表，新大小将在重启后生效。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:623
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:637
 msgid ""
 "Only the partition table will change. The new size takes effect after "
 "reboot. Shrinking the partition can truncate existing data."
@@ -565,7 +567,7 @@ msgstr "仅调整分区表，新大小将在重启后生效。缩小分区可能
 msgid "Optional"
 msgstr "可选"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:335
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:333
 msgid "Other partitions"
 msgstr "其他分区"
 
@@ -577,40 +579,40 @@ msgstr "通过"
 msgid "POR Recovery Count"
 msgstr "POR恢复次数"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:87
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager-settings.js:89
 msgid "Packages & Drivers"
 msgstr "软件包和驱动程序"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:366
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:364
 msgid "Partition %d"
 msgstr "分区 %d"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:337
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:335
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:448
 msgid "Partition Layout"
 msgstr "分区布局"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:588
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:602
 msgid "Partition created successfully"
 msgstr "分区创建成功"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:611
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:625
 msgid "Partition deleted successfully"
 msgstr "分区删除成功"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:600
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:614
 msgid "Partition formatted successfully"
 msgstr "分区格式化成功"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:629
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:643
 msgid "Partition resized successfully"
 msgstr "已调整分区大小"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:581
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:595
 msgid "Partition table"
 msgstr "分区表"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:582
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:596
 msgid "Partition type"
 msgstr "分区类型"
 
@@ -618,11 +620,11 @@ msgstr "分区类型"
 msgid "Partitions"
 msgstr "分区"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:671
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:674
 msgid "Partitions merged successfully"
 msgstr "分区已合并"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:321
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:319
 msgid "Path"
 msgstr "路径"
 
@@ -663,7 +665,7 @@ msgstr "通电时间(小时和毫秒)"
 msgid "Power-Off Retract Count"
 msgstr "断电时磁头收回次数"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:566
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:580
 msgid "Primary"
 msgstr "主分区"
 
@@ -675,7 +677,7 @@ msgstr "编程失败计数"
 msgid "Program Fail Count Total"
 msgstr "写入失败计数"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:334
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:332
 msgid "Protected"
 msgstr "受保护"
 
@@ -708,7 +710,7 @@ msgstr "重新分配事件计数"
 msgid "Reallocated Sector Count"
 msgstr "重新分配扇区计数"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:121
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:131
 msgid "Reboot to activate the new partition table before accessing this disk."
 msgstr "请先重启以应用新分区表，再执行该磁盘操作。"
 
@@ -717,7 +719,7 @@ msgstr "请先重启以应用新分区表，再执行该磁盘操作。"
 msgid "Refresh"
 msgstr "刷新"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:116
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:126
 msgid "Refresh the disk to verify the selected partitions."
 msgstr "请刷新磁盘以核对所选分区。"
 
@@ -733,11 +735,11 @@ msgstr "剩余寿命"
 msgid "Remaining Lifetime Percentage"
 msgstr "剩余寿命百分比"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:607
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:621
 msgid "Remove the following partition entries?"
 msgstr "删除以下分区条目？"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:703
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:705
 msgid "Remove the partition table and filesystem signatures from %s?"
 msgstr "清除 %s 上的分区表和文件系统签名？"
 
@@ -763,7 +765,7 @@ msgstr "调整"
 msgid "Resize Partition"
 msgstr "调整分区大小"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:629
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:643
 msgid "Resizing partition..."
 msgstr "正在调整分区大小…"
 
@@ -813,32 +815,32 @@ msgstr "寻道时间性能"
 msgid "Select a disk to view its partitions"
 msgstr "选择磁盘以查看其分区"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:142
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:152
 msgid "Select a protected partition to unlock or lock."
 msgstr "请选择要解锁或锁定的保护分区。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:137
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:147
 msgid ""
 "Select all logical partitions inside the extended partition to delete it."
 msgstr "删除扩展分区时，请同时勾选其内的所有逻辑分区。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:141
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:151
 msgid "Select at least two partitions to merge."
 msgstr "请至少勾选两个分区进行合并。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:114
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:124
 msgid "Select one or more partitions."
 msgstr "请勾选一个或多个分区。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:124
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:134
 msgid "Select one partition."
 msgstr "请只勾选一个分区。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:133
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:143
 msgid "Select one unallocated region."
 msgstr "请勾选一处未分配空间。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:90
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:100
 msgid ""
 "Select primary partitions or logical partitions from the same extended "
 "partition."
@@ -869,7 +871,7 @@ msgid "Show"
 msgstr "查看"
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:137
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:322
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:320
 msgid "Size"
 msgstr "大小"
 
@@ -905,11 +907,11 @@ msgstr "启动时间"
 msgid "Start Stop Count"
 msgstr "启动/停止次数"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:335
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:333
 msgid "Swap"
 msgstr "交换分区"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:335
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:333
 msgid "System or read-only"
 msgstr "系统或只读"
 
@@ -934,50 +936,51 @@ msgstr "温度"
 msgid "Temperature Exceed Count"
 msgstr "温度超标次数"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:136
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:146
 msgid "The aligned free region is too small."
 msgstr "对齐后的空闲空间过小。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:146
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:156
 msgid "The disk is blank, protected or in use."
 msgstr "磁盘为空、受保护或正在占用。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:108
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:118
 msgid "The disk is read-only or in use as a whole device."
 msgstr "磁盘为只读或正被整盘使用。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:608
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:392
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:622
 msgid "The new partition table takes effect after reboot."
 msgstr "新分区表将在重启后生效。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:107
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:117
 msgid "The partition table could not be verified."
 msgstr "无法核对分区表。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:134
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:144
 msgid "The partition table does not allow creating a partition here."
 msgstr "当前分区表不允许在此创建分区。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:110
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:120
 msgid "The partition table is not editable."
 msgstr "当前分区表不可编辑。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:120
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:628
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:130
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:642
 msgid "The running rootfs can only be expanded."
 msgstr "运行中的 rootfs 只支持扩容。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:97
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:107
 msgid "The running rootfs must be the first partition in a merge."
 msgstr "合并时，运行中的 rootfs 必须是保留的首个分区。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:140
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:150
 msgid ""
 "The running rootfs needs adjacent unallocated space or an adjacent partition "
 "to merge."
 msgstr "运行中的 rootfs 需要紧邻的未分配空间，或可并入的后续分区。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:92
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:102
 msgid "The selected partitions overlap."
 msgstr "所选分区的范围有重叠。"
 
@@ -985,15 +988,15 @@ msgstr "所选分区的范围有重叠。"
 msgid "Thermal Throttle Status"
 msgstr "温控降速状态"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:144
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:154
 msgid "This partition has no mountable filesystem."
 msgstr "此分区没有可挂载的文件系统。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:145
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:155
 msgid "This partition is not mounted."
 msgstr "此分区尚未挂载。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:106
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:116
 msgid "This session has read-only access."
 msgstr "当前会话只有只读权限。"
 
@@ -1042,11 +1045,11 @@ msgstr "暂时无法确认操作 %s 的结果。请先检查操作日志，再�
 msgid "Unable to read the partition table."
 msgstr "无法读取分区表。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:334
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:332
 msgid "Unallocated"
 msgstr "未分配"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:365
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:363
 msgid "Unallocated space"
 msgstr "未分配空间"
 
@@ -1071,50 +1074,50 @@ msgstr "未格式化"
 msgid "Unit"
 msgstr "单位"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:209
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:206
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:477
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:649
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:659
 msgid "Unlock"
 msgstr "解锁"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:649
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:656
 msgid "Unlock Partition"
 msgstr "解锁分区"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:649
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:656
 msgid "Unlock Selected Partitions"
 msgstr "解锁所选分区"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:117
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:127
 msgid "Unlock the selected protected partitions first."
 msgstr "请先解锁选中的保护分区。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:644
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:657
 msgid ""
 "Unlock these partitions for this page. Editing firmware partitions can "
 "prevent the device from booting."
 msgstr "在当前页面解锁以下分区。编辑固件分区可能导致设备无法启动。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:386
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:384
 msgid "Unlocked"
 msgstr "已解锁"
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:201
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:694
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:697
 msgid "Unmount"
 msgstr "卸载"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:110
+#: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/partitions.js:120
 msgid "Unmount all partitions before editing an MBR disk."
 msgstr "编辑 MBR 磁盘前请卸载盘上的所有分区。"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:692
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:695
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:698
 msgid "Unmounted %s"
 msgstr "已卸载 %s"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:692
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:695
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:698
 msgid "Unmounting..."
 msgstr "正在卸载…"
 
@@ -1139,7 +1142,7 @@ msgstr "请输入 0 到 50 之间的预留百分比。"
 msgid "Use maximum"
 msgstr "使用最大空间"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:322
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:320
 msgctxt "Disk Manager partition table"
 msgid "Used"
 msgstr "已用"
@@ -1167,7 +1170,7 @@ msgid "Vibration During Write"
 msgstr "写入时振动"
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:107
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:321
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:319
 msgid "Volume label"
 msgstr "卷标"
 
@@ -1179,16 +1182,16 @@ msgstr "磨损平衡计数"
 msgid "Windows file systems"
 msgstr "Windows 文件系统"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:705
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:706
 msgid "Wipe"
 msgstr "擦除"
 
 #: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:197
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:702
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:704
 msgid "Wipe Disk"
 msgstr "擦除磁盘"
 
-#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:708
+#: luci-app-diskmanager/htdocs/luci-static/resources/view/diskmanager.js:707
 msgid "Wiping disk..."
 msgstr "正在清理磁盘…"
 
@@ -1211,38 +1214,3 @@ msgstr "最差值"
 #: luci-app-diskmanager/htdocs/luci-static/resources/diskmanager/smart.js:115
 msgid "Write Error Rate"
 msgstr "写入错误率"
-
-#~ msgid "Back up the data before resizing."
-#~ msgstr "调整大小前请备份数据。"
-
-#~ msgid "The first partition has a filesystem that cannot be expanded here."
-#~ msgstr "首个分区的文件系统无法在此扩容。"
-
-#~ msgid "This filesystem can only be expanded."
-#~ msgstr "此文件系统仅支持扩容。"
-
-#~ msgid "This filesystem cannot be resized here."
-#~ msgstr "此文件系统无法在这里调整大小。"
-
-#~ msgid "Keep %s and remove %s. Data on the removed partitions will be lost."
-#~ msgstr "保留 %s 并移除 %s。被移除分区上的数据将丢失。"
-
-#~ msgid "Remove the partition entry for %s?"
-#~ msgstr "删除 %s 的分区表项？"
-
-#~ msgid ""
-#~ "Select consecutive writable partitions to merge. The first partition must "
-#~ "support expansion."
-#~ msgstr "请选择连续可写的分区进行合并，第一个分区须支持扩容。"
-
-#~ msgid "This will erase all data on %s."
-#~ msgstr "这将清除 %s 上的全部数据。"
-
-#~ msgid ""
-#~ "Unlock %s for this page. Editing firmware partitions can prevent the "
-#~ "device from booting."
-#~ msgstr "在本页解锁 %s。编辑固件分区可能导致设备无法启动。"
-
-#~ msgid ""
-#~ "Unmounted Ext filesystems can be shrunk. Back up the data before resizing."
-#~ msgstr "已卸载的 Ext 文件系统可以缩小。调整大小前请备份数据。"
