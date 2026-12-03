@@ -53,7 +53,7 @@ Signed-off-by: ViKing <viking.yfy@qq.com>
  /* AddPortMapping method of WANIPConnection Service
   * Ignored argument : NewEnabled */
  static void
-@@ -592,18 +603,10 @@ AddPortMapping(struct upnphttp * h, cons
+@@ -595,18 +606,10 @@ AddPortMapping(struct upnphttp * h, cons
  		return;
  	}
  
@@ -75,7 +75,7 @@ Signed-off-by: ViKing <viking.yfy@qq.com>
  #endif
  
  	syslog(LOG_INFO, "%s: ext port %hu to %s:%hu protocol %s for: %s leaseduration=%u rhost=%s",
-@@ -702,9 +705,7 @@ AddAnyPortMapping(struct upnphttp * h, c
+@@ -705,9 +708,7 @@ AddAnyPortMapping(struct upnphttp * h, c
  	desc = GetValueFromNameValueList(&data, "NewPortMappingDescription");
  	leaseduration_str = GetValueFromNameValueList(&data, "NewLeaseDuration");
  
@@ -84,5 +84,5 @@ Signed-off-by: ViKing <viking.yfy@qq.com>
 -		leaseduration = 604800;
 +	leaseduration = upnp_mapping_lease_duration(leaseduration_str);
  
- 	if (!int_ip || !ext_port || !int_port || !protocol)
- 	{
+ 	/* in WANIPConnection:2 Service, 2.3.20 allowed values for
+ 	 * PortMappingProtocol are TCP, UDP and "Vendor-defined",

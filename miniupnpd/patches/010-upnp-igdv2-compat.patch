@@ -43,7 +43,7 @@ Link: https://github.com/Self-Hosting-Group/miniupnp/tree/upnp-igdv2-compat
  			}
 --- a/miniupnpd/upnpsoap.c
 +++ b/miniupnpd/upnpsoap.c
-@@ -920,6 +920,14 @@ GetSpecificPortMappingEntry(struct upnph
+@@ -926,6 +926,14 @@ GetSpecificPortMappingEntry(struct upnph
  #ifdef ENABLE_PCP
  		hide_pcp_nonce(desc);
  #endif
@@ -58,7 +58,7 @@ Link: https://github.com/Self-Hosting-Group/miniupnp/tree/upnp-igdv2-compat
  		bodylen = snprintf(body, sizeof(body), resp,
  				action, ns/*SERVICE_TYPE_WANIPC*/,
  				(unsigned int)iport, int_ip, desc, leaseduration,
-@@ -1210,6 +1218,14 @@ GetGenericPortMappingEntry(struct upnpht
+@@ -1228,6 +1236,14 @@ GetGenericPortMappingEntry(struct upnpht
  #ifdef ENABLE_PCP
  		hide_pcp_nonce(desc);
  #endif
