@@ -567,29 +567,6 @@ Subject: [PATCH] metrics: record each final channel attempt once
  type responseSliceStream struct {
 --- a/internal/server/orchestrator/state.go
 +++ b/internal/server/orchestrator/state.go
-@@ -15,14 +15,14 @@ import (
- type PersistenceState struct {
- 	APIKey *ent.APIKey
- 
--	RequestService      *biz.RequestService
--	UsageLogService     *biz.UsageLogService
--	ChannelService      *biz.ChannelService
--	PromptProvider      PromptProvider
--	PromptProtecter     PromptProtecter
--	CandidateSelector   CandidateSelector
--	LoadBalancers       map[string]*LoadBalancer
--	RoutingPolicy       EffectiveRoutingPolicy
-+	RequestService    *biz.RequestService
-+	UsageLogService   *biz.UsageLogService
-+	ChannelService    *biz.ChannelService
-+	PromptProvider    PromptProvider
-+	PromptProtecter   PromptProtecter
-+	CandidateSelector CandidateSelector
-+	LoadBalancers     map[string]*LoadBalancer
-+	RoutingPolicy     EffectiveRoutingPolicy
- 	// Settings is the system settings snapshot taken when the request started.
- 	Settings *RequestSettings
- 
 @@ -69,7 +69,8 @@ type PersistenceState struct {
  	// Perf records channel health and latency for the current request. For stream
  	// terminals, incomplete (token limit or content filtering) counts as channel
