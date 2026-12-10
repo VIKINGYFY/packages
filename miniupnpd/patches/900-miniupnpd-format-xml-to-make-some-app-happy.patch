@@ -288,7 +288,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  	char body[512];
  	int bodylen;
  	struct NameValueParserData data;
-@@ -1169,16 +1169,16 @@ GetGenericPortMappingEntry(struct upnpht
+@@ -1182,16 +1182,16 @@ GetGenericPortMappingEntry(struct upnpht
  
  	static const char resp[] =
  		"<u:%sResponse "
@@ -315,7 +315,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  
  	long int index = 0;
  	unsigned short eport, iport;
-@@ -1266,31 +1266,31 @@ GetListOfPortMappings(struct upnphttp *
+@@ -1279,31 +1279,31 @@ GetListOfPortMappings(struct upnphttp *
  {
  	static const char resp_start[] =
  		"<u:%sResponse "
@@ -362,7 +362,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  
  	char * body;
  	size_t bodyalloc;
-@@ -1472,12 +1472,12 @@ SetDefaultConnectionService(struct upnph
+@@ -1485,12 +1485,12 @@ SetDefaultConnectionService(struct upnph
  {
  	/*static const char resp[] =
  		"<u:SetDefaultConnectionServiceResponse "
@@ -379,7 +379,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  	char body[512];
  	int bodylen;
  	struct NameValueParserData data;
-@@ -1521,14 +1521,14 @@ GetDefaultConnectionService(struct upnph
+@@ -1534,14 +1534,14 @@ GetDefaultConnectionService(struct upnph
  {
  	static const char resp[] =
  		"<u:%sResponse "
@@ -397,7 +397,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  	/* example from UPnP_IGD_Layer3Forwarding 1.0.pdf :
  	 * uuid:44f5824f-c57d-418c-a131-f22b34e14111:WANConnectionDevice:1,
  	 * urn:upnp-org:serviceId:WANPPPConn1 */
-@@ -1605,9 +1605,9 @@ QueryStateVariable(struct upnphttp * h,
+@@ -1618,9 +1618,9 @@ QueryStateVariable(struct upnphttp * h,
  {
  	static const char resp[] =
          "<u:%sResponse "
@@ -410,7 +410,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  
  	char body[512];
  	int bodylen;
-@@ -1689,10 +1689,10 @@ GetFirewallStatus(struct upnphttp * h, c
+@@ -1702,10 +1702,10 @@ GetFirewallStatus(struct upnphttp * h, c
  {
  	static const char resp[] =
  		"<u:%sResponse "
@@ -425,7 +425,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  
  	char body[512];
  	int bodylen;
-@@ -1915,9 +1915,9 @@ AddPinhole(struct upnphttp * h, const ch
+@@ -1928,9 +1928,9 @@ AddPinhole(struct upnphttp * h, const ch
  	int r;
  	static const char resp[] =
  		"<u:%sResponse "
@@ -438,7 +438,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  	char body[512];
  	int bodylen;
  	struct NameValueParserData data;
-@@ -2098,13 +2098,13 @@ UpdatePinhole(struct upnphttp * h, const
+@@ -2111,13 +2111,13 @@ UpdatePinhole(struct upnphttp * h, const
  #if 0
  	static const char resp[] =
  		"<u:UpdatePinholeResponse "
@@ -456,7 +456,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  	char body[512];
  	int bodylen;
  	struct NameValueParserData data;
-@@ -2182,9 +2182,9 @@ GetOutboundPinholeTimeout(struct upnphtt
+@@ -2195,9 +2195,9 @@ GetOutboundPinholeTimeout(struct upnphtt
  
  	static const char resp[] =
  		"<u:%sResponse "
@@ -469,7 +469,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  
  	char body[512];
  	int bodylen;
-@@ -2253,13 +2253,13 @@ DeletePinhole(struct upnphttp * h, const
+@@ -2266,13 +2266,13 @@ DeletePinhole(struct upnphttp * h, const
  #if 0
  	static const char resp[] =
  		"<u:DeletePinholeResponse "
@@ -487,7 +487,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  	char body[512];
  	int bodylen;
  
-@@ -2334,9 +2334,9 @@ CheckPinholeWorking(struct upnphttp * h,
+@@ -2347,9 +2347,9 @@ CheckPinholeWorking(struct upnphttp * h,
  {
  	static const char resp[] =
  		"<u:%sResponse "
@@ -500,7 +500,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  	char body[512];
  	int bodylen;
  	int r;
-@@ -2400,9 +2400,9 @@ GetPinholePackets(struct upnphttp * h, c
+@@ -2413,9 +2413,9 @@ GetPinholePackets(struct upnphttp * h, c
  {
  	static const char resp[] =
  		"<u:%sResponse "
@@ -513,7 +513,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  	char body[512];
  	int bodylen;
  	struct NameValueParserData data;
-@@ -2467,9 +2467,9 @@ SendSetupMessage(struct upnphttp * h, co
+@@ -2480,9 +2480,9 @@ SendSetupMessage(struct upnphttp * h, co
  {
  	static const char resp[] =
  		"<u:%sResponse "
@@ -526,7 +526,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  	char body[1024];
  	int bodylen;
  	struct NameValueParserData data;
-@@ -2514,9 +2514,9 @@ GetSupportedProtocols(struct upnphttp *
+@@ -2527,9 +2527,9 @@ GetSupportedProtocols(struct upnphttp *
  {
  	static const char resp[] =
  		"<u:%sResponse "
@@ -539,7 +539,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  	char body[1024];
  	int bodylen;
  	const char * ProtocolList =
-@@ -2524,10 +2524,10 @@ GetSupportedProtocols(struct upnphttp *
+@@ -2537,10 +2537,10 @@ GetSupportedProtocols(struct upnphttp *
  		"<SupportedProtocols xmlns=\"urn:schemas-upnp-org:gw:DeviceProtection\""
  		" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\""
  		" xsi:schemaLocation=\"urn:schemas-upnp-org:gw:DeviceProtection"
@@ -554,7 +554,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  
  	bodylen = snprintf(body, sizeof(body), resp,
  	                   action, ns/*"urn:schemas-upnp-org:service:DeviceProtection:1"*/,
-@@ -2546,9 +2546,9 @@ GetAssignedRoles(struct upnphttp * h, co
+@@ -2559,9 +2559,9 @@ GetAssignedRoles(struct upnphttp * h, co
  {
  	static const char resp[] =
  		"<u:%sResponse "
@@ -567,7 +567,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  	char body[1024];
  	int bodylen;
  	const char * RoleList = "Public"; /* list of roles separated by spaces */
-@@ -2708,20 +2708,20 @@ SoapError(struct upnphttp * h, int errCo
+@@ -2721,20 +2721,20 @@ SoapError(struct upnphttp * h, int errCo
  	static const char resp[] =
  		"<s:Envelope "
  		"xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" "
