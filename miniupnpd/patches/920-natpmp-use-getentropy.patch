@@ -2,16 +2,18 @@ From: VIKINGYFY <viking.yfy@qq.com>
 Date: Thu, 10 Dec 2026 13:55:19 +0800
 Subject: [PATCH] miniupnpd: use getentropy for anonymous NAT-PMP ports
 
-The OpenWrt musl toolchain lacks arc4random_uniform(). Use getentropy()
-to draw a uniform 14-bit offset into the same high-port range. Use the
-existing NAT-PMP error response if the kernel cannot supply entropy.
+Upstream now uses random() for libc compatibility. Keep using
+getentropy() to draw a uniform 14-bit offset into the same high-port
+range and return the NAT-PMP Network Failure result if entropy is
+unavailable.
 
 Link: https://github.com/miniupnp/miniupnp/commit/2162e63f6734b4e7bc0f84648cd05746a123a9d2
+Link: https://github.com/miniupnp/miniupnp/commit/263e3ad2377ec2dbfca3b57ed15b2721b904a864
 Signed-off-by: VIKINGYFY <viking.yfy@qq.com>
 
 --- a/miniupnpd/natpmp.c
 +++ b/miniupnpd/natpmp.c
-@@ -350,12 +350,19 @@ void ProcessIncomingNATPMPPacket(int s,
+@@ -353,12 +353,19 @@ void ProcessIncomingNATPMPPacket(int s,
  					eport = eport_existing;
  				}
  				if(eport==0) {
@@ -22,7 +24,7 @@ Signed-off-by: VIKINGYFY <viking.yfy@qq.com>
  					 * then it should set the Suggested External Port to zero,
  					 * which indicates to the gateway that it should allocate
  					 * a high-numbered port of its choosing. */
--					eport = 49152 + arc4random_uniform(16384);
+-					eport = 49152 + (random() & 16383);
 +					if(getentropy(&random_bits, sizeof(random_bits)) < 0) {
 +						syslog(LOG_ERR, "getentropy(natpmp): %m");
 +						resp[3] = 3; /* Network Failure */
@@ -30,5 +32,5 @@ Signed-off-by: VIKINGYFY <viking.yfy@qq.com>
 +						eport = 49152 + (random_bits & 0x3fff);
 +					}
  				}
- 				while(resp[3] == 0) {
- 					if(eport_first == 0) { /* first time in loop */
+ 				n_allowed = get_permitted_ext_ports(allowed_eports, upnppermlist, num_upnpperm,
+ 				                                    senderaddr->sin_addr.s_addr, iport);
