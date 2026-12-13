@@ -35,7 +35,7 @@ Signed-off-by: ViKing <viking.yfy@qq.com>
  extern const char * lease_file;
 --- a/miniupnpd/upnpsoap.c
 +++ b/miniupnpd/upnpsoap.c
-@@ -462,6 +462,17 @@ GetExternalIPAddress(struct upnphttp * h
+@@ -529,6 +529,17 @@ GetExternalIPAddress(struct upnphttp * h
  	BuildSendAndCloseSoapResp(h, body, bodylen);
  }
  
@@ -53,7 +53,7 @@ Signed-off-by: ViKing <viking.yfy@qq.com>
  /* AddPortMapping method of WANIPConnection Service
   * Ignored argument : NewEnabled */
  static void
-@@ -595,18 +606,10 @@ AddPortMapping(struct upnphttp * h, cons
+@@ -669,18 +680,10 @@ AddPortMapping(struct upnphttp * h, cons
  		return;
  	}
  
@@ -75,7 +75,7 @@ Signed-off-by: ViKing <viking.yfy@qq.com>
  #endif
  
  	syslog(LOG_INFO, "%s: ext port %hu to %s:%hu protocol %s for: %s leaseduration=%u rhost=%s",
-@@ -705,9 +708,7 @@ AddAnyPortMapping(struct upnphttp * h, c
+@@ -780,9 +783,7 @@ AddAnyPortMapping(struct upnphttp * h, c
  	desc = GetValueFromNameValueList(&data, "NewPortMappingDescription");
  	leaseduration_str = GetValueFromNameValueList(&data, "NewLeaseDuration");
  
