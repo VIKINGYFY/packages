@@ -29,17 +29,6 @@ Subject: [PATCH] responses: preserve provider rejection and stop retries
  // ErrorDetail represents error details.
  type ErrorDetail struct {
  	Code      string `json:"code,omitempty"`
---- a/llm/pipeline/pipeline.go
-+++ b/llm/pipeline/pipeline.go
-@@ -329,7 +329,7 @@ func (p *pipeline) Process(ctx context.C
- 		if shared.IsResponsesRecoveryError(lastErr) {
- 			return nil, shared.ResponsesRecoveryError()
- 		}
--		if errors.Is(lastErr, transformer.ErrUnsupportedConversion) {
-+		if llm.IsContentPolicyRejection(lastErr) || errors.Is(lastErr, transformer.ErrUnsupportedConversion) {
- 			return nil, lastErr
- 		}
- 		if errors.Is(lastErr, ErrPreCommitBufferExceeded) || errors.Is(lastErr, httpclient.ErrStreamEventTooLarge) {
 --- a/llm/pipeline/responses_retry_integration_test.go
 +++ b/llm/pipeline/responses_retry_integration_test.go
 @@ -3,6 +3,7 @@ package pipeline_test
@@ -162,3 +151,16 @@ Subject: [PATCH] responses: preserve provider rejection and stop retries
  }
  
  func (s *responsesOutboundStream) reconcileCustomToolCallInput(
+--- a/llm/pipeline/pipeline.go
++++ b/llm/pipeline/pipeline.go
+@@ -332,7 +332,9 @@ func (p *pipeline) Process(ctx context.C
+ 		if shared.IsResponsesRecoveryError(lastErr) {
+ 			return nil, shared.ResponsesRecoveryError()
+ 		}
+-		if errors.Is(lastErr, transformer.ErrUnsupportedConversion) || errors.Is(lastErr, errVideoSubmissionUncertain) {
++		if llm.IsContentPolicyRejection(lastErr) ||
++			errors.Is(lastErr, transformer.ErrUnsupportedConversion) ||
++			errors.Is(lastErr, errVideoSubmissionUncertain) {
+ 			return nil, lastErr
+ 		}
+ 		if errors.Is(lastErr, ErrPreCommitBufferExceeded) || errors.Is(lastErr, httpclient.ErrStreamEventTooLarge) {

@@ -970,7 +970,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  }
  
  var _ streams.Stream[*httpclient.StreamEvent] = (*InboundPersistentStream)(nil)
-@@ -309,7 +310,13 @@ func (ts *InboundPersistentStream) Close
+@@ -312,7 +313,13 @@ func (ts *InboundPersistentStream) Close
  	// The lifecycle finalizes the upstream attempt before the chain is closed:
  	// closing the chain may cancel the attempt's transport before its tail is read.
  	if ts.lifecycle != nil {
@@ -985,7 +985,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  		_ = ts.stream.Close()
  	}
  
-@@ -542,6 +549,9 @@ func (p *PersistentInboundTransformer) T
+@@ -545,6 +552,9 @@ func (p *PersistentInboundTransformer) T
  		p.state.Perf,
  		p.state,
  	)
@@ -2581,7 +2581,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  	if len(chunks) == 0 {
 --- a/llm/pipeline/pipeline.go
 +++ b/llm/pipeline/pipeline.go
-@@ -37,6 +37,20 @@ type ChannelRetryable interface {
+@@ -40,6 +40,20 @@ type ChannelRetryable interface {
  	PrepareForRetry(ctx context.Context) error
  }
  
@@ -2602,7 +2602,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  // ChannelSameChannelRetryLimit is an optional interface a ChannelRetryable may
  // also implement to override the global max same-channel retries for the current
  // channel. It is checked on every same-channel retry decision.
-@@ -315,6 +329,7 @@ func (p *pipeline) Process(ctx context.C
+@@ -318,6 +332,7 @@ func (p *pipeline) Process(ctx context.C
  
  	channelSwitches := 0
  	sameChannelRetries := 0
@@ -2610,7 +2610,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  
  	// Step 3: Process the request
  	for {
-@@ -346,6 +361,32 @@ func (p *pipeline) Process(ctx context.C
+@@ -351,6 +366,32 @@ func (p *pipeline) Process(ctx context.C
  			return nil, lastErr
  		}
  
@@ -2643,7 +2643,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  		// Determine retry strategy
  		canRetry := false
  		timeoutRetry := isResponseTimeoutError(lastErr)
-@@ -356,6 +397,7 @@ func (p *pipeline) Process(ctx context.C
+@@ -361,6 +402,7 @@ func (p *pipeline) Process(ctx context.C
  				if sameChannelRetries < p.maxSameChannelRetriesFor() && channelRetryable.CanRetry(lastErr) {
  					if err := channelRetryable.PrepareForRetry(ctx); err == nil {
  						sameChannelRetries++
@@ -2651,7 +2651,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  						canRetry = true
  
  						slog.DebugContext(ctx, "retrying same channel",
-@@ -375,6 +417,7 @@ func (p *pipeline) Process(ctx context.C
+@@ -380,6 +422,7 @@ func (p *pipeline) Process(ctx context.C
  				if channelSwitches < p.maxChannelRetries && retryable.HasMoreChannels() {
  					if err := retryable.NextChannel(ctx); err == nil {
  						channelSwitches++

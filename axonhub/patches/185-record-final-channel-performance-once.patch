@@ -595,7 +595,7 @@ Subject: [PATCH] metrics: record each final channel attempt once
  // routers invoke it after selecting the attempt's API format and before the
 --- a/llm/pipeline/pipeline.go
 +++ b/llm/pipeline/pipeline.go
-@@ -321,6 +321,11 @@ func (p *pipeline) Process(ctx context.C
+@@ -324,6 +324,11 @@ func (p *pipeline) Process(ctx context.C
  		llmRequest.Stream = originalStream
  
  		result, err := p.processRequest(ctx, llmRequest)
