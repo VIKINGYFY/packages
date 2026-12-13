@@ -51,6 +51,15 @@ if [[ ! -x "$SDK_ROOT/scripts/feeds" ]]; then
 	exit 1
 fi
 
+# AxonHub needs Go 1.27.5. Backport the update while the ImmortalWrt feed is on 1.27.4.
+go_feed="$SDK_ROOT/feeds/packages"
+go_makefile="$go_feed/lang/golang/golang1.27/Makefile"
+if [[ " ${SELECTED_PACKAGES[*]} " == *' axonhub '* && -f "$go_makefile" ]] &&
+	grep -Fxq 'GO_VERSION_PATCH:=4' "$go_makefile"; then
+	git -C "$go_feed" apply "$SCRIPT_DIR/../patches/golang-1.27.5.patch"
+	printf 'Updated SDK Go feed from 1.27.4 to 1.27.5\n'
+fi
+
 for package in "${DISCOVERED_PACKAGES[@]}"; do
 	source_dir="$REPO_ROOT/$package"
 	target_dir="$SDK_ROOT/package/$package"
