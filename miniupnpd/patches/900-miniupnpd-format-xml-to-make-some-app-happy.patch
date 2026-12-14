@@ -567,7 +567,7 @@ Signed-off-by: Chen Minqiang <ptpt52@gmail.com>
  	char body[1024];
  	int bodylen;
  	const char * RoleList = "Public"; /* list of roles separated by spaces */
-@@ -2802,20 +2802,20 @@ SoapError(struct upnphttp * h, int errCo
+@@ -2866,20 +2866,20 @@ SoapError(struct upnphttp * h, int errCo
  	static const char resp[] =
  		"<s:Envelope "
  		"xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" "
