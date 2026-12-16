@@ -247,7 +247,7 @@ update_dashboard() {
 	local backup_dir="${DASHBOARD_DIR}.old.$$"
 
 	if ! version="$(fetch_dashboard_version)"; then
-		log "Dashboard: failed to get the latest version."
+		log "dashboard: failed to get the latest version."
 		return 1
 	fi
 	old_version="$(cat "$DASHBOARD_DIR/dashboard.ver" 2>/dev/null)"
@@ -257,11 +257,11 @@ update_dashboard() {
 	fi
 	log "dashboard: downloading version $version (current: ${old_version:-not installed})."
 	if ! download "$(versioned_url "$DASHBOARD_SOURCE" "$version")" "$TMP_DIR/dashboard.zip"; then
-		log "Dashboard: download of version $version failed."
+		log "dashboard: download of version $version failed."
 		return 1
 	fi
 	if ! unzip -q "$TMP_DIR/dashboard.zip" -d "$TMP_DIR/dashboard"; then
-		log "Dashboard: failed to extract the archive."
+		log "dashboard: failed to extract the archive."
 		return 1
 	fi
 	for index in "$TMP_DIR/dashboard/index.html" "$TMP_DIR"/dashboard/*/index.html; do
@@ -271,7 +271,7 @@ update_dashboard() {
 		fi
 	done
 	if [ -z "$source_dir" ]; then
-		log "Dashboard: archive is missing index.html."
+		log "dashboard: archive is missing index.html."
 		return 1
 	fi
 	if ! mkdir -p "$DASHBOARD_STAGE" ||
@@ -279,24 +279,24 @@ update_dashboard() {
 	   ! rm -f "$DASHBOARD_STAGE/.etag" ||
 	   ! printf '%s\n' "$version" > "$DASHBOARD_STAGE/dashboard.ver" ||
 	   ! chmod -R a+rX "$DASHBOARD_STAGE"; then
-		log "Dashboard: failed to stage version $version."
+		log "dashboard: failed to stage version $version."
 		return 1
 	fi
 	if ! mv "$DASHBOARD_DIR" "$backup_dir"; then
-		log "Dashboard: failed to back up the current files."
+		log "dashboard: failed to back up the current files."
 		return 1
 	fi
 	if ! mv "$DASHBOARD_STAGE" "$DASHBOARD_DIR"; then
 		if mv "$backup_dir" "$DASHBOARD_DIR"; then
-			log "Dashboard: failed to install version $version. Previous files restored."
+			log "dashboard: failed to install version $version. Previous files restored."
 		else
-			log "Dashboard: failed to install version $version and restore the previous files. Backup retained in $backup_dir."
+			log "dashboard: failed to install version $version and restore the previous files. Backup retained in $backup_dir."
 		fi
 		return 1
 	fi
 	rm -rf "$backup_dir"
 	mark_updated "dashboard"
-	log "Dashboard: installed version $version (previous: ${old_version:-none})."
+	log "dashboard: installed version $version (previous: ${old_version:-none})."
 }
 
 if [ "${1:-}" != --worker ]; then
