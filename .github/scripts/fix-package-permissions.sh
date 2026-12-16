@@ -41,6 +41,15 @@ for package_dir in "${PACKAGE_DIRS[@]}"; do
 	for directory in "${executable_dirs[@]}"; do
 		[[ -d "$directory" ]] || continue
 		find "$directory" -type d -exec chmod 0755 {} +
-		find "$directory" -type f ! -perm /111 -print -exec chmod 0755 {} +
+		find "$directory" -type f ! -perm /111 -print0 |
+			while IFS= read -r -d '' file; do
+				# scripts 目录也存放供 import 加载的 UCode 模块，仅入口脚本需要执行权限。
+				if [[ "$file" == "$package_dir"/root/etc/*/scripts/*.uc ]]; then
+					prefix="$(head -c 2 -- "$file")"
+					[[ "$prefix" == '#!' ]] || continue
+				fi
+				printf '%s\n' "$file"
+				chmod 0755 -- "$file"
+			done
 	done
 done
