@@ -254,27 +254,34 @@ jobs:
           )
           echo "APK_TOOL=$tool_dir/bin/apk" >> "$GITHUB_ENV"
 
-      - name: 确定 ZIP 发布号
+      - name: 准备固定发布并确定 ZIP 发布号
         id: archive
         run: |
           build_date="$(TZ=Asia/Shanghai date +%Y%m%d)"
           release=1
-
-          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            release_id="$(gh api \
-              "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" \
-              --jq '.id')"
-            assets_file="$RUNNER_TEMP/release-asset-names.txt"
-            gh api --paginate \
-              "repos/$GITHUB_REPOSITORY/releases/$release_id/assets?per_page=100" \
-              --jq '.[].name' > "$assets_file"
-            while IFS= read -r name; do
-              if [[ "$name" =~ ^${ARCHIVE_PREFIX}-${build_date}-r([0-9]+)\.zip$ ]] &&
-                 (( BASH_REMATCH[1] >= release )); then
-                release=$((BASH_REMATCH[1] + 1))
-              fi
-            done < "$assets_file"
+          endpoint="repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG"
+          if ! release_id="$(gh api "$endpoint" --jq '.id' 2>"$RUNNER_TEMP/lookup.err")"; then
+            if ! grep -q 'HTTP 404' "$RUNNER_TEMP/lookup.err"; then
+              cat "$RUNNER_TEMP/lookup.err" >&2
+              exit 1
+            fi
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --target "$SOURCE_SHA" --title 'ImmortalWrt APK 软件包（${{ matrix.platform_name }}）' \
+              --notes '正在上传并校验软件包。'
+            release_id="$(gh api "$endpoint" --jq '.id')"
           fi
+          echo "RELEASE_ID=$release_id" >> "$GITHUB_ENV"
+
+          assets_file="$RUNNER_TEMP/release-asset-names.txt"
+          gh api --paginate \
+            "repos/$GITHUB_REPOSITORY/releases/$release_id/assets?per_page=100" \
+            --jq '.[].name' > "$assets_file"
+          while IFS= read -r name; do
+            if [[ "$name" =~ ^${ARCHIVE_PREFIX}-${build_date}-r([0-9]+)\.zip$ ]] &&
+               (( BASH_REMATCH[1] >= release )); then
+              release=$((BASH_REMATCH[1] + 1))
+            fi
+          done < "$assets_file"
 
           archive_name="${ARCHIVE_PREFIX}-${build_date}-r${release}.zip"
           {
@@ -284,49 +291,13 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: 发布 ${{ matrix.platform_name }} APK
-        env:
-          PACKAGES_DISPLAY: ${{ needs.resolve.outputs.packages_display }}
-          ARCHIVE_NAME: ${{ steps.archive.outputs.archive_name }}
         run: |
           output_dir="$RUNNER_TEMP/apk-output"
-          notes_file="$RUNNER_TEMP/apk-release-notes.md"
           assets=()
           while IFS=$'\t' read -r filename _; do
             assets+=("$output_dir/$filename")
           done < "$output_dir/APK-MANIFEST.tsv"
-          (( ${#assets[@]} > 0 ))
-
-          {
-            echo 'ImmortalWrt APK 软件包固定发布。'
-            echo
-            echo '平台：${{ matrix.platform_name }}'
-            echo '架构：${{ matrix.architecture }}'
-            echo 'SDK 目标：${{ matrix.sdk_target }}'
-            echo "固定标签：$RELEASE_TAG"
-            echo "本次编译：$PACKAGES_DISPLAY"
-            echo "源提交：$SOURCE_SHA"
-            echo "最新整合包：$ARCHIVE_NAME"
-            echo
-            echo '每个 APK 包名仅保留最新版本。'
-            echo 'ZIP 仅包含本平台每个软件包的最新版本。'
-          } > "$notes_file"
-
-          if gh release view "$RELEASE_TAG" \
-            --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" "${assets[@]}" \
-              --repo "$GITHUB_REPOSITORY" --clobber
-            gh release edit "$RELEASE_TAG" \
-              --repo "$GITHUB_REPOSITORY" \
-              --title 'ImmortalWrt APK 软件包（${{ matrix.platform_name }}）' \
-              --notes-file "$notes_file" \
-              --prerelease=false
-          else
-            gh release create "$RELEASE_TAG" "${assets[@]}" \
-              --repo "$GITHUB_REPOSITORY" \
-              --target "$SOURCE_SHA" \
-              --title 'ImmortalWrt APK 软件包（${{ matrix.platform_name }}）' \
-              --notes-file "$notes_file"
-          fi
+          .github/scripts/upload-release-assets.sh "${assets[@]}"
 
       - name: 每个软件包仅保留最新版本
         run: |
@@ -335,6 +306,7 @@ jobs:
 
       - name: 发布 ${{ matrix.platform_name }} 最新整合包
         env:
+          PACKAGES_DISPLAY: ${{ needs.resolve.outputs.packages_display }}
           ARCHIVE_NAME: ${{ steps.archive.outputs.archive_name }}
         run: |
           bundle_dir="$RUNNER_TEMP/all-apk-packages"
@@ -358,19 +330,32 @@ jobs:
             zip -9 -q "$archive" -- *.apk SHA256SUMS
           )
 
-          release_id="$(gh api \
-            "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" \
-            --jq '.id')"
+          .github/scripts/upload-release-assets.sh "$archive"
+
+          notes_file="$RUNNER_TEMP/apk-release-notes.md"
+          {
+            echo 'ImmortalWrt APK 软件包固定发布。'
+            echo
+            echo '平台：${{ matrix.platform_name }}'
+            echo '架构：${{ matrix.architecture }}'
+            echo 'SDK 目标：${{ matrix.sdk_target }}'
+            echo "固定标签：$RELEASE_TAG"
+            echo "本次编译：$PACKAGES_DISPLAY"
+            echo "源提交：$SOURCE_SHA"
+            echo "最新整合包：$ARCHIVE_NAME"
+            echo
+            echo '每个 APK 包名仅保留最新版本。'
+            echo 'ZIP 仅包含本平台每个软件包的最新版本。'
+          } > "$notes_file"
+
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --title 'ImmortalWrt APK 软件包（${{ matrix.platform_name }}）' \
+            --notes-file "$notes_file" --prerelease=false
+
           assets_file="$RUNNER_TEMP/release-assets.tsv"
           gh api --paginate \
-            "repos/$GITHUB_REPOSITORY/releases/$release_id/assets?per_page=100" \
+            "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets?per_page=100" \
             --jq '.[] | [.id, .name] | @tsv' > "$assets_file"
-
-          # Upload the replacement before deleting the previous bundle so a transient
-          # release API failure cannot leave the platform without an aggregate ZIP.
-          gh release upload "$RELEASE_TAG" "$archive" \
-            --repo "$GITHUB_REPOSITORY"
-
           while IFS=$'\t' read -r asset_id asset_name; do
             [[ "$asset_name" == "$ARCHIVE_PREFIX-"*.zip && \
                "$asset_name" != "$ARCHIVE_NAME" ]] || continue
