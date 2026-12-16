@@ -17,7 +17,6 @@ GEOSITE_VERSION_URL="${GEOSITE_VERSION_URL:-https://github.com/SagerNet/sing-geo
 DASHBOARD_SOURCE="${DASHBOARD_SOURCE:-https://codeload.github.com/SagerNet/sing-box-dashboard/zip/refs/heads/gh-pages}"
 DASHBOARD_VERSION_URL="${DASHBOARD_VERSION_URL:-https://github.com/SagerNet/sing-box-dashboard/commits/gh-pages.atom}"
 USER_AGENT="HomeProxy resource updater"
-UPDATE_PROXY="${HOMEPROXY_UPDATE_PROXY:-}"
 UPDATE_SOURCE="${HOMEPROXY_UPDATE_SOURCE:-manual}"
 SING_BOX="${SING_BOX:-/usr/bin/sing-box}"
 UPDATE_BUDGET="${HOMEPROXY_UPDATE_BUDGET:-180}"
@@ -333,6 +332,16 @@ if [ "${1:-}" = --background ]; then
 fi
 write_result 0 || exit 1
 log "Update started ($UPDATE_SOURCE)."
+
+UPDATE_PROXY="${HOMEPROXY_UPDATE_PROXY:-}"
+if [ "${HOMEPROXY_UPDATE_PROXY+x}" != x ] && [ "$RUN_DIR" = "/var/run/homeproxy" ] &&
+   [ "$(uci -q get homeproxy.subscription.update_via_proxy)" = 1 ]; then
+	mixed_port="$(uci -q get homeproxy.infra.mixed_port)"
+	case "$mixed_port" in
+	''|*[!0-9]*|0) mixed_port=5330 ;;
+	esac
+	UPDATE_PROXY="http://127.0.0.1:$mixed_port"
+fi
 
 mkdir -p "$RESOURCES_DIR" "$DASHBOARD_DIR" || finish 1 staging_failed
 TMP_DIR="$(mktemp -d "$RUN_DIR/resources-update.XXXXXX")" || {
