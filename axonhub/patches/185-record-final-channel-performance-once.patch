@@ -117,7 +117,7 @@ Subject: [PATCH] metrics: record each final channel attempt once
 +}
 --- a/internal/server/orchestrator/orchestrator.go
 +++ b/internal/server/orchestrator/orchestrator.go
-@@ -360,7 +360,7 @@ func (processor *ChatCompletionOrchestra
+@@ -377,7 +377,7 @@ func (processor *ChatCompletionOrchestra
  	}
  	middlewares = append(middlewares,
  		// Unified performance tracking middleware.

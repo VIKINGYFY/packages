@@ -970,7 +970,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  }
  
  var _ streams.Stream[*httpclient.StreamEvent] = (*InboundPersistentStream)(nil)
-@@ -312,7 +313,13 @@ func (ts *InboundPersistentStream) Close
+@@ -317,7 +318,13 @@ func (ts *InboundPersistentStream) Close
  	// The lifecycle finalizes the upstream attempt before the chain is closed:
  	// closing the chain may cancel the attempt's transport before its tail is read.
  	if ts.lifecycle != nil {
@@ -985,7 +985,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  		_ = ts.stream.Close()
  	}
  
-@@ -545,6 +552,9 @@ func (p *PersistentInboundTransformer) T
+@@ -550,6 +557,9 @@ func (p *PersistentInboundTransformer) T
  		p.state.Perf,
  		p.state,
  	)
@@ -2094,7 +2094,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  
  	rateLimitStrategy := NewRateLimitAwareStrategy(rateLimitTracker, channelLimiterManager)
  
-@@ -253,6 +252,7 @@ func (processor *ChatCompletionOrchestra
+@@ -270,6 +269,7 @@ func (processor *ChatCompletionOrchestra
  
  	state := &PersistenceState{
  		ResponsesContinuation: continuation,
@@ -2102,7 +2102,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  		APIKey:                apiKey,
  		RequestService:        processor.RequestService,
  		UsageLogService:       processor.UsageLogService,
-@@ -362,7 +362,7 @@ func (processor *ChatCompletionOrchestra
+@@ -379,7 +379,7 @@ func (processor *ChatCompletionOrchestra
  		// Unified performance tracking middleware.
  		withPerformanceRecording(outbound),
  
