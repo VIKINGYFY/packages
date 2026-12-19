@@ -2,18 +2,25 @@ From: VIKINGYFY <viking.yfy@qq.com>
 Date: Thu, 10 Dec 2026 13:55:19 +0800
 Subject: [PATCH] miniupnpd: use getentropy for anonymous NAT-PMP ports
 
-Upstream now uses random() for libc compatibility. Keep using
-getentropy() to draw a uniform 14-bit offset into the same high-port
-range and return the NAT-PMP Network Failure result if entropy is
-unavailable.
+On musl, random_uniform() can fall back to a time-based seed if
+getentropy() fails. Draw the 14-bit offset directly for anonymous
+NAT-PMP ports and return Network Failure without creating a mapping
+if entropy is unavailable.
 
-Link: https://github.com/miniupnp/miniupnp/commit/2162e63f6734b4e7bc0f84648cd05746a123a9d2
-Link: https://github.com/miniupnp/miniupnp/commit/263e3ad2377ec2dbfca3b57ed15b2721b904a864
+Base-Commit: 910bcb414126058e9d515c8c32063b4a88defd06
 Signed-off-by: VIKINGYFY <viking.yfy@qq.com>
 
 --- a/miniupnpd/natpmp.c
 +++ b/miniupnpd/natpmp.c
-@@ -353,12 +353,19 @@ void ProcessIncomingNATPMPPacket(int s,
+@@ -28,7 +28,6 @@
+ #include "upnputils.h"
+ #include "portinuse.h"
+ #include "asyncsendto.h"
+-#include "minirandom.h"
+ 
+ #ifdef ENABLE_NATPMP
+ 
+@@ -354,12 +353,19 @@ void ProcessIncomingNATPMPPacket(int s,
  					eport = eport_existing;
  				}
  				if(eport==0) {
@@ -24,7 +31,7 @@ Signed-off-by: VIKINGYFY <viking.yfy@qq.com>
  					 * then it should set the Suggested External Port to zero,
  					 * which indicates to the gateway that it should allocate
  					 * a high-numbered port of its choosing. */
--					eport = 49152 + (random() & 16383);
+-					eport = 49152 + random_uniform(16384);
 +					if(getentropy(&random_bits, sizeof(random_bits)) < 0) {
 +						syslog(LOG_ERR, "getentropy(natpmp): %m");
 +						resp[3] = 3; /* Network Failure */

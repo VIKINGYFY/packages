@@ -32,8 +32,8 @@
 | --- | --- | --- |
 | `axonhub` | `20261219-r1` | [looplj/axonhub](https://github.com/looplj/axonhub) |
 | `gecoosac` | `2.2.20251015-r1` | [www.cnrouter.com](http://www.cnrouter.com) |
-| `miniupnpd-nftables` | `20261218-r1` | [miniupnp/miniupnp](https://github.com/miniupnp/miniupnp) |
-| `miniupnpd-iptables` | `20261218-r1` | [miniupnp/miniupnp](https://github.com/miniupnp/miniupnp) |
+| `miniupnpd-nftables` | `20261219-r1` | [miniupnp/miniupnp](https://github.com/miniupnp/miniupnp) |
+| `miniupnpd-iptables` | `20261219-r1` | [miniupnp/miniupnp](https://github.com/miniupnp/miniupnp) |
 | `sing-box` | `1.15.0_beta2-r1` | [SagerNet/sing-box](https://github.com/SagerNet/sing-box) |
 
 ## 自动维护
