@@ -76,8 +76,8 @@ Subject: [PATCH] responses: select the continuation owner before ranking
  	"github.com/looplj/axonhub/llm"
  	"github.com/looplj/axonhub/llm/httpclient"
  	"github.com/looplj/axonhub/llm/pipeline"
-@@ -154,41 +155,62 @@ func loadResponsesContinuationOwner(ctx
- 	return owner
+@@ -152,41 +153,62 @@ func (c *responsesContinuation) loadOwne
+ 	return nil
  }
  
 -func selectResponsesContinuationCandidate(ctx context.Context, p *PersistentOutboundTransformer, request *llm.Request) error {
@@ -100,8 +100,9 @@ Subject: [PATCH] responses: select the continuation owner before ranking
 -		return nil
 +		return candidates, nil
  	}
- 	if c.owner == nil {
- 		c.owner = loadResponsesContinuationOwner(ctx, c)
+ 	if err := c.loadOwner(ctx); err != nil {
+-		return err
++		return nil, err
  	}
  	if c.owner == nil || c.owner.Snapshot != nil {
 -		return nil
@@ -156,7 +157,7 @@ Subject: [PATCH] responses: select the continuation owner before ranking
  }
  
  func (c *responsesContinuation) releaseRetention() {
-@@ -215,9 +237,6 @@ func prepareResponsesAttempt(ctx context
+@@ -213,9 +235,6 @@ func prepareResponsesAttempt(ctx context
  	if p.state.ResponsesContinuation == nil {
  		return request, nil
  	}
@@ -168,7 +169,7 @@ Subject: [PATCH] responses: select the continuation owner before ranking
  		origin.Format = p.state.CurrentCandidate.APIFormat
 --- a/internal/server/orchestrator/responses_origin_test.go
 +++ b/internal/server/orchestrator/responses_origin_test.go
-@@ -3,17 +3,93 @@ package orchestrator
+@@ -3,17 +3,94 @@ package orchestrator
  import (
  	"context"
  	"encoding/json"
@@ -184,6 +185,7 @@ Subject: [PATCH] responses: select the continuation owner before ranking
  	"github.com/looplj/axonhub/internal/server/biz"
  	"github.com/looplj/axonhub/llm"
 +	"github.com/looplj/axonhub/llm/httpclient"
++	"github.com/looplj/axonhub/llm/requestmedia"
 +	"github.com/looplj/axonhub/llm/transformer/openai/responses"
  	"github.com/looplj/axonhub/llm/transformer/shared"
  )
@@ -262,7 +264,7 @@ Subject: [PATCH] responses: select the continuation owner before ranking
  func TestResponsesContinuationSelectsEligibleOwnerBeforeDispatch(t *testing.T) {
  	// Given a persisted incomplete continuation owned by candidate B while A is ranked first
  	ctx := shared.WithSessionScope(t.Context(), "api_key:1:project:1")
-@@ -22,21 +98,30 @@ func TestResponsesContinuationSelectsEli
+@@ -22,21 +99,46 @@ func TestResponsesContinuationSelectsEli
  		updatedAt: time.Now(),
  		origin:    shared.ResponsesOrigin{ChannelID: 2, Format: "openai/responses", Model: "gpt-5"},
  	}
@@ -300,10 +302,26 @@ Subject: [PATCH] responses: select the continuation owner before ranking
 +	selector.wrapped = WithSelectedChannelsSelector(selector.wrapped, []int{1})
 +	_, err = balanced.Select(ctx, &llm.Request{Model: "gpt-5"})
 +	require.ErrorIs(t, err, shared.ErrResponsesContinuationUnavailable)
++}
++
++func TestResponsesContinuationSelectorRejectsDiscardedMedia(t *testing.T) {
++	ctx := shared.WithSessionScope(t.Context(), "continuation-scope")
++	store := newResponsesSessionStore(func(context.Context, string) ([]byte, []byte, bool, error) {
++		body := []byte(`{"input":[{"type":"input_image","image_url":"` + requestmedia.Marker + `"}]}`)
++		return body, nil, true, nil
++	})
++	selector := &responsesContinuationSelector{
++		wrapped:      &staticChannelSelector{candidates: []*ChannelModelsCandidate{{}}},
++		continuation: newResponsesContinuation(store, []byte(`{"previous_response_id":"archived","input":"next"}`)),
++	}
++
++	candidates, err := selector.Select(ctx, &llm.Request{Model: "gpt-5"})
++	require.ErrorIs(t, err, shared.ErrResponsesContinuationUnavailable)
++	require.Empty(t, candidates)
  }
  
  func TestResponsesCompleteHistoryKeepsRankedCandidate(t *testing.T) {
-@@ -49,20 +134,21 @@ func TestResponsesCompleteHistoryKeepsRa
+@@ -49,20 +151,21 @@ func TestResponsesCompleteHistoryKeepsRa
  		input:     []json.RawMessage{json.RawMessage(`{"role":"user","content":"root"}`)},
  		origin:    shared.ResponsesOrigin{ChannelID: 2, Format: "openai/responses", Model: "gpt-5"},
  	}

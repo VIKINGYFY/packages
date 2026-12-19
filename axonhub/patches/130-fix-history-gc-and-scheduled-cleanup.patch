@@ -2,7 +2,7 @@ Subject: [PATCH] gc: protect retained data and control scheduled cleanup
 
 --- a/conf/conf.go
 +++ b/conf/conf.go
-@@ -375,9 +375,13 @@ func setDefaults(v *viper.Viper) {
+@@ -377,9 +377,13 @@ func setDefaults(v *viper.Viper) {
  	v.SetDefault("metrics.exporter.insecure", false)
  
  	// GC defaults
@@ -18,7 +18,7 @@ Subject: [PATCH] gc: protect retained data and control scheduled cleanup
  	v.SetDefault("provider_quota.check_interval", "5m")
 --- a/config.example.yml
 +++ b/config.example.yml
-@@ -185,6 +185,8 @@ metrics:
+@@ -189,6 +189,8 @@ metrics:
  
  # Garbage Collection configuration
  gc:
@@ -27,7 +27,7 @@ Subject: [PATCH] gc: protect retained data and control scheduled cleanup
    cron: "0 2 * * *"              # Cron expression for GC execution (env: AXONHUB_GC_CRON)
                                   # This example runs daily at 2:00 AM
                                   # Format: minute hour day month day_of_week
-@@ -192,6 +194,9 @@ gc:
+@@ -196,6 +198,9 @@ gc:
                                   # "0 2 * * *"     - Daily at 2:00 AM
                                   # "0 3 * * 0"     - Weekly on Sunday at 3:00 AM
                                   # "0 4 1 * *"     - Monthly on 1st day at 4:00 AM
@@ -962,7 +962,7 @@ Subject: [PATCH] gc: protect retained data and control scheduled cleanup
  	"github.com/looplj/axonhub/internal/ent/channel"
  	"github.com/looplj/axonhub/internal/objects"
  	"github.com/looplj/axonhub/internal/scopes"
-@@ -304,22 +303,9 @@ func (r *mutationResolver) TriggerGcClea
+@@ -327,22 +326,9 @@ func (r *mutationResolver) TriggerGcClea
  	if !scopes.UserHasScope(ctx, scopes.ScopeWriteSettings) {
  		return false, fmt.Errorf("permission denied: requires write:settings scope")
  	}
@@ -990,7 +990,7 @@ Subject: [PATCH] gc: protect retained data and control scheduled cleanup
  
 --- a/internal/server/gql/system.resolvers_test.go
 +++ b/internal/server/gql/system.resolvers_test.go
-@@ -40,7 +40,11 @@ func setupTestSystemMutationResolver(t *
+@@ -126,7 +126,11 @@ func TestStoragePolicyZstdGraphQL(t *tes
  func TestMutationResolver_TriggerGcCleanupUsesFreshTransactions(t *testing.T) {
  	resolver, ctx, client := setupTestSystemMutationResolver(t)
  	t.Cleanup(func() { require.NoError(t, client.Close()) })

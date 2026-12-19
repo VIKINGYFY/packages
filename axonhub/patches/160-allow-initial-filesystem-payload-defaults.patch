@@ -11,43 +11,22 @@ Use the core storage defaults directly rather than maintaining a second
 retention configuration. Filesystem failures roll back initialization;
 never downgrade a configured filesystem deployment to database payloads.
 
-Base-Commit: 0896305eeee89435049575d55a813f72901f703b
+Base-Commit: 6fa3978f98adbda03ef55b01face50ab34fea96b
 
 ---
 
 --- a/conf/conf.go
 +++ b/conf/conf.go
-@@ -28,17 +28,18 @@ import (
- type Config struct {
- 	fx.Out `yaml:"-" json:"-"`
- 
--	DB               db.Config           `conf:"db" yaml:"db" json:"db"`
--	Log              log.Config          `conf:"log" yaml:"log" json:"log"`
--	APIServer        server.Config       `conf:"server" yaml:"server" json:"server"`
--	Metrics          metrics.Config      `conf:"metrics" yaml:"metrics" json:"metrics"`
--	GC               gc.Config           `conf:"gc" yaml:"gc" json:"gc"`
--	Cache            xcache.Config       `conf:"cache" yaml:"cache" json:"cache"`
--	ProviderQuota    providerQuotaConfig `conf:"provider_quota" yaml:"provider_quota" json:"provider_quota"`
--	OIDC             biz.OIDCConfig      `conf:"oidc" yaml:"oidc" json:"oidc"`
--	DisableSSLVerify bool                `name:"disable_ssl_verify" yaml:"-" json:"-"`
--	AllowNoAuth      bool                `name:"allow_no_auth" yaml:"-" json:"-"`
--	APIKeyPrefix     string              `name:"api_key_prefix" yaml:"-" json:"-"`
-+	DB               db.Config                `conf:"db" yaml:"db" json:"db"`
-+	Log              log.Config               `conf:"log" yaml:"log" json:"log"`
-+	APIServer        server.Config            `conf:"server" yaml:"server" json:"server"`
-+	Metrics          metrics.Config           `conf:"metrics" yaml:"metrics" json:"metrics"`
-+	GC               gc.Config                `conf:"gc" yaml:"gc" json:"gc"`
-+	Cache            xcache.Config            `conf:"cache" yaml:"cache" json:"cache"`
-+	ProviderQuota    providerQuotaConfig      `conf:"provider_quota" yaml:"provider_quota" json:"provider_quota"`
-+	OIDC             biz.OIDCConfig           `conf:"oidc" yaml:"oidc" json:"oidc"`
-+	InitialStorage   biz.InitialStorageConfig `conf:"initial_storage" yaml:"initial_storage" json:"initial_storage"`
-+	DisableSSLVerify bool                     `name:"disable_ssl_verify" yaml:"-" json:"-"`
-+	AllowNoAuth      bool                     `name:"allow_no_auth" yaml:"-" json:"-"`
-+	APIKeyPrefix     string                   `name:"api_key_prefix" yaml:"-" json:"-"`
+@@ -40,6 +40,8 @@ type Config struct {
+ 	DisableSSLVerify bool                `name:"disable_ssl_verify" yaml:"-" json:"-"`
+ 	AllowNoAuth      bool                `name:"allow_no_auth" yaml:"-" json:"-"`
+ 	APIKeyPrefix     string              `name:"api_key_prefix" yaml:"-" json:"-"`
++
++	InitialStorage biz.InitialStorageConfig `conf:"initial_storage" yaml:"initial_storage" json:"initial_storage"`
  }
  
  type providerQuotaConfig struct {
-@@ -263,6 +264,9 @@ func customizedDecodeHook(srcType reflec
+@@ -264,6 +266,9 @@ func customizedDecodeHook(srcType reflec
  
  // setDefaults sets default configuration values.
  func setDefaults(v *viper.Viper) {
@@ -73,35 +52,32 @@ Base-Commit: 0896305eeee89435049575d55a813f72901f703b
    host: "0.0.0.0"               # Server host (env: AXONHUB_SERVER_HOST)
 --- a/internal/server/biz/system.go
 +++ b/internal/server/biz/system.go
-@@ -674,6 +674,7 @@ type SystemServiceParams struct {
- 	SafeguardsConfig safeguards.Config `optional:"true"`
+@@ -687,6 +687,7 @@ type SystemServiceParams struct {
+ 	RequestBodyZstd  bool              `name:"request_body_zstd" optional:"true"`
  	CacheConfig      xcache.Config
  	Ent              *ent.Client
 +	InitialStorage   InitialStorageConfig
  }
  
  func NewSystemService(params SystemServiceParams) *SystemService {
-@@ -684,6 +685,7 @@ func NewSystemService(params SystemServi
- 		safeguardsDefaults: params.SafeguardsConfig,
+@@ -698,6 +699,7 @@ func NewSystemService(params SystemServi
+ 		requestBodyZstd:    params.RequestBodyZstd,
  		CacheConfig:        params.CacheConfig,
  		Cache:              xcache.NewFromConfig[ent.System](params.CacheConfig),
 +		InitialStorage:     params.InitialStorage,
  	}
  }
  
-@@ -692,8 +694,9 @@ type SystemService struct {
- 
- 	safeguardsDefaults safeguards.Config
- 
--	CacheConfig xcache.Config
--	Cache       xcache.Cache[ent.System]
-+	CacheConfig    xcache.Config
-+	Cache          xcache.Cache[ent.System]
-+	InitialStorage InitialStorageConfig
- 
- 	mu           sync.RWMutex
+@@ -714,6 +716,8 @@ type SystemService struct {
  	timeLocation *time.Location
-@@ -825,8 +828,16 @@ func (s *SystemService) Initialize(ctx c
+ 
+ 	missing missingSystemValues
++
++	InitialStorage InitialStorageConfig
+ }
+ 
+ func (s *SystemService) IsInitialized(ctx context.Context) (bool, error) {
+@@ -840,8 +844,16 @@ func (s *SystemService) Initialize(ctx c
  		return fmt.Errorf("failed to create primary data storage: %w", err)
  	}
  

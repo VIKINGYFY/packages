@@ -28,7 +28,7 @@ Subject: [PATCH] requests: reconcile interrupted requests on local SQLite
  							defer recoverLog("http server")
 --- a/cmd/axonhub/main.go
 +++ b/cmd/axonhub/main.go
-@@ -26,7 +26,6 @@ import (
+@@ -27,7 +27,6 @@ import (
  	"github.com/looplj/axonhub/internal/log"
  	"github.com/looplj/axonhub/internal/metrics"
  	"github.com/looplj/axonhub/internal/server"
@@ -36,7 +36,7 @@ Subject: [PATCH] requests: reconcile interrupted requests on local SQLite
  	"github.com/looplj/axonhub/internal/server/middleware"
  	"github.com/looplj/axonhub/llm/transformer/antigravity"
  )
-@@ -98,7 +97,7 @@ func startServer() {
+@@ -108,7 +107,7 @@ func startServer() {
  				},
  			})
  		}),
@@ -45,7 +45,7 @@ Subject: [PATCH] requests: reconcile interrupted requests on local SQLite
  			lc.Append(fx.Hook{
  				OnStart: func(ctx context.Context) error {
  					if provider != nil {
-@@ -117,16 +116,6 @@ func startServer() {
+@@ -127,16 +126,6 @@ func startServer() {
  			})
  			lc.Append(fx.Hook{
  				OnStart: func(ctx context.Context) error {
@@ -64,7 +64,7 @@ Subject: [PATCH] requests: reconcile interrupted requests on local SQLite
  						if err != nil {
 --- a/conf/conf.go
 +++ b/conf/conf.go
-@@ -279,6 +279,7 @@ func setDefaults(v *viper.Viper) {
+@@ -281,6 +281,7 @@ func setDefaults(v *viper.Viper) {
  	v.SetDefault("server.llm_request_timeout", "600s")
  	v.SetDefault("server.llm_stream_request_timeout", "1800s")
  	v.SetDefault("server.llm_stream_idle_timeout", "600s")
@@ -91,8 +91,8 @@ Subject: [PATCH] requests: reconcile interrupted requests on local SQLite
 +	"github.com/looplj/axonhub/internal/server/scheduler"
  	"github.com/looplj/axonhub/llm"
  	"github.com/looplj/axonhub/llm/httpclient"
- )
-@@ -1631,62 +1632,124 @@ func (s *RequestService) UpdateRequestSt
+ 	"github.com/looplj/axonhub/llm/requestmedia"
+@@ -1639,62 +1640,124 @@ func (s *RequestService) UpdateRequestSt
  	return chunkErr
  }
  

@@ -10,13 +10,13 @@ The initialized cleanup state contains all five resources; use their
 configured values directly when opening manual cleanup instead of
 substituting unrelated runtime retention values.
 
-Base-Commit: 0896305eeee89435049575d55a813f72901f703b
+Base-Commit: 6fa3978f98adbda03ef55b01face50ab34fea96b
 
 ---
 
 --- a/frontend/src/features/system/components/storage-policy-settings.tsx
 +++ b/frontend/src/features/system/components/storage-policy-settings.tsx
-@@ -94,11 +94,11 @@ function groupBodyPreviewItems(items: Gc
+@@ -96,11 +96,11 @@ function groupBodyPreviewItems(items: Gc
  }
  
  const DEFAULT_CLEANUP_OPTIONS: CleanupOption[] = [
@@ -33,7 +33,7 @@ Base-Commit: 0896305eeee89435049575d55a813f72901f703b
  ];
  
  function ensureCleanupOptions(options: CleanupOption[]): CleanupOption[] {
-@@ -120,7 +120,7 @@ function upsertCleanupOption(
+@@ -122,7 +122,7 @@ function upsertCleanupOption(
    patch: Partial<CleanupOption>
  ): CleanupOption[] {
    if (!options.some((option) => option.resourceType === resourceType)) {
@@ -42,9 +42,9 @@ Base-Commit: 0896305eeee89435049575d55a813f72901f703b
    }
  
    return options.map((option) => (option.resourceType === resourceType ? { ...option, ...patch } : option));
-@@ -146,11 +146,11 @@ export function StoragePolicySettings()
-     cleanupOptions: ensureCleanupOptions(storagePolicy?.cleanupOptions ?? []),
-   });
+@@ -142,11 +142,11 @@ export function StoragePolicySettings()
+   const triggerGcCleanup = useTriggerGcCleanup();
+   const [draft, setDraft] = useState<Partial<StoragePolicy>>({});
  
 -  const [manualRequestsDays, setManualRequestsDays] = useState(30);
 -  const [manualUsageLogsDays, setManualUsageLogsDays] = useState(7);
@@ -59,7 +59,7 @@ Base-Commit: 0896305eeee89435049575d55a813f72901f703b
    const [previewItems, setPreviewItems] = useState<GcCleanupPreviewItem[]>([]);
    const [isPreviewLoading, setIsPreviewLoading] = useState(false);
    const [previewFailed, setPreviewFailed] = useState(false);
-@@ -256,11 +256,11 @@ export function StoragePolicySettings()
+@@ -267,11 +267,11 @@ export function StoragePolicySettings()
      }
  
      {
