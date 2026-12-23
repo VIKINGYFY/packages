@@ -721,7 +721,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
 +	result := make([]*ChannelModelsCandidate, 0, min(requiredCount, len(candidates))+len(quotaFallback))
  	if pinned != nil {
 -		fallbackCount := max(requiredCount-1, 0)
--		fallbackCandidates := s.sortCandidates(ctx, loadBalancer, remaining, req, fallbackCount, requiredCount, false)
+-		fallbackCandidates := s.sortCandidatesWithCursor(ctx, loadBalancer, remaining, req, fallbackCount, requiredCount, false, false)
 -		result := make([]*ChannelModelsCandidate, 0, 1+len(fallbackCandidates)+len(quotaFallback))
  		result = append(result, pinned)
 -		result = append(result, fallbackCandidates...)
@@ -735,7 +735,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
 +		preferred = remaining
  	}
 -
--	preferred := s.sortCandidates(ctx, loadBalancer, candidates, req, requiredCount, requiredCount, !selectAll)
+-	preferred := s.sortCandidatesWithCursor(ctx, loadBalancer, candidates, req, requiredCount, requiredCount, !selectAll, true)
 -	if len(quotaFallback) == 0 {
 -		return preferred, nil
 +	result = append(result,
