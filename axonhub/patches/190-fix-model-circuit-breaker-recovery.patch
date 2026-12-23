@@ -1037,7 +1037,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  
 --- a/internal/server/orchestrator/load_balancer.go
 +++ b/internal/server/orchestrator/load_balancer.go
-@@ -109,6 +109,16 @@ func requestedModelFromContext(ctx conte
+@@ -111,6 +111,16 @@ func requestedModelFromContext(ctx conte
  	return ""
  }
  
@@ -1054,7 +1054,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  func contextWithRequestStream(ctx context.Context, stream bool) context.Context {
  	return context.WithValue(ctx, streamContextKey{}, stream)
  }
-@@ -233,9 +243,10 @@ func (lb *LoadBalancer) sortProduction(
+@@ -492,9 +502,10 @@ func (lb *LoadBalancer) sortProduction(
  		metrics, _ := lb.channelMetrics(ctx, c.Channel)
  
  		totalScore := 0.0
@@ -1067,7 +1067,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  		}
  
  		scored[i] = candidateScore{
-@@ -359,9 +370,10 @@ func (lb *LoadBalancer) sortWithDebug(
+@@ -618,9 +629,10 @@ func (lb *LoadBalancer) sortWithDebug(
  		strategyScores := make([]StrategyScore, 0, len(lb.strategies))
  
  		// Apply all strategies and collect detailed scores
