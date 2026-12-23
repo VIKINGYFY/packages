@@ -2,7 +2,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
 
 --- a/internal/server/biz/channel.go
 +++ b/internal/server/biz/channel.go
-@@ -113,7 +113,8 @@ type ChannelServiceParams struct {
+@@ -114,7 +114,8 @@ type ChannelServiceParams struct {
  
  func NewChannelService(params ChannelServiceParams) *ChannelService {
  	svc := &ChannelService{
@@ -12,7 +12,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  		AbstractService: &AbstractService{
  			db: params.Ent,
  		},
-@@ -164,6 +165,11 @@ func NewChannelService(params ChannelSer
+@@ -172,6 +173,11 @@ func NewChannelService(params ChannelSer
  	return svc
  }
  
@@ -24,7 +24,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  func (svc *ChannelService) Stop() {
  	svc.enabledChannelsCache.Stop()
  }
-@@ -171,7 +177,8 @@ func (svc *ChannelService) Stop() {
+@@ -179,7 +185,8 @@ func (svc *ChannelService) Stop() {
  type ChannelService struct {
  	*AbstractService
  
