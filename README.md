@@ -19,10 +19,11 @@
 
 | 插件 | 版本 | 简介 | 源码来源 |
 | --- | --- | --- | --- |
-| `luci-app-axonhub` | `20261125-r1` | axonhub 核心的 LuCI 管理界面与 OpenWrt 集成。 | [looplj/axonhub](https://github.com/looplj/axonhub) |
+| `luci-app-axonhub` | `20261224-r1` | axonhub 核心的 LuCI 管理界面与 OpenWrt 集成。 | [looplj/axonhub](https://github.com/looplj/axonhub) |
 | `luci-app-diskmanager` | `20261203-r1` | diskmanager 的 LuCI 管理界面与 OpenWrt 集成。 | [4IceG/luci-app-mini-diskmanager](https://github.com/4IceG/luci-app-mini-diskmanager) |
 | `luci-app-gecoosac` | `20261016-r1` | gecoosac 核心的 LuCI 管理界面与 OpenWrt 集成。 | [www.cnrouter.com](http://www.cnrouter.com) |
 | `luci-app-homeproxy` | `20261216-r4` | sing-box 核心的 LuCI 管理界面与 OpenWrt 集成。 | [VIKINGYFY/packages](https://github.com/VIKINGYFY/packages) |
+| `luci-app-magpie` | `20261224-r5` | Magpie AI 网关的 LuCI 管理界面与 OpenWrt 集成。 | [yetone/magpie](https://github.com/yetone/magpie) |
 | `luci-app-upnp` | `20261121-r7` | UPnP IGD、PCP/NAT-PMP 端口映射管理与状态查看。 | [immortalwrt/luci](https://github.com/immortalwrt/luci/tree/master/applications/luci-app-upnp) |
 | `luci-app-wolultra` | `20261016-r1` | wol 功能的 LuCI 管理界面与 OpenWrt 集成。 | [VIKINGYFY/packages](https://github.com/VIKINGYFY/packages) |
 
@@ -32,6 +33,7 @@
 | --- | --- | --- |
 | `axonhub` | `20261224-r1` | [looplj/axonhub](https://github.com/looplj/axonhub) |
 | `gecoosac` | `2.2.20251015-r1` | [www.cnrouter.com](http://www.cnrouter.com) |
+| `magpie` | `20261224-r1` | [yetone/magpie](https://github.com/yetone/magpie) |
 | `miniupnpd-nftables` | `20261223-r2` | [miniupnp/miniupnp](https://github.com/miniupnp/miniupnp) |
 | `miniupnpd-iptables` | `20261223-r2` | [miniupnp/miniupnp](https://github.com/miniupnp/miniupnp) |
 | `sing-box` | `1.15.0_beta5-r1` | [SagerNet/sing-box](https://github.com/SagerNet/sing-box) |

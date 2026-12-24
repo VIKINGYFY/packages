@@ -112,6 +112,9 @@ plugin_description() {
 		luci-app-axonhub)
 			printf 'axonhub 核心的 LuCI 管理界面与 OpenWrt 集成。\n'
 			;;
+		luci-app-magpie)
+			printf 'Magpie AI 网关的 LuCI 管理界面与 OpenWrt 集成。\n'
+			;;
 		luci-app-gecoosac)
 			printf 'gecoosac 核心的 LuCI 管理界面与 OpenWrt 集成。\n'
 			;;

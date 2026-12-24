@@ -107,30 +107,37 @@ update_sing_box() {
 	commit_update "chore: 更新 Sing-Box 至 ${upstream_version}-r1" "${makefile%/*}"
 }
 
-update_axonhub() {
-	local makefile='axonhub/Makefile'
+update_go_gateway() {
+	local package="$1" name="$2" repository="$3" branch="$4"
+	local makefile="$package/Makefile" package_version current_version current_release release
 	local upstream_commit current_commit archive source_dir source_hash
 
 	upstream_commit="$(git ls-remote \
-		https://github.com/looplj/axonhub.git refs/heads/unstable | cut -f1)"
+		"https://github.com/$repository.git" "refs/heads/$branch" | cut -f1)"
 	[[ "$upstream_commit" =~ ^[0-9a-f]{40}$ ]]
 	current_commit="$(sed -n 's/^PKG_SOURCE_VERSION:=//p' "$makefile")"
 	if [[ "$current_commit" == "$upstream_commit" ]]; then
-		echo "AxonHub 上游无更新：$upstream_commit"
+		echo "$name 上游无更新：$upstream_commit"
 		return 0
 	fi
 
-	archive="$RUNNER_TEMP/axonhub.tar.gz"
-	source_dir="$RUNNER_TEMP/axonhub-source"
+	archive="$RUNNER_TEMP/$package.tar.gz"
+	source_dir="$(mktemp -d "$RUNNER_TEMP/$package-source.XXXXXX")"
 	curl -fL --retry 3 \
-		"https://codeload.github.com/looplj/axonhub/tar.gz/$upstream_commit" \
+		"https://codeload.github.com/$repository/tar.gz/$upstream_commit" \
 		-o "$archive"
 	tar -tzf "$archive" >/dev/null
-	rm -rf "$source_dir"
-	mkdir -p "$source_dir"
 	tar -xzf "$archive" --strip-components=1 -C "$source_dir"
 	test -s "$source_dir/go.mod"
-	test -s "$source_dir/frontend/pnpm-lock.yaml"
+	case "$package" in
+		axonhub) test -s "$source_dir/frontend/pnpm-lock.yaml" ;;
+		magpie)
+			test -s "$source_dir/main.go"
+			test -s "$source_dir/internal/gui/assets/app.js"
+			test -s "$source_dir/THIRD_PARTY_NOTICES"
+			grep -Fxq "module github.com/$repository" "$source_dir/go.mod"
+			;;
+	esac
 
 	refresh_package_patches "$source_dir" "${makefile%/*}"
 
@@ -155,7 +162,7 @@ update_axonhub() {
 	grep -Fx "PKG_SOURCE_VERSION:=$upstream_commit" "$makefile"
 	grep -Fx "PKG_HASH:=$source_hash" "$makefile"
 	git diff --check
-	commit_update "chore: 更新 AxonHub 至 ${package_version}-r${release}" "${makefile%/*}"
+	commit_update "chore: 更新 $name 至 ${package_version}-r${release}" "${makefile%/*}"
 }
 
 update_homeproxy() {
@@ -265,7 +272,8 @@ update_translation() {
 
 case "$STAGE" in
 	singbox) update_sing_box ;;
-	axonhub) update_axonhub ;;
+	axonhub) update_go_gateway axonhub AxonHub looplj/axonhub unstable ;;
+	magpie) update_go_gateway magpie Magpie yetone/magpie main ;;
 	homeproxy) update_homeproxy ;;
 	miniupnp) update_miniupnp ;;
 	translation) update_translation ;;

@@ -65,6 +65,11 @@ jobs:
         continue-on-error: true
         run: bash .github/scripts/update-packages.sh axonhub
 
+      - name: 检查并提交 Magpie
+        id: magpie
+        continue-on-error: true
+        run: bash .github/scripts/update-packages.sh magpie
+
       - name: 检查并提交 HomeProxy 数据
         id: homeproxy
         continue-on-error: true
@@ -90,6 +95,7 @@ jobs:
           DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
           SINGBOX_OUTCOME: ${{ steps.singbox.outcome }}
           AXONHUB_OUTCOME: ${{ steps.axonhub.outcome }}
+          MAGPIE_OUTCOME: ${{ steps.magpie.outcome }}
           HOMEPROXY_OUTCOME: ${{ steps.homeproxy.outcome }}
           MINIUPNP_OUTCOME: ${{ steps.miniupnp.outcome }}
           TRANSLATION_OUTCOME: ${{ steps.translation.outcome }}
@@ -100,7 +106,7 @@ jobs:
           [[ -f "$commits_file" ]] || : > "$commits_file"
 
           failed_csv=''
-          for stage in checkout dependencies singbox axonhub homeproxy miniupnp translation; do
+          for stage in checkout dependencies singbox axonhub magpie homeproxy miniupnp translation; do
             variable="${stage^^}_OUTCOME"
             if [[ "${!variable:-}" == failure ]]; then
               failed_csv="${failed_csv:+$failed_csv,}$stage"
