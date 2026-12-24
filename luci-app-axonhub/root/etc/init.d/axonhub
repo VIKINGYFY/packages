@@ -127,8 +127,8 @@ start_service() {
 
 	config_get port main port 'auto'
 	config_get data_dir main data_dir 'auto'
-	config_get memory_limit main memory_limit '512MiB'
-	config_get gomaxprocs main gomaxprocs '2'
+	config_get memory_limit main memory_limit
+	config_get gomaxprocs main gomaxprocs
 	config_get max_open_conns main max_open_conns '10'
 	config_get max_idle_conns main max_idle_conns '5'
 	config_get log_level main log_level 'info'
@@ -172,12 +172,12 @@ start_service() {
 
 	case "$memory_limit" in
 		256MiB|384MiB|512MiB|768MiB|1GiB) ;;
-		*) memory_limit='512MiB' ;;
+		*) log_error "Invalid Go memory limit"; return 1 ;;
 	esac
 
 	case "$gomaxprocs" in
 		1|2|3|4) ;;
-		*) gomaxprocs=2 ;;
+		*) log_error "Invalid GOMAXPROCS"; return 1 ;;
 	esac
 
 	case "$max_open_conns" in

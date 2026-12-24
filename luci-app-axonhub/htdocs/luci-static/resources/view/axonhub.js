@@ -300,7 +300,7 @@ return view.extend({
 		o.value('2');
 		o.value('3');
 		o.value('4');
-		o.default = '2';
+		o.default = '4';
 		o.rmempty = false;
 
 		o = s.taboption('advanced', form.Value, 'max_open_conns', _('Maximum database connections'));

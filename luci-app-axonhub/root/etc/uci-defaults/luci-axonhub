@@ -7,6 +7,16 @@ data_dir="$(uci -q get axonhub.main.data_dir)"
 port="$(uci -q get axonhub.main.port)"
 changed=0
 
+if [ -z "$(uci -q get axonhub.main.memory_limit)" ]; then
+	uci -q set axonhub.main.memory_limit='512MiB' || exit 1
+	changed=1
+fi
+
+if [ -z "$(uci -q get axonhub.main.gomaxprocs)" ]; then
+	uci -q set axonhub.main.gomaxprocs='4' || exit 1
+	changed=1
+fi
+
 if [ -z "$data_dir" ] || [ "$data_dir" = 'auto' ]; then
 	data_dir="$("$STORAGE_HELPER")" || exit 1
 	[ -n "$data_dir" ] || exit 1
