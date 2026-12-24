@@ -1,0 +1,67 @@
+#!/bin/sh
+
+changed=0
+
+set_missing() {
+	[ -z "$(uci -q get "magpie.main.$1")" ] || return 0
+	uci -q set "magpie.main.$1=$2" || exit 1
+	changed=1
+}
+
+for option in listen web_listen web; do
+	if uci -q get "magpie.main.$option" >/dev/null; then
+		uci -q delete "magpie.main.$option" || exit 1
+		changed=1
+	fi
+done
+
+# Allocate distinct ports once, retaining any existing explicit values.
+random_port() {
+	local tries=0 candidate number tcp6=''
+	[ ! -r /proc/net/tcp6 ] || tcp6=/proc/net/tcp6
+	while [ "$tries" -lt 32 ]; do
+		number="$(hexdump -n 2 -e '1/2 "%u"' /dev/urandom)"
+		case "$number" in ''|*[!0-9]*) return 1 ;; esac
+		candidate=$((20000 + number % 40000))
+		tries=$((tries + 1))
+		[ "$candidate" != "$1" ] || continue
+		if awk -v port="$(printf ':%04X' "$candidate")" '
+			FNR > 1 && substr($2, length($2) - 4) == port { exit 1 }
+		' /proc/net/tcp ${tcp6:+"$tcp6"}; then
+			echo "$candidate"
+			return 0
+		fi
+	done
+	return 1
+}
+
+port="$(uci -q get magpie.main.port)"
+web_port="$(uci -q get magpie.main.web_port)"
+case "$port" in
+	''|auto)
+		port="$(random_port "$web_port")" || exit 1
+		uci -q set magpie.main.port="$port" || exit 1
+		changed=1
+		;;
+esac
+case "$web_port" in
+	''|auto)
+		web_port="$(random_port "$port")" || exit 1
+		uci -q set magpie.main.web_port="$web_port" || exit 1
+		changed=1
+		;;
+esac
+set_missing memory_limit 512MiB
+set_missing gomaxprocs 4
+
+case "$(uci -q get magpie.main.data_dir)" in
+	''|auto)
+		# Pin the selected volume. A later missing mount must not switch profiles.
+		path="$(/usr/libexec/magpie-storage | head -n 1)"
+		[ -n "$path" ] || exit 1
+		uci -q set magpie.main.data_dir="$path" || exit 1
+		changed=1
+		;;
+esac
+
+[ "$changed" -eq 0 ] || uci -q commit magpie

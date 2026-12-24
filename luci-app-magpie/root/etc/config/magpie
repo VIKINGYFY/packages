@@ -1,0 +1,8 @@
+config magpie 'main'
+	option enabled '0'
+	option port 'auto'
+	option web_port 'auto'
+	option data_dir 'auto'
+	option memory_limit '512MiB'
+	option gomaxprocs '4'
+	option log_to_syslog '0'

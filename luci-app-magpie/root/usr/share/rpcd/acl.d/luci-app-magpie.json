@@ -1,0 +1,17 @@
+{
+	"luci-app-magpie": {
+		"description": "Grant access to Magpie",
+		"read": {
+			"ubus": {
+				"luci.magpie": [ "info", "status" ]
+			},
+			"uci": [ "magpie" ]
+		},
+		"write": {
+			"ubus": {
+				"luci.magpie": [ "action", "webkey", "logs" ]
+			},
+			"uci": [ "magpie" ]
+		}
+	}
+}

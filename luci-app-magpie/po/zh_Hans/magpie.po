@@ -1,0 +1,187 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-magpie\n"
+"PO-Revision-Date: 2026-12-24 00:00+0000\n"
+"Last-Translator: VIKINGYFY\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:165
+msgid "%s (%s total, %s free, %s)"
+msgstr "%s（总计 %s，可用 %s，%s）"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:169
+msgid "%s (unavailable)"
+msgstr "%s（不可用）"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:146
+msgid ""
+"A free port is selected randomly on first installation. The saved value "
+"remains unchanged after restarts."
+msgstr "首次安装时会随机选择一个空闲端口。保存后重启不会改变该端口。"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:179
+msgid ""
+"A soft runtime limit that leaves memory available for routing and other "
+"services."
+msgstr "为 Go 运行时设置软限制，给路由和其他服务保留内存。"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:139
+msgid "Advanced"
+msgstr "高级设置"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:82
+msgid "CPU %s"
+msgstr "CPU %s"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:188
+msgid "CPU threads"
+msgstr "CPU 线程数"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:160
+msgid ""
+"Changing this path starts a separate instance unless the existing database "
+"is moved while Magpie is stopped."
+msgstr ""
+"修改此路径会创建一个全新实例；如需保留数据，请先停止 Magpie，再移动现有数据"
+"库。"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:44
+msgid "Close"
+msgstr "关闭"
+
+#: luci-app-magpie/root/usr/share/luci/menu.d/luci-app-magpie.json:3
+msgid "Control"
+msgstr "管控"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:159
+msgid "Database and settings directory"
+msgstr "数据库和设置保存目录"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:197
+msgid "Disabled by default because Magpie can produce a large volume of logs."
+msgstr "默认关闭，因为 Magpie 可能产生大量日志。"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:141
+msgid "Enable"
+msgstr "启用"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:115
+msgid "Enable the service and save the configuration to start it."
+msgstr "启用服务并保存应用配置后即可启动。"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:152
+msgid "Gateway port"
+msgstr "网关端口"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:137
+msgid "General"
+msgstr "常规设置"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:178
+msgid "Go memory limit"
+msgstr "Go 内存限制"
+
+#: luci-app-magpie/root/usr/share/rpcd/acl.d/luci-app-magpie.json:3
+msgid "Grant access to Magpie"
+msgstr "允许访问 Magpie"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:130
+msgid "Installed version: %s"
+msgstr "已安装版本：%s"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:93
+msgid "Key unavailable"
+msgstr "无法获取密钥"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:84
+msgid "MEM %s"
+msgstr "MEM %s"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:128
+#: luci-app-magpie/root/usr/share/luci/menu.d/luci-app-magpie.json:9
+msgid "Magpie"
+msgstr "Magpie"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:106
+msgid "Magpie Log"
+msgstr "Magpie 日志"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:129
+msgid "Native Magpie service and management interface. — AI Edition"
+msgstr "Magpie（AI 网关）原生服务和管理入口。—— AI Edition"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:106
+msgid "No Magpie log entries were found."
+msgstr "未找到 Magpie 日志。"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:113
+msgid "Not running"
+msgstr "未运行"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:87
+msgid "Open Magpie"
+msgstr "打开 Magpie"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:80
+msgid "PID %s"
+msgstr "PID %s"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:172
+msgid "Refresh"
+msgstr "刷新"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:171
+msgid "Refresh storage locations"
+msgstr "刷新存储位置"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:138
+msgid "Resources"
+msgstr "资源限制"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:98
+msgid "Restart"
+msgstr "重启"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:113
+msgid "Running"
+msgstr "运行中"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:135
+msgid "Service Settings"
+msgstr "服务设置"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:70
+msgid "Service action failed. Check the system log."
+msgstr "服务操作失败，请检查系统日志。"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:91
+msgid "Show Web key"
+msgstr "显示 Web 密钥"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:101
+msgid "Start"
+msgstr "启动"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:156
+msgid "The gateway and Web ports must differ."
+msgstr "网关端口与 Web 端口不能相同。"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:104
+msgid "View Log"
+msgstr "查看日志"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:93
+msgid "Web administration key"
+msgstr "Web 管理密钥"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:153
+msgid "Web port"
+msgstr "Web 端口"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:196
+msgid "Write logs to system log"
+msgstr "写入系统日志"

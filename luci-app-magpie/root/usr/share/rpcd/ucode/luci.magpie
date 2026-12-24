@@ -1,0 +1,99 @@
+#!/usr/bin/ucode
+
+'use strict';
+
+import { access, popen, readfile } from 'fs';
+import { process_list } from 'luci.sys';
+import { connect } from 'ubus';
+
+function output(command) {
+	let fd = popen(command);
+	if (!fd)
+		return '';
+
+	let value = trim(fd.read('all') || '');
+	fd.close();
+	return value;
+}
+
+function storage_mounts() {
+	let mounts = [];
+	for (let line in split(output('/usr/libexec/magpie-storage info'), '\n')) {
+		const fields = split(line, ' ');
+		if (!fields[0])
+			continue;
+		push(mounts, {
+			path: fields[0], type: fields[1],
+			total: int(fields[2]) * 1024, free: int(fields[3]) * 1024
+		});
+	}
+	return mounts;
+}
+
+function status() {
+	const bus = connect();
+	const service = bus?.call('service', 'list', { name: 'magpie' });
+	const instance = service?.magpie?.instances?.magpie;
+	const pid = int(instance?.pid);
+	if (!instance?.running || !pid)
+		return { exists: !!access('/usr/bin/magpie', 'x'), running: false };
+
+	const web = match(instance.command?.[1] || '', /^--web=([0-9.]+):([0-9]+)$/);
+	let result = {
+		exists: true, running: true, pid: pid,
+		gateway: instance.env?.MAGPIE_ADDR,
+		web: web ? web[1] + ':' + web[2] : null
+	};
+
+	for (let proc in process_list()) {
+		if (+proc.PID != pid)
+			continue;
+
+		result.cpu = proc['%CPU'];
+		result.memory = proc['%MEM'];
+		break;
+	}
+
+	return result;
+}
+
+const methods = {
+	status: { call: status },
+
+	info: {
+		call: function() {
+			return {
+				version: trim(readfile("/usr/share/magpie/version") || ""),
+				mounts: storage_mounts()
+			};
+		}
+	},
+
+	webkey: {
+		call: function() {
+			const key = status().web ? trim(readfile('/var/run/magpie/web.key') || '') : '';
+			return { key: match(key, /^[a-f0-9]{64}$/) ? key : '' };
+		}
+	},
+
+	logs: {
+		call: function() {
+			const lines = output("logread | grep -E ' magpie(\\[[0-9]+\\])?:' | tail -n 100");
+			return { log: replace(lines, /([?&]k=)[^&\s]+/g, '$1***') };
+		}
+	},
+
+	action: {
+		args: { action: 'string' },
+		call: function(request) {
+			const action = request.args.action;
+			if (action != 'start' && action != 'restart')
+				return { success: false };
+
+			const rc = system('/etc/init.d/magpie ' + action + ' >/dev/null 2>&1');
+			return { success: rc == 0 };
+		}
+	}
+};
+
+return { 'luci.magpie': methods };

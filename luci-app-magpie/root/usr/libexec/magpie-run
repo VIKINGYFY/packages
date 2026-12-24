@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+# procd drops privileges before this helper reads the private Web key.
+# The upstream CLI prints login links on stdout. Never forward that stream.
+umask 077
+cd "$HOME"
+mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME"
+IFS= read -r MAGPIE_WEB_KEY < /var/run/magpie/web.key
+[ -n "$MAGPIE_WEB_KEY" ]
+export MAGPIE_WEB_KEY
+exec /usr/bin/magpie serve "$1" >/dev/null

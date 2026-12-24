@@ -1,0 +1,177 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:165
+msgid "%s (%s total, %s free, %s)"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:169
+msgid "%s (unavailable)"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:146
+msgid ""
+"A free port is selected randomly on first installation. The saved value "
+"remains unchanged after restarts."
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:179
+msgid ""
+"A soft runtime limit that leaves memory available for routing and other "
+"services."
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:139
+msgid "Advanced"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:82
+msgid "CPU %s"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:188
+msgid "CPU threads"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:160
+msgid ""
+"Changing this path starts a separate instance unless the existing database "
+"is moved while Magpie is stopped."
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:44
+msgid "Close"
+msgstr ""
+
+#: luci-app-magpie/root/usr/share/luci/menu.d/luci-app-magpie.json:3
+msgid "Control"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:159
+msgid "Database and settings directory"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:197
+msgid "Disabled by default because Magpie can produce a large volume of logs."
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:141
+msgid "Enable"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:115
+msgid "Enable the service and save the configuration to start it."
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:152
+msgid "Gateway port"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:137
+msgid "General"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:178
+msgid "Go memory limit"
+msgstr ""
+
+#: luci-app-magpie/root/usr/share/rpcd/acl.d/luci-app-magpie.json:3
+msgid "Grant access to Magpie"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:130
+msgid "Installed version: %s"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:93
+msgid "Key unavailable"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:84
+msgid "MEM %s"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:128
+#: luci-app-magpie/root/usr/share/luci/menu.d/luci-app-magpie.json:9
+msgid "Magpie"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:106
+msgid "Magpie Log"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:129
+msgid "Native Magpie service and management interface. — AI Edition"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:106
+msgid "No Magpie log entries were found."
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:113
+msgid "Not running"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:87
+msgid "Open Magpie"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:80
+msgid "PID %s"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:172
+msgid "Refresh"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:171
+msgid "Refresh storage locations"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:138
+msgid "Resources"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:98
+msgid "Restart"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:113
+msgid "Running"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:135
+msgid "Service Settings"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:70
+msgid "Service action failed. Check the system log."
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:91
+msgid "Show Web key"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:101
+msgid "Start"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:156
+msgid "The gateway and Web ports must differ."
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:104
+msgid "View Log"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:93
+msgid "Web administration key"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:153
+msgid "Web port"
+msgstr ""
+
+#: luci-app-magpie/htdocs/luci-static/resources/view/magpie.js:196
+msgid "Write logs to system log"
+msgstr ""

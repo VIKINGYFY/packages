@@ -1,0 +1,29 @@
+#!/bin/sh
+
+# Keep the service in a dedicated directory at the root of a local volume.
+# Return all usable paths, largest first. Also used by the LuCI selector.
+while read -r device mountpoint fstype options rest; do
+	case "$fstype" in
+		ext2|ext3|ext4|f2fs|btrfs|xfs|ubifs|jffs2|zfs) ;;
+		*) continue ;;
+	esac
+	case "$mountpoint" in
+		*[!A-Za-z0-9_./-]*) continue ;;
+		/mnt/*|/media/*) ;;
+		*) continue ;;
+	esac
+	case ",$options," in
+		*,ro,*) continue ;;
+	esac
+	[ -w "$mountpoint" ] && [ "$(readlink -f "$mountpoint")" = "$mountpoint" ] || continue
+	df -Pk "$mountpoint" | awk -v path="$mountpoint" -v type="$fstype" 'END {
+		if ($4 >= 262144) print $2, $4, path "/magpie", type
+	}'
+done < /proc/mounts | sort -k1,1nr -k2,2nr | while read -r total free path type; do
+	if [ "$1" = info ]; then
+		printf '%s %s %s %s\n' "$path" "$type" "$total" "$free"
+	else
+		printf '%s\n' "$path"
+	fi
+done
+printf '%s\n' /etc/magpie

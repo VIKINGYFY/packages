@@ -1,0 +1,17 @@
+{
+	"admin/control": {
+		"title": "Control",
+		"order": 44,
+		"action": { "type": "firstchild" },
+		"depends": { "acl": [ "luci-app-magpie" ] }
+	},
+	"admin/control/magpie": {
+		"title": "Magpie",
+		"order": 91,
+		"action": { "type": "view", "path": "magpie" },
+		"depends": {
+			"acl": [ "luci-app-magpie" ],
+			"fs": { "/etc/config/magpie": "file" }
+		}
+	}
+}
