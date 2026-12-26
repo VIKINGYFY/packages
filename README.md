@@ -8,13 +8,17 @@
 
 # imm-packages · AI Edition
 
-这是一个个人自用的 OpenWrt/ImmortalWrt 插件分享仓库。插件以实际使用需求为导向，并借助 AI 完成维护、适配、审计和自动化，因此统一标记为 **AI Edition**。
+本仓库维护 OpenWrt / ImmortalWrt 插件和核心软件包，同时为 Armbian Resolute 提供 AxonHub 和 Magpie。软件包按个人使用需求适配，并借助 AI 完成维护、审计和自动化。
 
 ## 软件包下载
 
-- [ARM64 软件包](https://github.com/VIKINGYFY/packages/releases/tag/apk-packages-arm64)
-- [AMD64 软件包](https://github.com/VIKINGYFY/packages/releases/tag/apk-packages-amd64)
-- [Armbian DEB 软件包（ARM64）](https://github.com/VIKINGYFY/packages/releases/tag/deb-packages-arm64) · [安装与 SSH 管理](armbian/README.md)
+| 软件包 | 构建目标 | 软件包架构 |
+| --- | --- | --- |
+| [ImmortalWrt APK 软件包（ARM64）](https://github.com/VIKINGYFY/packages/releases/tag/apk-packages-arm64) | ImmortalWrt SDK `qualcommax/ipq60xx` | `aarch64_cortex-a53` |
+| [ImmortalWrt APK 软件包（AMD64）](https://github.com/VIKINGYFY/packages/releases/tag/apk-packages-amd64) | ImmortalWrt SDK `x86/64` | `x86_64` |
+| [Armbian DEB 软件包（ARM64）](https://github.com/VIKINGYFY/packages/releases/tag/deb-packages-arm64) | Armbian Resolute | `arm64` |
+
+每个发布页仅保留各软件包的最新版本和一份最新 ZIP 整合包。ZIP 内含 `SHA256SUMS`。Armbian 用户可参阅[安装与 SSH 管理](armbian/README.md)。
 
 ## 插件简介
 
@@ -39,19 +43,19 @@
 | `miniupnpd-iptables` | `20261223-r2` | [miniupnp/miniupnp](https://github.com/miniupnp/miniupnp) |
 | `sing-box` | `1.15.0_beta6-r1` | [SagerNet/sing-box](https://github.com/SagerNet/sing-box) |
 
-## 自动维护
+## 自动维护与手动编译
 
-CI 每日逐项检查上游并分别提交更新；仅在本次新提交涉及软件包时，才触发一次统一编译和发布。无更新时不触发编译，也不将已有提交计为本次更新。
+[每日维护](.github/workflows/Daily-Maintenance-Queue.yml)汇总本轮成功更新的软件包，使用最后一次成功提交统一编译。没有软件包更新时跳过编译。手动运行每日维护时可关闭 `build_packages`，只更新源码。每周单独清理构建缓存。
 
-支持手动运行更新检查并选择是否编译，也可独立手动编译指定提交和软件包。
+在 GitHub Actions 选择「统一编译并发布软件包」，可以指定格式 `format`、软件包目录 `packages` 和源提交 `source_sha`。多个目录用逗号分隔，留空编译所选格式的全部软件包。
 
-每周一 01:30（UTC+8）独立清空全部 CI 缓存，计划在每日 02:00 维护前执行，避免旧缓存长期累积。
+| 格式 | 编译范围 | 工作流 |
+| --- | --- | --- |
+| `all` | 按软件包支持的格式分别编译 APK 和 DEB | [Build-Packages.yml](.github/workflows/Build-Packages.yml) |
+| `apk` | ImmortalWrt ARM64、AMD64，按各目录的 Makefile 发现软件包 | [Build-APK-Packages.yml](.github/workflows/Build-APK-Packages.yml) |
+| `deb` | Armbian ARM64，支持 `axonhub` 和 `magpie` | [Build-DEB-Packages.yml](.github/workflows/Build-DEB-Packages.yml) |
 
-软件包目录通过 Makefile 自动发现；新增或删除软件包后，构建范围和发布资产清理会自动调整，LuCI 插件列表也会自动更新。
-
-APK 发布按 ARM64 和 AMD64 分开维护；每个包名仅保留最新版本，并提供包含各软件包最新版的整合包。
-
-Armbian ARM64 的 AxonHub 和 Magpie 共用一个固定发布页。每个网关仅保留最新 DEB 和 SHA256 校验文件，最新 ZIP 包含两个网关及校验清单。
+使用 `all` 编译 `axonhub,magpie` 会生成两个平台的安装包。仅需 Armbian 版本时选择 `deb`。软件包版本、LuCI 插件列表和下载入口由[生成脚本](.github/scripts/generate-readme.sh)维护。
 
 ## License
 

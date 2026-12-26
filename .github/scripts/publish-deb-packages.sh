@@ -3,18 +3,14 @@ set -euo pipefail
 shopt -s nullglob
 export LC_ALL=C
 
-: "${GITHUB_REPOSITORY:?}" "${SOURCE_SHA:?}"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=ci-common.sh
 source "$script_dir/ci-common.sh"
-ci_require_commit_sha "$SOURCE_SHA"
+# shellcheck source=package-release.sh
+source "$script_dir/package-release.sh"
+release_init Armbian DEB ARM64
+
 input="$(realpath "${1:?Missing DEB directory}")"
-export RELEASE_TAG=deb-packages-arm64
-title='Armbian DEB 软件包（ARM64）'
-endpoint="repos/$GITHUB_REPOSITORY/releases"
-prefix=armbian-deb-packages-arm64
-today="$(TZ=Asia/Shanghai date +%Y%m%d)"
-revision=1
 work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
 cd "$work"
@@ -45,8 +41,8 @@ done
 
 # Snapshot the existing assets. Nothing outside this snapshot is pruned.
 : > assets.tsv
-if release_id="$(gh api "$endpoint/tags/$RELEASE_TAG" --jq '.id' 2>lookup.err)"; then
-	gh api --paginate "$endpoint/$release_id/assets?per_page=100" \
+if release_id="$(gh api "$RELEASE_ENDPOINT/tags/$RELEASE_TAG" --jq '.id' 2>lookup.err)"; then
+	gh api --paginate "$RELEASE_ENDPOINT/$release_id/assets?per_page=100" \
 		--jq '.[] | [.id, .name, .state, .digest] | @tsv' > assets.tsv
 else
 	grep -q 'HTTP 404' lookup.err || { cat lookup.err >&2; exit 1; }
@@ -54,9 +50,6 @@ else
 fi
 
 while IFS=$'\t' read -r id file state hash; do
-	if [[ "$file" =~ ^$prefix-$today-r([1-9][0-9]*)\.zip$ ]]; then
-		if (( BASH_REMATCH[1] >= revision )); then revision=$((BASH_REMATCH[1] + 1)); fi
-	fi
 	[[ "$state" == uploaded && "$file" =~ $deb_pattern ]] || continue
 	package="${BASH_REMATCH[1]}"
 	version="${BASH_REMATCH[2]}"
@@ -88,45 +81,34 @@ for package in axonhub magpie; do
 	assets+=("$file" "$file.sha256")
 done
 
-archive="$prefix-$today-r$revision.zip"
+archive="$(cut -f2 assets.tsv | release_archive_name)"
 sha256sum -- *.deb > SHA256SUMS
 zip -9 -q "$archive" -- *.deb SHA256SUMS
 unzip -tq "$archive"
 
 if [[ -z "$release_id" ]]; then
 	gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --target "$SOURCE_SHA" \
-		--latest=false --title "$title" --notes '正在上传并校验软件包。'
-	release_id="$(gh api "$endpoint/tags/$RELEASE_TAG" --jq '.id')"
+		--latest=false --title "$RELEASE_TITLE" --notes '正在上传并校验软件包。'
+	release_id="$(gh api "$RELEASE_ENDPOINT/tags/$RELEASE_TAG" --jq '.id')"
 fi
 export RELEASE_ID="$release_id"
 "$script_dir/upload-release-assets.sh" "${assets[@]}" "$archive"
 
 {
-	echo 'Armbian DEB 软件包固定发布。'
-	echo
-	echo '平台：ARM64'
-	echo '架构：arm64'
-	echo '系统：Armbian Resolute'
-	echo "固定标签：$RELEASE_TAG"
-	echo "本次编译：$(ci_format_csv "$(ci_join_csv "${built[@]}")")"
-	echo "源提交：$SOURCE_SHA"
-	echo "最新整合包：$archive"
-	echo
-	echo '每个网关仅保留最新 DEB 和对应的 SHA256 文件。'
-	echo 'ZIP 包含 AxonHub、Magpie 和 SHA256SUMS 校验清单。'
+	release_notes arm64 'Armbian Resolute' "$(ci_format_csv "$(ci_join_csv "${built[@]}")")" "$archive"
 	echo
 	echo "[安装与 SSH 管理](https://github.com/$GITHUB_REPOSITORY/blob/main/armbian/README.md)"
 } > notes.md
-gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --title "$title" --notes-file notes.md --prerelease=false
+gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --title "$RELEASE_TITLE" --notes-file notes.md --prerelease=false
 
 # Only remove superseded files after both packages, checksums and ZIP are verified.
 while IFS=$'\t' read -r id file _; do
 	deb="${file%.sha256}"
 	if [[ "$deb" =~ $deb_pattern ]]; then
 		[[ "${selected[${BASH_REMATCH[1]}]}" != "$deb" ]] || continue
-	elif [[ ! "$file" =~ ^$prefix-[0-9]{8}-r[1-9][0-9]*\.zip$ ]]; then
+	elif [[ ! "$file" =~ ^$ARCHIVE_PREFIX-[0-9]{8}-r[1-9][0-9]*\.zip$ ]]; then
 		continue
 	fi
-	gh api --method DELETE "$endpoint/assets/$id"
+	gh api --method DELETE "$RELEASE_ENDPOINT/assets/$id"
 done < assets.tsv
-echo "已发布 $archive"
+release_summary "$archive"

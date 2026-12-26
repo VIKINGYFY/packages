@@ -1,0 +1,81 @@
+name: 编译并发布 Armbian DEB 软件包
+
+on:
+  workflow_call:
+    inputs:
+      source_sha:
+        description: 源提交 SHA
+        required: true
+        type: string
+      packages:
+        description: 软件包目录名称的 JSON 数组
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ inputs.source_sha }}
+
+jobs:
+  build:
+    name: 编译 Armbian DEB 软件包（ARM64）· ${{ matrix.package }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(inputs.packages) }}
+    steps:
+      - name: 检出待编译提交
+        uses: actions/checkout@main
+        with:
+          ref: ${{ inputs.source_sha }}
+          persist-credentials: false
+      - name: 配置 Node.js
+        uses: actions/setup-node@main
+        if: matrix.package == 'axonhub'
+        with:
+          node-version: '26'
+      - name: 配置 Go
+        uses: actions/setup-go@main
+        with:
+          go-version: stable
+          cache: false
+      - name: 编译并校验 Armbian DEB 软件包（ARM64）
+        env:
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          armbian/build.sh "$PACKAGE" "$RUNNER_TEMP/deb-output"
+      - name: 上传 Armbian DEB 编译产物（ARM64）
+        uses: actions/upload-artifact@main
+        with:
+          name: deb-output-arm64-${{ matrix.package }}
+          path: ${{ runner.temp }}/deb-output/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: 发布 Armbian DEB 软件包（ARM64）
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: 检出发布脚本
+        uses: actions/checkout@main
+        with:
+          persist-credentials: false
+      - name: 下载 Armbian DEB 编译产物（ARM64）
+        uses: actions/download-artifact@main
+        with:
+          pattern: deb-output-arm64-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/deb-output/
+      - name: 发布 Armbian DEB 软件包和整合包
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/publish-deb-packages.sh "$RUNNER_TEMP/deb-output"

@@ -1,77 +1,26 @@
-name: 编译并发布 APK 软件包
-run-name: 编译 APK ${{ inputs.packages || '自动检测' }} @ ${{ inputs.source_sha || github.sha }}
+name: 编译并发布 ImmortalWrt APK 软件包
 
 on:
-  workflow_dispatch:
+  workflow_call:
     inputs:
       source_sha:
-        description: 待编译的精确提交 SHA；留空时使用当前触发提交
-        required: false
+        description: 源提交 SHA
+        required: true
         type: string
       packages:
-        description: 留空编译全部软件包；可填写逗号分隔的软件包目录
-        required: false
+        description: 软件包目录名称的 JSON 数组
+        required: true
         type: string
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - '.github/**'
-      - 'README.md'
-      - 'LICENSE'
 
 permissions:
   contents: read
 
-concurrency:
-  group: publish-apk-packages
-  cancel-in-progress: false
-  queue: max
+env:
+  SOURCE_SHA: ${{ inputs.source_sha }}
 
 jobs:
-  resolve:
-    name: 确定需要编译的软件包
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      changed: ${{ steps.packages.outputs.changed }}
-      source_sha: ${{ steps.packages.outputs.source_sha }}
-      packages: ${{ steps.packages.outputs.packages }}
-      packages_display: ${{ steps.packages.outputs.packages_display }}
-      gateways: ${{ steps.packages.outputs.gateways }}
-    steps:
-      - name: 检出待编译提交
-        uses: actions/checkout@main
-        with:
-          fetch-depth: 0
-          ref: ${{ inputs.source_sha || github.sha }}
-          persist-credentials: false
-
-      - name: 确定需要编译的软件包
-        id: packages
-        env:
-          BEFORE_SHA: ${{ github.event.before }}
-          REQUESTED_PACKAGES: ${{ inputs.packages }}
-          SOURCE_SHA: ${{ inputs.source_sha || github.sha }}
-        run: |
-          .github/scripts/resolve-build-packages.sh \
-            "$GITHUB_EVENT_NAME" "$BEFORE_SHA" "$REQUESTED_PACKAGES" "$SOURCE_SHA"
-
-  armbian:
-    name: Armbian ARM64
-    needs: resolve
-    if: needs.resolve.outputs.gateways != '' && needs.resolve.outputs.gateways != '[]'
-    permissions:
-      contents: write
-    uses: ./.github/workflows/Build-Armbian.yml
-    with:
-      source_sha: ${{ needs.resolve.outputs.source_sha }}
-      gateways: ${{ needs.resolve.outputs.gateways }}
-
   build:
-    name: 编译 ${{ matrix.platform_name }} APK
-    needs: resolve
-    if: needs.resolve.outputs.changed == 'true'
+    name: 编译 ImmortalWrt APK 软件包（${{ matrix.platform_name }}）
     runs-on: ubuntu-latest
     timeout-minutes: 360
     permissions:
@@ -99,7 +48,7 @@ jobs:
       - name: 检出待编译提交
         uses: actions/checkout@main
         with:
-          ref: ${{ needs.resolve.outputs.source_sha }}
+          ref: ${{ inputs.source_sha }}
           persist-credentials: false
 
       - name: 安装 SDK 依赖
@@ -114,7 +63,7 @@ jobs:
 
       - name: 验证软件包文件权限
         env:
-          PACKAGES: ${{ needs.resolve.outputs.packages }}
+          PACKAGES: ${{ join(fromJSON(inputs.packages), ',') }}
         run: |
           IFS=',' read -ra selected_packages <<< "$PACKAGES"
           .github/scripts/fix-package-permissions.sh "${selected_packages[@]}"
@@ -192,9 +141,9 @@ jobs:
           "$SDK_ROOT/scripts/feeds" update -a
           "$SDK_ROOT/scripts/feeds" install -a
 
-      - name: 编译 ${{ matrix.platform_name }} APK
+      - name: 编译 ImmortalWrt APK 软件包（${{ matrix.platform_name }}）
         env:
-          PACKAGES: ${{ needs.resolve.outputs.packages }}
+          PACKAGES: ${{ join(fromJSON(inputs.packages), ',') }}
         run: |
           IFS=',' read -ra selected_packages <<< "$PACKAGES"
           .github/scripts/build-apk-packages.sh \
@@ -204,7 +153,7 @@ jobs:
             '${{ matrix.subtarget }}' \
             "${selected_packages[@]}"
 
-      - name: 上传 ${{ matrix.platform_name }} 编译结果
+      - name: 上传 ImmortalWrt APK 编译产物（${{ matrix.platform_name }}）
         uses: actions/upload-artifact@main
         with:
           name: apk-output-${{ matrix.platform }}
@@ -213,10 +162,8 @@ jobs:
           retention-days: 1
 
   publish:
-    name: 发布 ${{ matrix.platform_name }} APK
-    needs:
-      - resolve
-      - build
+    name: 发布 ImmortalWrt APK 软件包（${{ matrix.platform_name }}）
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -227,27 +174,26 @@ jobs:
         include:
           - platform: arm64
             platform_name: ARM64
-            architecture: aarch64
+            architecture: aarch64_cortex-a53
             sdk_target: qualcommax/ipq60xx
-            release_tag: apk-packages-arm64
           - platform: amd64
             platform_name: AMD64
             architecture: x86_64
             sdk_target: x86/64
-            release_tag: apk-packages-amd64
     env:
       GH_TOKEN: ${{ github.token }}
-      RELEASE_TAG: ${{ matrix.release_tag }}
-      ARCHIVE_PREFIX: immortalwrt-apk-packages-${{ matrix.platform }}
-      SOURCE_SHA: ${{ needs.resolve.outputs.source_sha }}
+      PLATFORM_NAME: ${{ matrix.platform_name }}
+      ARCHITECTURE: ${{ matrix.architecture }}
+      SDK_TARGET: ${{ matrix.sdk_target }}
+      PACKAGES_DISPLAY: ${{ join(fromJSON(inputs.packages), ', ') }}
     steps:
-      - name: 检出待发布提交
+      - name: 检出发布脚本
         uses: actions/checkout@main
         with:
-          ref: ${{ needs.resolve.outputs.source_sha }}
           persist-credentials: false
+          fetch-depth: 0
 
-      - name: 下载 ${{ matrix.platform_name }} 编译结果
+      - name: 下载 ImmortalWrt APK 编译产物（${{ matrix.platform_name }}）
         uses: actions/download-artifact@main
         with:
           name: apk-output-${{ matrix.platform }}
@@ -266,121 +212,15 @@ jobs:
           )
           echo "APK_TOOL=$tool_dir/bin/apk" >> "$GITHUB_ENV"
 
-      - name: 准备固定发布并确定 ZIP 发布号
-        id: archive
+      - name: 发布 ImmortalWrt APK 软件包和整合包
         run: |
-          build_date="$(TZ=Asia/Shanghai date +%Y%m%d)"
-          release=1
-          endpoint="repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG"
-          if ! release_id="$(gh api "$endpoint" --jq '.id' 2>"$RUNNER_TEMP/lookup.err")"; then
-            if ! grep -q 'HTTP 404' "$RUNNER_TEMP/lookup.err"; then
-              cat "$RUNNER_TEMP/lookup.err" >&2
-              exit 1
-            fi
-            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
-              --target "$SOURCE_SHA" --title 'ImmortalWrt APK 软件包（${{ matrix.platform_name }}）' \
-              --notes '正在上传并校验软件包。'
-            release_id="$(gh api "$endpoint" --jq '.id')"
-          fi
-          echo "RELEASE_ID=$release_id" >> "$GITHUB_ENV"
-
-          assets_file="$RUNNER_TEMP/release-asset-names.txt"
-          gh api --paginate \
-            "repos/$GITHUB_REPOSITORY/releases/$release_id/assets?per_page=100" \
-            --jq '.[].name' > "$assets_file"
-          while IFS= read -r name; do
-            if [[ "$name" =~ ^${ARCHIVE_PREFIX}-${build_date}-r([0-9]+)\.zip$ ]] &&
-               (( BASH_REMATCH[1] >= release )); then
-              release=$((BASH_REMATCH[1] + 1))
-            fi
-          done < "$assets_file"
-
-          archive_name="${ARCHIVE_PREFIX}-${build_date}-r${release}.zip"
-          {
-            echo "build_date=$build_date"
-            echo "release=$release"
-            echo "archive_name=$archive_name"
-          } >> "$GITHUB_OUTPUT"
-
-      - name: 发布 ${{ matrix.platform_name }} APK
-        run: |
-          output_dir="$RUNNER_TEMP/apk-output"
-          assets=()
-          while IFS=$'\t' read -r filename _; do
-            assets+=("$output_dir/$filename")
-          done < "$output_dir/APK-MANIFEST.tsv"
-          .github/scripts/upload-release-assets.sh "${assets[@]}"
-
-      - name: 每个软件包仅保留最新版本
-        run: |
-          .github/scripts/prune-apk-release.sh \
-            "$RELEASE_TAG" 1 "$RUNNER_TEMP/latest-apk-assets.tsv"
-
-      - name: 发布 ${{ matrix.platform_name }} 最新整合包
-        env:
-          PACKAGES_DISPLAY: ${{ needs.resolve.outputs.packages_display }}
-          ARCHIVE_NAME: ${{ steps.archive.outputs.archive_name }}
-        run: |
-          bundle_dir="$RUNNER_TEMP/all-apk-packages"
-          archive="$RUNNER_TEMP/$ARCHIVE_NAME"
-          rm -rf "$bundle_dir" "$archive"
-          mkdir -p "$bundle_dir"
-
-          while IFS=$'\t' read -r _ filename _ _; do
-            gh release download "$RELEASE_TAG" \
-              --repo "$GITHUB_REPOSITORY" \
-              --pattern "$filename" \
-              --dir "$bundle_dir"
-          done < "$RUNNER_TEMP/latest-apk-assets.tsv"
-
-          find "$bundle_dir" -maxdepth 1 -type f -name '*.apk' > "$RUNNER_TEMP/bundle-apks.txt"
-          mapfile -t apk_files < "$RUNNER_TEMP/bundle-apks.txt"
-          (( ${#apk_files[@]} > 0 ))
-          (
-            cd "$bundle_dir"
-            sha256sum -- *.apk > SHA256SUMS
-            zip -9 -q "$archive" -- *.apk SHA256SUMS
-          )
-
-          .github/scripts/upload-release-assets.sh "$archive"
-
-          notes_file="$RUNNER_TEMP/apk-release-notes.md"
-          {
-            echo 'ImmortalWrt APK 软件包固定发布。'
-            echo
-            echo '平台：${{ matrix.platform_name }}'
-            echo '架构：${{ matrix.architecture }}'
-            echo 'SDK 目标：${{ matrix.sdk_target }}'
-            echo "固定标签：$RELEASE_TAG"
-            echo "本次编译：$PACKAGES_DISPLAY"
-            echo "源提交：$SOURCE_SHA"
-            echo "最新整合包：$ARCHIVE_NAME"
-            echo
-            echo '每个 APK 包名仅保留最新版本。'
-            echo 'ZIP 仅包含本平台每个软件包的最新版本。'
-          } > "$notes_file"
-
-          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
-            --title 'ImmortalWrt APK 软件包（${{ matrix.platform_name }}）' \
-            --notes-file "$notes_file" --prerelease=false
-
-          assets_file="$RUNNER_TEMP/release-assets.tsv"
-          gh api --paginate \
-            "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets?per_page=100" \
-            --jq '.[] | [.id, .name] | @tsv' > "$assets_file"
-          while IFS=$'\t' read -r asset_id asset_name; do
-            [[ "$asset_name" == "$ARCHIVE_PREFIX-"*.zip && \
-               "$asset_name" != "$ARCHIVE_NAME" ]] || continue
-            gh api --method DELETE \
-              "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id"
-          done < "$assets_file"
-          echo "### 已发布：$ARCHIVE_NAME" >> "$GITHUB_STEP_SUMMARY"
+          source .github/scripts/ci-common.sh
+          ci_use_package_source "$SOURCE_SHA"
+          .github/scripts/publish-apk-packages.sh "$RUNNER_TEMP/apk-output"
 
   cleanup:
-    name: 清理旧版 APK 发布与标签
-    needs:
-      - resolve
-      - publish
+    name: 清理 ImmortalWrt APK 旧发布与标签
+    needs: publish
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -388,13 +228,12 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: 检出待发布提交
+      - name: 检出发布脚本
         uses: actions/checkout@main
         with:
-          ref: ${{ needs.resolve.outputs.source_sha }}
           persist-credentials: false
 
-      - name: 删除旧 APK Release 和 Tag
+      - name: 删除旧发布与标签
         run: |
           source .github/scripts/ci-common.sh
           ci_delete_release_and_tag apk-packages

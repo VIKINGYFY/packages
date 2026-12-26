@@ -20,6 +20,17 @@ ci_require_commit_sha() {
 	}
 }
 
+# Use the workflow's scripts with the package tree at the requested commit.
+ci_use_package_source() {
+	local sha="$1"
+	ci_require_commit_sha "$sha" || return 1
+	if [[ "$sha" != "$(git rev-parse HEAD)" ]]; then
+		export REPO_ROOT="${RUNNER_TEMP:?}/package-source"
+		git worktree add --detach "$REPO_ROOT" "$sha" || return 1
+		CI_REPO_ROOT="$REPO_ROOT"
+	fi
+}
+
 ci_discover_packages() {
 	find "$CI_REPO_ROOT" -mindepth 2 -maxdepth 2 -type f -name Makefile \
 		-printf '%h\n' |

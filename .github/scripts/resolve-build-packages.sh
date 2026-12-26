@@ -11,6 +11,12 @@ BEFORE_SHA="${2:-}"
 REQUESTED_PACKAGES="${3:-}"
 SOURCE_SHA="${4:-${SOURCE_SHA:-${GITHUB_SHA:-}}}"
 
+PACKAGE_FORMAT="${5:-all}"
+case "$PACKAGE_FORMAT" in
+	all|apk|deb) ;;
+	*) printf '不支持的软件包格式 %s\n' "$PACKAGE_FORMAT" >&2; exit 2 ;;
+esac
+
 case "$EVENT_NAME" in
 	push|workflow_dispatch) ;;
 	*)
@@ -79,56 +85,52 @@ else
 	fi
 fi
 
-if (( ${#selected_packages[@]} > 0 )); then
-	printf '%s\n' "${selected_packages[@]}" | awk 'NF && !seen[$0]++' | sort > "$temp_dir/selected-packages"
-	mapfile -t selected_packages < "$temp_dir/selected-packages"
-	packages_csv="$(ci_join_csv "${selected_packages[@]}")"
-	packages_display="$(ci_format_csv "$packages_csv")"
-	changed=true
-else
-	packages_csv=''
-	packages_display=''
-	changed=false
-fi
-
-# DEBs share a builder and use the OpenWrt storage and port helpers.
-# Changes to these inputs should not force unrelated APK builds.
-gateways=()
-for gateway in axonhub magpie; do
-	[[ -f "$CI_REPO_ROOT/$gateway/armbian/$gateway.service" ]] || continue
-	if [[ ",$packages_csv," != *",$gateway,"* ]]; then
+# Keep APK and DEB selections independent. A change to a shared helper
+# can affect a DEB even when its gateway Makefile did not change.
+printf '%s\n' "${selected_packages[@]}" | sed '/^$/d' | sort -u > "$temp_dir/selected-packages"
+mapfile -t apk_packages < "$temp_dir/selected-packages"
+deb_packages=()
+for package in axonhub magpie; do
+	[[ -f "$CI_REPO_ROOT/$package/armbian/$package.service" ]] || continue
+	if ! grep -Fxq "$package" "$temp_dir/selected-packages"; then
 		[[ -f "$temp_dir/changed-files" ]] || continue
-		grep -Eq -e "^$gateway/armbian/" \
+		grep -Eq -e "^$package/armbian/" \
 			-e '^armbian/(build\.sh|prerm|postrm)$' \
+			-e '^\.github/scripts/build-deb-packages\.sh$' \
 			-e '^luci-app-axonhub/root/usr/libexec/axonhub-random-port$' \
-			-e "^luci-app-$gateway/root/usr/libexec/$gateway-(find-storage|storage)$" \
+			-e "^luci-app-$package/root/usr/libexec/$package-(find-storage|storage)$" \
 			"$temp_dir/changed-files" || continue
 	fi
-	gateways+=("\"$gateway\"")
+	deb_packages+=("$package")
 done
-ci_write_output gateways "[$(ci_join_csv "${gateways[@]}")]"
 
-if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
-	{
-		echo "changed=$changed"
-		echo "source_sha=$SOURCE_SHA"
-		echo "packages=$packages_csv"
-		echo "packages_display=$packages_display"
-	} >> "$GITHUB_OUTPUT"
-else
-	printf 'changed=%s\nsource_sha=%s\npackages=%s\npackages_display=%s\n' \
-		"$changed" "$SOURCE_SHA" "$packages_csv" "$packages_display"
-fi
+case "$PACKAGE_FORMAT" in
+	apk) deb_packages=() ;;
+	deb)
+		if [[ -n "$REQUESTED_PACKAGES" && ${#apk_packages[@]} -ne ${#deb_packages[@]} ]]; then
+			echo 'Armbian DEB 仅支持 axonhub 和 magpie。' >&2
+			exit 1
+		fi
+		apk_packages=()
+		;;
+esac
+
+# Both reusable workflows receive the source SHA and a JSON package list.
+apk_json="$(jq -cn --args '$ARGS.positional' "${apk_packages[@]}")"
+deb_json="$(jq -cn --args '$ARGS.positional' "${deb_packages[@]}")"
+{
+	printf 'source_sha=%s\n' "$SOURCE_SHA"
+	printf 'apk_packages=%s\n' "$apk_json"
+	printf 'deb_packages=%s\n' "$deb_json"
+} >> "${GITHUB_OUTPUT:-/dev/stdout}"
 
 if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+	apk_display="$(ci_format_csv "$(ci_join_csv "${apk_packages[@]}")")"
+	deb_display="$(ci_format_csv "$(ci_join_csv "${deb_packages[@]}")")"
 	{
-		if [[ "$changed" == true ]]; then
-			printf '### APK 软件包：%s\n' "$packages_display"
-		else
-			echo '本次没有需要编译的 APK。'
-		fi
-		if (( ${#gateways[@]} )); then
-			printf '### Armbian ARM64 DEB 软件包：%s\n' "${gateways[*]//\"/}"
-		fi
+		printf '### 本次编译\n\n'
+		printf '| 平台 | 格式 | 架构 | 软件包 |\n| --- | --- | --- | --- |\n'
+		printf '| ImmortalWrt | APK | ARM64、AMD64 | %s |\n' "${apk_display:-无}"
+		printf '| Armbian | DEB | ARM64 | %s |\n' "${deb_display:-无}"
 	} >> "$GITHUB_STEP_SUMMARY"
 fi

@@ -1,4 +1,4 @@
-# Armbian Resolute ARM64 网关
+# Armbian DEB 软件包（ARM64）
 
 适用于使用 systemd 的 64 位 Armbian Resolute。AxonHub 和 Magpie 可以单独安装，也可以在同一台设备上运行。每个网关使用独立的系统用户和数据目录。
 
@@ -41,7 +41,7 @@ sudo magpie enable
 
 AxonHub 默认使用 SQLite WAL，连接池上限 10，空闲上限 5。初始化时使用数据目录下的 `payloads` 保存请求内容。每小时检查历史清理，默认保留 1 天。应用日志写入数据目录下的 `axonhub.log`，每天 03:00 清理。Magpie 默认不转发包含登录链接的服务输出。两个管理命令均不跟随日志。
 
-## 构建
+## 本地编译
 
 在仓库根目录使用 Bash、curl、GNU tar、patch、Go、binutils 和 dpkg-deb 构建。AxonHub 还需要 Node.js 26 和 npm，构建脚本会在临时目录安装源码指定的 pnpm 版本。命令的第三个参数可传入已下载的源码归档。无论源码来自本地还是下载，构建前都会检查 Makefile 中的 SHA256。
 
@@ -50,6 +50,10 @@ armbian/build.sh axonhub /tmp/gateway-debs
 armbian/build.sh magpie /tmp/gateway-debs
 ```
 
-GitHub Actions 的 `Build-Armbian.yml` 可以选择单个网关或同时编译两个网关。统一编译工作流使用同一提交构建选中的网关。所有选中的网关编译成功后，工作流统一发布一次。只更新一个网关时，整合包沿用另一个网关已发布的最新版本。
+## 自动维护与手动编译
 
-固定标签为 `deb-packages-arm64`。每个网关仅保留最新 DEB 和对应的 SHA256 文件，另保留一份最新整合包 `armbian-deb-packages-arm64-YYYYMMDD-rN.zip`。整合包按上海日期独立编号，同日递增。
+每日维护发现网关更新时，由[统一编译工作流](../.github/workflows/Build-Packages.yml)调用 [Armbian DEB 工作流](../.github/workflows/Build-DEB-Packages.yml)。两个网关可并行编译，全部选中任务成功后统一发布一次。
+
+手动编译时，在 GitHub Actions 选择「统一编译并发布软件包」，格式选 `deb`。软件包目录填写 `axonhub` 或 `magpie`，留空编译两个网关。指定源提交时填写完整 SHA。使用 `all` 会同时编译对应的 ImmortalWrt APK。
+
+固定标签为 `deb-packages-arm64`。每个网关仅保留最新 DEB 和对应的 SHA256 文件，另保留一份最新整合包 `armbian-deb-packages-arm64-YYYYMMDD-rN.zip`。只更新一个网关时，整合包沿用另一个网关已发布的最新版本。整合包按上海日期独立编号，同日递增。

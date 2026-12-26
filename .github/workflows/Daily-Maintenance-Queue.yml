@@ -3,13 +3,13 @@ name: 每日更新软件包
 on:
   workflow_dispatch:
     inputs:
-      build_apks:
-        description: 检测并提交更新后是否立即统一编译
+      build_packages:
+        description: 提交更新后按需编译并发布 ImmortalWrt APK 和 Armbian DEB
         required: false
         default: true
         type: boolean
   schedule:
-    # 中国时间 02:00
+    # 每日检查上游更新
     - cron: '11 11 * * *'
 
 permissions:
@@ -90,7 +90,7 @@ jobs:
         id: manifest
         env:
           UPDATE_MANIFEST_DIR: ${{ runner.temp }}/update-manifest
-          BUILD_APKS: ${{ github.event_name == 'schedule' || inputs.build_apks }}
+          BUILD_PACKAGES: ${{ github.event_name == 'schedule' || inputs.build_packages }}
           CHECKOUT_OUTCOME: ${{ steps.checkout.outcome }}
           DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
           SINGBOX_OUTCOME: ${{ steps.singbox.outcome }}
@@ -132,7 +132,7 @@ jobs:
             tr ',' '\n' | sed '/^$/d' | sort -u | paste -sd, -)"
           commits_csv="$(cut -f1 "$commits_file" | sed '/^$/d' | paste -sd, -)"
           printf '%s\t%s\t%s\t%s\t%s\n' \
-            "$source_sha" "$BUILD_APKS" "$packages_csv" "$commits_csv" "$failed_csv" \
+            "$source_sha" "$BUILD_PACKAGES" "$packages_csv" "$commits_csv" "$failed_csv" \
             > "$UPDATE_MANIFEST_DIR/manifest.tsv"
           {
             echo "changed=$changed"
@@ -141,13 +141,13 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
           if [[ "$changed" == false ]]; then
-            build_result='本次没有成功推送的新提交，不触发 APK 编译。'
+            build_result='本次没有成功推送的新提交，不触发软件包编译。'
           elif [[ -z "$packages_csv" ]]; then
-            build_result='本次提交未涉及软件包，不触发 APK 编译。'
-          elif [[ "$BUILD_APKS" != true ]]; then
-            build_result='本次已提交更新；手动关闭了自动编译。'
+            build_result='本次提交未涉及软件包，不触发软件包编译。'
+          elif [[ "$BUILD_PACKAGES" != true ]]; then
+            build_result='本次已提交更新，手动关闭了自动编译。'
           else
-            gh workflow run Build-APK-Packages.yml \
+            gh workflow run Build-Packages.yml \
               --repo "$GITHUB_REPOSITORY" --ref "$PACKAGE_BRANCH" \
               -f "source_sha=$source_sha" -f "packages=$packages_csv"
             build_result="已触发统一编译：$packages_csv @ $source_sha"

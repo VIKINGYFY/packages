@@ -1,0 +1,92 @@
+name: 统一编译并发布软件包
+run-name: >-
+  编译 ${{ inputs.format == 'apk' && 'ImmortalWrt APK' || inputs.format == 'deb' && 'Armbian DEB' || '软件包' }}
+  · ${{ inputs.packages || (github.event_name == 'push' && '自动检测' || '全部') }}
+  @ ${{ inputs.source_sha || github.sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      format:
+        description: 软件包格式（all 自动选择适用格式，apk 仅 ImmortalWrt，deb 仅 Armbian）
+        required: false
+        type: choice
+        options: [all, apk, deb]
+        default: all
+      packages:
+        description: 软件包目录，多个用逗号分隔，留空编译全部
+        required: false
+        type: string
+      source_sha:
+        description: 源提交 SHA，留空使用当前提交
+        required: false
+        type: string
+  push:
+    branches:
+      - main
+    paths:
+      - '**'
+      - '!.github/**'
+      - '.github/scripts/build-deb-packages.sh'
+      - '!README.md'
+      - '!LICENSE'
+
+permissions:
+  contents: read
+
+# 与每周缓存清理共用队列，避免构建期间清理 SDK 或下载缓存。
+concurrency:
+  group: publish-packages
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  resolve:
+    name: 确定需要编译的软件包
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      source_sha: ${{ steps.packages.outputs.source_sha }}
+      apk_packages: ${{ steps.packages.outputs.apk_packages }}
+      deb_packages: ${{ steps.packages.outputs.deb_packages }}
+    steps:
+      - name: 检出选包脚本
+        uses: actions/checkout@main
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: 选择 ImmortalWrt APK 和 Armbian DEB
+        id: packages
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          REQUESTED_PACKAGES: ${{ inputs.packages }}
+          SOURCE_SHA: ${{ inputs.source_sha || github.sha }}
+          PACKAGE_FORMAT: ${{ inputs.format || 'all' }}
+        run: |
+          source .github/scripts/ci-common.sh
+          ci_use_package_source "$SOURCE_SHA"
+          .github/scripts/resolve-build-packages.sh \
+            "$GITHUB_EVENT_NAME" "$BEFORE_SHA" "$REQUESTED_PACKAGES" "$SOURCE_SHA" "$PACKAGE_FORMAT"
+
+  apk:
+    name: ImmortalWrt APK
+    needs: resolve
+    if: needs.resolve.outputs.apk_packages != '' && needs.resolve.outputs.apk_packages != '[]'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/Build-APK-Packages.yml
+    with:
+      source_sha: ${{ needs.resolve.outputs.source_sha }}
+      packages: ${{ needs.resolve.outputs.apk_packages }}
+
+  deb:
+    name: Armbian DEB
+    needs: resolve
+    if: needs.resolve.outputs.deb_packages != '' && needs.resolve.outputs.deb_packages != '[]'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/Build-DEB-Packages.yml
+    with:
+      source_sha: ${{ needs.resolve.outputs.source_sha }}
+      packages: ${{ needs.resolve.outputs.deb_packages }}
