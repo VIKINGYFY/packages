@@ -38,6 +38,7 @@ jobs:
       source_sha: ${{ steps.packages.outputs.source_sha }}
       packages: ${{ steps.packages.outputs.packages }}
       packages_display: ${{ steps.packages.outputs.packages_display }}
+      gateways: ${{ steps.packages.outputs.gateways }}
     steps:
       - name: 检出待编译提交
         uses: actions/checkout@main
@@ -55,6 +56,21 @@ jobs:
         run: |
           .github/scripts/resolve-build-packages.sh \
             "$GITHUB_EVENT_NAME" "$BEFORE_SHA" "$REQUESTED_PACKAGES" "$SOURCE_SHA"
+
+  armbian:
+    name: Armbian Resolute · ${{ matrix.gateway }}
+    needs: resolve
+    if: needs.resolve.outputs.gateways != '' && needs.resolve.outputs.gateways != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        gateway: ${{ fromJSON(needs.resolve.outputs.gateways) }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/Build-Armbian.yml
+    with:
+      source_sha: ${{ needs.resolve.outputs.source_sha }}
+      gateway: ${{ matrix.gateway }}
 
   build:
     name: 编译 ${{ matrix.platform_name }} APK

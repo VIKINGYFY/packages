@@ -1,0 +1,115 @@
+name: 编译并发布 Armbian Resolute ARM64 AI 网关
+
+on:
+  workflow_dispatch:
+    inputs:
+      gateway:
+        description: 网关
+        required: true
+        type: choice
+        options: [axonhub, magpie]
+  workflow_call:
+    inputs:
+      gateway:
+        required: true
+        type: string
+      source_sha:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ inputs.gateway }}-armbian-resolute-arm64
+  cancel-in-progress: false
+
+env:
+  GATEWAY: ${{ inputs.gateway }}
+  SOURCE_SHA: ${{ inputs.source_sha || github.sha }}
+  RELEASE_TAG: ${{ inputs.gateway }}-armbian-resolute-arm64
+
+jobs:
+  build:
+    name: 编译 Armbian Resolute ARM64 DEB
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@main
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@main
+        if: inputs.gateway == 'axonhub'
+        with:
+          node-version: '26'
+      - uses: actions/setup-go@main
+        with:
+          go-version: stable
+          cache: false
+      - name: 编译并校验软件包
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          armbian/build.sh "$GATEWAY" "$RUNNER_TEMP/armbian"
+      - uses: actions/upload-artifact@main
+        with:
+          name: ${{ inputs.gateway }}-armbian-resolute-arm64
+          path: ${{ runner.temp }}/armbian/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: 发布 Armbian Resolute ARM64 DEB
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@main
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@main
+        with:
+          name: ${{ inputs.gateway }}-armbian-resolute-arm64
+          path: ${{ runner.temp }}/armbian/
+      - name: 校验并发布独立 DEB 和 SHA256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/armbian"
+          case "$GATEWAY" in
+            axonhub) title=AxonHub ;;
+            magpie) title=Magpie ;;
+            *) exit 1 ;;
+          esac
+          files=("${GATEWAY}_"*_arm64.deb)
+          [[ ${#files[@]} == 1 && ${files[0]} =~ ^${GATEWAY}_[0-9]{8}-r[0-9]+_arm64\.deb$ ]]
+          deb="${files[0]}"
+          sha256sum "$deb" | cmp - "$deb.sha256"
+          test "$(dpkg-deb -f "$deb" Package)" = "$GATEWAY"
+          test "$(dpkg-deb -f "$deb" Architecture)" = arm64
+          test "$deb" = "${GATEWAY}_$(dpkg-deb -f "$deb" Version)_arm64.deb"
+
+          title="$title · Armbian Resolute ARM64"
+          endpoint="repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG"
+          if ! release_id="$(gh api "$endpoint" --jq '.id' 2>"$RUNNER_TEMP/lookup.err")"; then
+            grep -q 'HTTP 404' "$RUNNER_TEMP/lookup.err" || exit 1
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --target "$SOURCE_SHA" --latest=false --title "$title" --notes '正在校验软件包。'
+            release_id="$(gh api "$endpoint" --jq '.id')"
+          fi
+          export RELEASE_ID="$release_id"
+          "$GITHUB_WORKSPACE/.github/scripts/upload-release-assets.sh" "$deb" "$deb.sha256"
+          printf '源提交 %s\n\n安装后运行 sudo %s 查看访问地址。\n' "$SOURCE_SHA" "$GATEWAY" > notes.md
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --title "$title" --notes-file notes.md
+
+          # 只有新包和校验文件均已上传并验证时才移除旧版本。
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$release_id/assets?per_page=100" \
+            --jq '.[] | [.id, .name] | @tsv' > assets.tsv
+          while IFS=$'\t' read -r id name; do
+            [[ "$name" =~ ^${GATEWAY}_[0-9]{8}-r[0-9]+_arm64\.deb(\.sha256)?$ ]] || continue
+            [[ "$name" == "$deb" || "$name" == "$deb.sha256" ]] && continue
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$id"
+          done < assets.tsv

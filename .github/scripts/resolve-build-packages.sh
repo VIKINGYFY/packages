@@ -71,7 +71,8 @@ else
 			if [[ "$removed_package" == true ]]; then
 				select_all
 			else
-				ci_packages_from_paths < "$temp_dir/changed-files" > "$temp_dir/changed-packages"
+				sed -E '/^(axonhub|magpie)\/armbian\//d' "$temp_dir/changed-files" |
+					ci_packages_from_paths > "$temp_dir/changed-packages"
 				mapfile -t selected_packages < "$temp_dir/changed-packages"
 			fi
 		fi
@@ -90,6 +91,23 @@ else
 	changed=false
 fi
 
+# DEBs share a builder and use the OpenWrt storage and port helpers.
+# Changes to these inputs should not force unrelated APK builds.
+gateways=()
+for gateway in axonhub magpie; do
+	[[ -f "$CI_REPO_ROOT/$gateway/armbian/$gateway.service" ]] || continue
+	if [[ ",$packages_csv," != *",$gateway,"* ]]; then
+		[[ -f "$temp_dir/changed-files" ]] || continue
+		grep -Eq -e "^$gateway/armbian/" \
+			-e '^armbian/(build\.sh|prerm|postrm)$' \
+			-e '^luci-app-axonhub/root/usr/libexec/axonhub-random-port$' \
+			-e "^luci-app-$gateway/root/usr/libexec/$gateway-(find-storage|storage)$" \
+			"$temp_dir/changed-files" || continue
+	fi
+	gateways+=("\"$gateway\"")
+done
+ci_write_output gateways "[$(ci_join_csv "${gateways[@]}")]"
+
 if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
 	{
 		echo "changed=$changed"
@@ -103,10 +121,14 @@ else
 fi
 
 if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
-	if [[ "$changed" == true ]]; then
-		printf '### APK 软件包：%s\n' "$packages_display" >> "$GITHUB_STEP_SUMMARY"
-	else
-		echo '未检测到需要编译的软件包；纯说明变更不触发编译。' \
-			>> "$GITHUB_STEP_SUMMARY"
-	fi
+	{
+		if [[ "$changed" == true ]]; then
+			printf '### APK 软件包：%s\n' "$packages_display"
+		else
+			echo '本次没有需要编译的 APK。'
+		fi
+		if (( ${#gateways[@]} )); then
+			printf '### Armbian ARM64 DEB 软件包：%s\n' "${gateways[*]//\"/}"
+		fi
+	} >> "$GITHUB_STEP_SUMMARY"
 fi

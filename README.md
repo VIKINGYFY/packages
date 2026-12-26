@@ -14,6 +14,9 @@
 
 - [ARM64 软件包](https://github.com/VIKINGYFY/packages/releases/tag/apk-packages-arm64)
 - [AMD64 软件包](https://github.com/VIKINGYFY/packages/releases/tag/apk-packages-amd64)
+- [AxonHub · Armbian Resolute ARM64（DEB）](https://github.com/VIKINGYFY/packages/releases/tag/axonhub-armbian-resolute-arm64)
+- [Magpie · Armbian Resolute ARM64（DEB）](https://github.com/VIKINGYFY/packages/releases/tag/magpie-armbian-resolute-arm64)
+- [Armbian 安装与 SSH 管理](armbian/README.md)
 
 ## 插件简介
 

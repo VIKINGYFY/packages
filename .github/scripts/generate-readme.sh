@@ -154,6 +154,9 @@ mapfile -t package_dirs < "$temp_file"
 	echo
 	echo '- [ARM64 软件包](https://github.com/VIKINGYFY/packages/releases/tag/apk-packages-arm64)'
 	echo '- [AMD64 软件包](https://github.com/VIKINGYFY/packages/releases/tag/apk-packages-amd64)'
+	echo '- [AxonHub · Armbian Resolute ARM64（DEB）](https://github.com/VIKINGYFY/packages/releases/tag/axonhub-armbian-resolute-arm64)'
+	echo '- [Magpie · Armbian Resolute ARM64（DEB）](https://github.com/VIKINGYFY/packages/releases/tag/magpie-armbian-resolute-arm64)'
+	echo '- [Armbian 安装与 SSH 管理](armbian/README.md)'
 	echo
 	echo '## 插件简介'
 	echo
