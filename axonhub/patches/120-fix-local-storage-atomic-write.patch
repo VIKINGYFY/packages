@@ -1,76 +1,140 @@
 From: VIKINGYFY <viking.yfy@qq.com>
 Date: Tue, 13 Oct 2026 18:57:04 +0800
-Subject: [PATCH] storage: publish local payloads atomically and check Close
+Subject: [PATCH] storage: sync local atomic writes and check stream close errors
 
-Writing directly to the final path can expose a partially written body,
-and streaming saves currently discard file Close errors.
+Extend upstream's atomic writer with cancellation checks, private defaults
+for new payloads, file sync before rename and directory sync afterwards.
+Keep existing file modes on replacement. Report streaming close errors
+and allow history GC to remove exclusively owned local directories.
 
-Write local FS payloads to a same-directory private temporary file, Sync
-and Close it, then Rename and sync the parent directory. Remove temporary
-files on failure and preserve the previously published file until rename.
-Propagate streaming Close failures. Add explicit local directory removal
-for whole-record GC while preserving the other storage backend paths.
-
-Base-Commit: 0896305eeee89435049575d55a813f72901f703b
+Base-Commit: 19146b488d5bc4a442a20e36437450c1a511bd99
 
 ---
 
 --- a/internal/server/biz/data_storage.go
 +++ b/internal/server/biz/data_storage.go
-@@ -1,6 +1,7 @@
- package biz
- 
- import (
-+	"bytes"
- 	"context"
- 	"crypto/tls"
- 	"errors"
-@@ -576,10 +577,8 @@ func (s *DataStorageService) SaveData(ct
+@@ -577,12 +577,12 @@ func (s *DataStorageService) SaveData(ct
  
  		if ds.Type == datastorage.TypeFs {
  			key = filepath.FromSlash(key)
 -			err = fs.MkdirAll(filepath.Dir(key), 0o777)
--			if err != nil {
--				return fmt.Errorf("failed to create directory: %w, key: %s", err, key)
--			}
-+			_, err := writeLocalAtomic(ctx, fs, key, bytes.NewReader(data))
-+			return err
- 		} else if ds.Type == datastorage.TypeWebdav {
- 			// For WebDAV, remove leading slash to avoid 405 error on some servers (e.g., Synology)
- 			key = strings.TrimPrefix(key, "/")
-@@ -640,9 +639,11 @@ func (s *DataStorageService) SaveDataFro
++			err = fs.MkdirAll(filepath.Dir(key), 0o700)
+ 			if err != nil {
+ 				return fmt.Errorf("failed to create directory: %w, key: %s", err, key)
+ 			}
+ 
+-			if err := writeFileAtomic(fs, key, data); err != nil {
++			if err := writeFileAtomic(ctx, fs, key, data); err != nil {
+ 				return fmt.Errorf("failed to write file: %w, key: %s", err, key)
+ 			}
+ 
+@@ -647,11 +647,11 @@ func (s *DataStorageService) SaveDataFro
  
  		if ds.Type == datastorage.TypeFs {
  			key = filepath.FromSlash(key)
 -			if err := fs.MkdirAll(filepath.Dir(key), 0o777); err != nil {
--				return "", 0, fmt.Errorf("failed to create directory: %w, key: %s", err, key)
-+			n, err := writeLocalAtomic(ctx, fs, key, r)
-+			if err != nil {
-+				return "", n, err
++			if err := fs.MkdirAll(filepath.Dir(key), 0o700); err != nil {
+ 				return "", 0, fmt.Errorf("failed to create directory: %w, key: %s", err, key)
  			}
-+			return key, n, nil
- 		} else if ds.Type == datastorage.TypeWebdav {
- 			// For WebDAV, remove leading slash to avoid 405 error on some servers (e.g., Synology)
- 			key = strings.TrimPrefix(key, "/")
-@@ -660,13 +661,15 @@ func (s *DataStorageService) SaveDataFro
+ 
+-			n, err := writeReaderAtomic(fs, key, r)
++			n, err := writeReaderAtomic(ctx, fs, key, r)
+ 			if err != nil {
+ 				return "", 0, fmt.Errorf("failed to write file: %w, key: %s", err, key)
+ 			}
+@@ -674,10 +674,8 @@ func (s *DataStorageService) SaveDataFro
  		if err != nil {
  			return "", 0, fmt.Errorf("failed to create file: %w, key: %s", err, key)
  		}
 -		defer f.Close()
 -
- 		n, err := io.Copy(f, r)
-+		closeErr := f.Close()
- 		if err != nil {
+-		n, err := io.Copy(f, r)
+-		if err != nil {
++		n, writeErr := io.Copy(f, r)
++		if err := errors.Join(writeErr, f.Close()); err != nil {
  			return "", 0, fmt.Errorf("failed to write file: %w, key: %s", err, key)
  		}
  
-+		if closeErr != nil {
-+			return "", n, fmt.Errorf("close file: %w", closeErr)
-+		}
- 		return key, n, nil
- 	default:
- 		return "", 0, fmt.Errorf("unsupported storage type: %s", ds.Type)
-@@ -717,6 +720,69 @@ func (s *DataStorageService) DeleteData(
+@@ -689,8 +687,8 @@ func (s *DataStorageService) SaveDataFro
+ 
+ const atomicWriteTempPrefix = ".tmp-"
+ 
+-func writeFileAtomic(fs afero.Fs, key string, data []byte) error {
+-	_, err := writeAtomic(fs, key, func(f afero.File) (int64, error) {
++func writeFileAtomic(ctx context.Context, fs afero.Fs, key string, data []byte) error {
++	_, err := writeAtomic(ctx, fs, key, func(f afero.File) (int64, error) {
+ 		n, err := f.Write(data)
+ 		if err == nil && n != len(data) {
+ 			return int64(n), io.ErrShortWrite
+@@ -702,13 +700,17 @@ func writeFileAtomic(fs afero.Fs, key st
+ 	return err
+ }
+ 
+-func writeReaderAtomic(fs afero.Fs, key string, r io.Reader) (int64, error) {
+-	return writeAtomic(fs, key, func(f afero.File) (int64, error) {
++func writeReaderAtomic(ctx context.Context, fs afero.Fs, key string, r io.Reader) (int64, error) {
++	return writeAtomic(ctx, fs, key, func(f afero.File) (int64, error) {
+ 		return io.Copy(f, r)
+ 	})
+ }
+ 
+-func writeAtomic(fs afero.Fs, key string, write func(afero.File) (int64, error)) (int64, error) {
++func writeAtomic(ctx context.Context, fs afero.Fs, key string, write func(afero.File) (int64, error)) (int64, error) {
++	if err := ctx.Err(); err != nil {
++		return 0, err
++	}
++
+ 	tempKey, f, err := createAtomicTempFile(fs, key)
+ 	if err != nil {
+ 		return 0, fmt.Errorf("failed to create temporary file: %w", err)
+@@ -722,6 +724,12 @@ func writeAtomic(fs afero.Fs, key string
+ 	}()
+ 
+ 	written, writeErr := write(f)
++	if writeErr == nil {
++		writeErr = ctx.Err()
++	}
++	if writeErr == nil {
++		writeErr = f.Sync()
++	}
+ 	closeErr := f.Close()
+ 	if writeErr != nil {
+ 		if closeErr != nil {
+@@ -735,12 +743,24 @@ func writeAtomic(fs afero.Fs, key string
+ 		return 0, fmt.Errorf("failed to close temporary file: %w", closeErr)
+ 	}
+ 
++	if err := ctx.Err(); err != nil {
++		return 0, err
++	}
+ 	if err := fs.Rename(tempKey, key); err != nil {
+ 		return 0, fmt.Errorf("failed to rename temporary file: %w", err)
+ 	}
+ 
+ 	removeTemp = false
+ 
++	// Persist the new directory entry after publishing the synced file.
++	parent, err := fs.Open(filepath.Dir(key))
++	if err != nil {
++		return 0, fmt.Errorf("open payload directory: %w", err)
++	}
++	if err := errors.Join(parent.Sync(), parent.Close()); err != nil {
++		return 0, fmt.Errorf("sync payload directory: %w", err)
++	}
++
+ 	return written, nil
+ }
+ 
+@@ -750,7 +770,7 @@ func createAtomicTempFile(fs afero.Fs, k
+ 		return "", nil, err
+ 	}
+ 
+-	perm := os.FileMode(0o777)
++	perm := os.FileMode(0o600)
+ 	preservePerm := false
+ 	if info, err := fs.Stat(key); err == nil {
+ 		perm = info.Mode().Perm()
+@@ -824,6 +844,26 @@ func (s *DataStorageService) DeleteData(
  	}
  }
  
@@ -92,49 +156,6 @@ Base-Commit: 0896305eeee89435049575d55a813f72901f703b
 +		return err
 +	}
 +	return fs.RemoveAll(key)
-+}
-+
-+// writeLocalAtomic never truncates the published file. A failed write/close/sync
-+// leaves the previous version untouched and removes the private temporary file.
-+func writeLocalAtomic(ctx context.Context, fs afero.Fs, key string, reader io.Reader) (int64, error) {
-+	if err := ctx.Err(); err != nil {
-+		return 0, err
-+	}
-+	dir := filepath.Dir(key)
-+	if err := fs.MkdirAll(dir, 0o700); err != nil {
-+		return 0, fmt.Errorf("create payload directory: %w", err)
-+	}
-+	f, err := afero.TempFile(fs, dir, ".axonhub-*")
-+	if err != nil {
-+		return 0, fmt.Errorf("create payload temporary file: %w", err)
-+	}
-+	defer fs.Remove(f.Name())
-+	n, writeErr := io.Copy(f, reader)
-+	if writeErr == nil {
-+		writeErr = ctx.Err()
-+	}
-+	if writeErr == nil {
-+		writeErr = f.Sync()
-+	}
-+	closeErr := f.Close()
-+	if err := errors.Join(writeErr, closeErr); err != nil {
-+		return n, fmt.Errorf("write payload: %w", err)
-+	}
-+	if err := fs.Rename(f.Name(), key); err != nil {
-+		return n, fmt.Errorf("publish payload: %w", err)
-+	}
-+	// Flush the rename. This complements file Sync; it cannot guarantee the
-+	// behavior of an eMMC controller under power loss.
-+	parent, err := fs.Open(dir)
-+	if err != nil {
-+		return n, fmt.Errorf("open payload directory: %w", err)
-+	}
-+	syncErr := parent.Sync()
-+	closeErr = parent.Close()
-+	if err := errors.Join(syncErr, closeErr); err != nil {
-+		return n, fmt.Errorf("sync payload directory: %w", err)
-+	}
-+	return n, nil
 +}
 +
  // LoadData loads data from the specified data storage.

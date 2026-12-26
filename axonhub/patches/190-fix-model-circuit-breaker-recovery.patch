@@ -807,7 +807,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  		return loadBalancer, strategy
 --- a/internal/server/orchestrator/candidates_quota.go
 +++ b/internal/server/orchestrator/candidates_quota.go
-@@ -252,9 +252,13 @@ func (s *QuotaRoutingSelector) Select(ct
+@@ -256,9 +256,13 @@ func (s *QuotaRoutingSelector) Select(ct
  	}
  
  	preferred, lastResort := s.gate.Filter(ctx, candidates, req, 0)
@@ -2570,7 +2570,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  	// Proxy config, will be used to override channel's default proxy config.
 --- a/llm/pipeline/non_streaming.go
 +++ b/llm/pipeline/non_streaming.go
-@@ -105,7 +105,7 @@ func (p *pipeline) autoAggregateStream(
+@@ -112,7 +112,7 @@ func (p *pipeline) autoAggregateStream(
  
  	if err := inboundStream.Err(); err != nil {
  		p.applyRawErrorResponseMiddlewares(ctx, err)

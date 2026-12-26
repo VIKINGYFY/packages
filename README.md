@@ -31,7 +31,7 @@
 
 | 软件包 | 版本 | 源码来源 |
 | --- | --- | --- |
-| `axonhub` | `20261225-r1` | [looplj/axonhub](https://github.com/looplj/axonhub) |
+| `axonhub` | `20261226-r1` | [looplj/axonhub](https://github.com/looplj/axonhub) |
 | `gecoosac` | `2.2.20251015-r1` | [www.cnrouter.com](http://www.cnrouter.com) |
 | `magpie` | `20261226-r1` | [yetone/magpie](https://github.com/yetone/magpie) |
 | `miniupnpd-nftables` | `20261223-r2` | [miniupnp/miniupnp](https://github.com/miniupnp/miniupnp) |

@@ -92,7 +92,7 @@ Subject: [PATCH] requests: reconcile interrupted requests on local SQLite
  	"github.com/looplj/axonhub/llm"
  	"github.com/looplj/axonhub/llm/httpclient"
  	"github.com/looplj/axonhub/llm/requestmedia"
-@@ -1639,62 +1640,124 @@ func (s *RequestService) UpdateRequestSt
+@@ -1683,62 +1684,124 @@ func (s *RequestService) UpdateRequestSt
  	return chunkErr
  }
  

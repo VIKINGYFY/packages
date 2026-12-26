@@ -1,5 +1,11 @@
 Subject: [PATCH] responses: preserve provider rejection and stop retries
 
+Classify policy rejections in the shared Responses failure path. Keep an
+explicit provider status, default to 400, and never retry or switch channels
+for this rejection. Leave transient and code-less failures to upstream.
+
+Base-Commit: 19146b488d5bc4a442a20e36437450c1a511bd99
+
 --- a/llm/model.go
 +++ b/llm/model.go
 @@ -1085,6 +1085,26 @@ func (e ResponseError) Error() string {
@@ -31,15 +37,7 @@ Subject: [PATCH] responses: preserve provider rejection and stop retries
  	Code      string `json:"code,omitempty"`
 --- a/llm/pipeline/responses_retry_integration_test.go
 +++ b/llm/pipeline/responses_retry_integration_test.go
-@@ -3,6 +3,7 @@ package pipeline_test
- import (
- 	"context"
- 	"errors"
-+	"net/http"
- 	"testing"
- 
- 	"github.com/stretchr/testify/require"
-@@ -72,6 +73,20 @@ func (o *retryTestOutbound) PrepareForRe
+@@ -86,6 +86,20 @@ func (o *retryTestOutbound) PrepareForRe
  	return nil
  }
  
@@ -58,9 +56,9 @@ Subject: [PATCH] responses: preserve provider rejection and stop retries
 +}
 +
  type retryTestExecutor struct {
- 	attempts *int
- 	streams  [][]*httpclient.StreamEvent
-@@ -255,6 +270,53 @@ func TestPipelineResponsesFailedCodeRetr
+ 	attempts  *int
+ 	streams   [][]*httpclient.StreamEvent
+@@ -278,6 +292,63 @@ func TestPipelineResponsesFailedCodeRetr
  	require.Equal(t, 1, countPayload(payloads, "ok"))
  }
  
@@ -68,9 +66,11 @@ Subject: [PATCH] responses: preserve provider rejection and stop retries
 +	tests := []struct {
 +		name               string
 +		sameChannelRetries int
++		nonStream          bool
 +	}{
 +		{name: "same channel and failover available", sameChannelRetries: 1},
 +		{name: "failover available"},
++		{name: "non-stream", sameChannelRetries: 1, nonStream: true},
 +	}
 +	for _, tt := range tests {
 +		t.Run(tt.name, func(t *testing.T) {
@@ -95,7 +95,15 @@ Subject: [PATCH] responses: preserve provider rejection and stop retries
 +					canRetry:     func(error) bool { return true },
 +				},
 +			}
-+			p := llmpipeline.NewFactory(executor).Pipeline(&retryTestInbound{}, outbound, llmpipeline.WithRetry(1, tt.sameChannelRetries, 0))
++			var inbound transformer.Inbound = &retryTestInbound{}
++			if tt.nonStream {
++				inbound = &retryTestNonStreamInbound{}
++				executor.nonStream = &httpclient.Response{
++					StatusCode: http.StatusOK,
++					Body:       []byte(`{"object":"response","status":"failed","error":{"type":"invalid_request","code":"cyber_policy","message":"request rejected"}}`),
++				}
++			}
++			p := llmpipeline.NewFactory(executor).Pipeline(inbound, outbound, llmpipeline.WithRetry(1, tt.sameChannelRetries, 0))
 +
 +			_, err = p.Process(t.Context(), &httpclient.Request{})
 +			var responseErr *llm.ResponseError
@@ -114,43 +122,74 @@ Subject: [PATCH] responses: preserve provider rejection and stop retries
  func TestPipelineResponsesFailedPreservesEmptyResponseRetry(t *testing.T) {
  	// Given
  	realResponses, err := openairesponses.NewOutboundTransformer("https://api.openai.com", "test-api-key")
+--- a/llm/transformer/openai/responses/outbound.go
++++ b/llm/transformer/openai/responses/outbound.go
+@@ -487,10 +487,9 @@ func (t *OutboundTransformer) transformS
+ 
+ 	// Map a structured response-level error so callers classify it as the
+ 	// upstream failure instead of an empty response. Non-streaming responses
+-	// report the HTTP 200 failure in the body, so the error status falls back to
+-	// the same 502 the streaming path uses.
++	// report failures in the HTTP 200 body, so use the same status defaults as streams.
+ 	if resp.Error != nil {
+-		llmResp.Error = responseFailedResponseError(resp.Error, failedResponseStatus(0))
++		llmResp.Error = responseFailedResponseError(resp.Error, 0)
+ 	}
+ 
+ 	// If no choices were created, create a default empty choice
 --- a/llm/transformer/openai/responses/outbound_stream.go
 +++ b/llm/transformer/openai/responses/outbound_stream.go
-@@ -905,20 +905,24 @@ func responseFailedError(streamEvent Str
+@@ -872,7 +872,7 @@ func (s *responsesOutboundStream) transf
+ 		// omit the error code) is a failure outcome, not an empty response. Attach
+ 		// the unified error so hasResponseContent recognizes it as non-empty while
+ 		// keeping the terminal chunk and its TransformerMetadata details.
+-		resp.Error = responseFailedResponseError(streamEvent.Response.Error, failedResponseStatus(streamEvent.Status))
++		resp.Error = responseFailedResponseError(streamEvent.Response.Error, streamEvent.Status)
+ 	}
+ 
+ 	if s.responseCompleted && streamEvent.Response != nil &&
+@@ -911,7 +911,7 @@ func responseFailedError(streamEvent Str
+ 		detail = streamEvent.Response.Error
+ 	}
+ 
+-	return responseFailedResponseError(detail, failedResponseStatus(streamEvent.Status))
++	return responseFailedResponseError(detail, streamEvent.Status)
+ }
+ 
+ // responseFailedResponseError builds the unified error for a structured
+@@ -928,6 +928,7 @@ func responseFailedResponseError(detail
  		}
  	}
  
--	return &llm.ResponseError{
--		StatusCode:         failedResponseStatus(streamEvent.Status),
--		Detail:             detail,
--		SuppressStatusText: true,
--		Cause:              llm.ErrEmptyResponse,
-+	defaultStatus := http.StatusBadGateway
-+	cause := llm.ErrEmptyResponse
-+	if detail.Code == llm.ErrorCodeCyberPolicy {
-+		defaultStatus = http.StatusBadRequest
-+		cause = nil
- 	}
--}
- 
--func failedResponseStatus(status int) int {
--	if status >= http.StatusBadRequest && status < 600 {
--		return status
-+	status := streamEvent.Status
-+	if status < http.StatusBadRequest || status >= 600 {
-+		status = defaultStatus
- 	}
- 
--	return http.StatusBadGateway
-+	return &llm.ResponseError{
-+		StatusCode:         status,
-+		Detail:             detail,
-+		SuppressStatusText: true,
-+		Cause:              cause,
-+	}
++	statusCode = failedResponseStatus(statusCode, errorDetail.Code)
+ 	responseErr := &llm.ResponseError{
+ 		StatusCode:         statusCode,
+ 		Detail:             errorDetail,
+@@ -959,6 +960,7 @@ func shouldSetEmptyResponseCause(detail
+ 		"missing_required_parameter",
+ 		"unsupported_parameter",
+ 		"unsupported_value",
++		llm.ErrorCodeCyberPolicy,
+ 		"content_policy_violation",
+ 		"moderation_blocked",
+ 		"model_not_found",
+@@ -980,11 +982,15 @@ func shouldSetEmptyResponseCause(detail
+ 	return true
  }
  
- func (s *responsesOutboundStream) reconcileCustomToolCallInput(
+-func failedResponseStatus(status int) int {
++func failedResponseStatus(status int, code string) int {
+ 	if status >= http.StatusBadRequest && status < 600 {
+ 		return status
+ 	}
+ 
++	if code == llm.ErrorCodeCyberPolicy {
++		return http.StatusBadRequest
++	}
++
+ 	return http.StatusBadGateway
+ }
+ 
 --- a/llm/pipeline/pipeline.go
 +++ b/llm/pipeline/pipeline.go
 @@ -332,7 +332,9 @@ func (p *pipeline) Process(ctx context.C
