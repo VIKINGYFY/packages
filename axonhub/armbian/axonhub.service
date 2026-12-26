@@ -1,0 +1,22 @@
+[Unit]
+Description=AxonHub AI gateway
+Wants=network-online.target axonhub-log-cleanup.timer
+After=network-online.target
+
+[Service]
+Type=exec
+User=axonhub
+Group=axonhub
+EnvironmentFile=/etc/default/axonhub
+ExecStart=/usr/libexec/axonhub/run
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

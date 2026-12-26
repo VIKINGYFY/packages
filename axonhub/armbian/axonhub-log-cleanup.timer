@@ -1,0 +1,6 @@
+[Unit]
+Description=Clean AxonHub logs daily
+PartOf=axonhub.service
+
+[Timer]
+OnCalendar=*-*-* 03:00:00

@@ -1,0 +1,15 @@
+[Unit]
+Description=Clean AxonHub log files
+Requisite=axonhub.service
+After=axonhub.service
+
+[Service]
+Type=oneshot
+User=axonhub
+Group=axonhub
+EnvironmentFile=/etc/default/axonhub
+ExecStart=/usr/libexec/axonhub/run clean-logs
+UMask=0077
+ProtectHome=yes
+ProtectSystem=full
+NoNewPrivileges=yes

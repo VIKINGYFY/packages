@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+
+# Never start a new database under an unmounted storage directory.
+dir="${AXONHUB_DATA_DIR:?}"
+case "$dir" in
+	/var/lib/axonhub) ;;
+	/*) mountpoint -q -- "$(dirname "$dir")" || { echo "Storage not mounted: $dir" >&2; exit 1; } ;;
+	*) exit 1 ;;
+esac
+cd "$dir"
+export HOME="$dir"
+export AXONHUB_LOG_FILE_PATH="$dir/axonhub.log"
+
+if [ "${1:-}" = clean-logs ]; then
+	[ "$AXONHUB_LOG_OUTPUT" = file ] || exit 0
+	[ ! -f axonhub.log ] || : > axonhub.log
+	rm -f -- axonhub.log.*
+	exit 0
+fi
+
+if [ "$AXONHUB_SERVER_HOST" = auto ]; then
+	dev="$(ip -4 route show default | awk '{ for (i=1; i<NF; i++) if ($i=="dev") {print $(i+1); exit} }')"
+	[ -n "$dev" ] || { echo 'No default IPv4 interface' >&2; exit 1; }
+	AXONHUB_SERVER_HOST="$(ip -o -4 addr show dev "$dev" scope global primary |
+		awk 'NR==1 {split($4, a, "/"); print a[1]}')"
+	[ -n "$AXONHUB_SERVER_HOST" ] || { echo "No IPv4 address on $dev" >&2; exit 1; }
+fi
+export AXONHUB_SERVER_HOST
+export AXONHUB_DB_DSN="file:$dir/axonhub.db?cache=shared&_fk=1&_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)"
+export AXONHUB_INITIAL_STORAGE_PAYLOAD_DIRECTORY="$dir/payloads"
+exec /usr/libexec/axonhub/axonhub

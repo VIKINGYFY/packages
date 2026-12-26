@@ -1,0 +1,34 @@
+#!/bin/sh
+set -eu
+umask 077
+dir="${MAGPIE_DATA_DIR:?}"
+case "$dir" in
+	/var/lib/magpie) ;;
+	/*) mountpoint -q -- "$(dirname "$dir")" || exit 1 ;;
+	*) exit 1 ;;
+esac
+cd "$dir"
+export HOME="$dir" XDG_CONFIG_HOME="$dir/config" XDG_CACHE_HOME="$dir/cache"
+export XDG_DATA_HOME="$dir/data" XDG_STATE_HOME="$dir/state"
+mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME"
+
+if [ "$MAGPIE_SERVER_HOST" = auto ]; then
+	dev="$(ip -4 route show default | awk '{ for (i=1; i<NF; i++) if ($i=="dev") {print $(i+1); exit} }')"
+	[ -n "$dev" ] || exit 1
+	MAGPIE_SERVER_HOST="$(ip -o -4 addr show dev "$dev" scope global primary |
+		awk 'NR==1 {split($4, a, "/"); print a[1]}')"
+fi
+[ -n "$MAGPIE_SERVER_HOST" ] && [ "$MAGPIE_SERVER_HOST" != 0.0.0.0 ] || exit 1
+[ "$MAGPIE_WEB_PORT" != "$MAGPIE_PORT" ] || exit 1
+for port in "$MAGPIE_WEB_PORT" "$MAGPIE_PORT"; do
+	case "$port" in ''|0*|*[!0-9]*) exit 1 ;; esac
+	[ "$port" -ge 1024 ] && [ "$port" -le 65535 ] || exit 1
+done
+
+if [ ! -s /run/magpie/web.key ]; then
+	od -An -N32 -tx1 /dev/urandom | tr -d '[:space:]' > /run/magpie/web.key
+fi
+MAGPIE_WEB_KEY="$(cat /run/magpie/web.key)"
+[ "${#MAGPIE_WEB_KEY}" -eq 64 ] || exit 1
+export MAGPIE_WEB_KEY MAGPIE_SERVER_HOST MAGPIE_ADDR="$MAGPIE_SERVER_HOST:$MAGPIE_PORT"
+exec /usr/libexec/magpie/magpie serve "--web=$MAGPIE_SERVER_HOST:$MAGPIE_WEB_PORT"

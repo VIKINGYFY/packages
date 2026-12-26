@@ -1,0 +1,28 @@
+[Unit]
+Description=Magpie AI gateway
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+User=magpie
+Group=magpie
+EnvironmentFile=/etc/default/magpie
+RuntimeDirectory=magpie
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=restart
+ExecStart=/usr/libexec/magpie/run
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=35
+UMask=0077
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+NoNewPrivileges=yes
+# The upstream CLI prints a sign-in link containing the Web key.
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

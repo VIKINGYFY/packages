@@ -1,0 +1,10 @@
+# /etc/default/magpie — restart magpie.service after editing.
+# "auto" uses the primary IPv4 address of the default interface at startup.
+MAGPIE_SERVER_HOST=auto
+MAGPIE_PORT=@PORT@
+MAGPIE_WEB_PORT=@WEB_PORT@
+MAGPIE_DATA_DIR=@DATA_DIR@
+GOMEMLIMIT=512MiB
+GOMAXPROCS=4
+MAGPIE_NO_KEYCHAIN=1
+DO_NOT_TRACK=1

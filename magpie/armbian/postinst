@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+
+[ "$1" = configure ] || exit 0
+if ! getent passwd magpie >/dev/null; then
+	adduser --quiet --system --group --no-create-home --home /var/lib/magpie magpie
+fi
+
+# Generate these only once. A reinstall must keep the chosen port and storage.
+if [ ! -e /etc/default/magpie ]; then
+	dir="$(/usr/libexec/magpie/find-storage | head -n 1)"
+	[ "$dir" != /etc/magpie ] || dir=/var/lib/magpie
+	if [ ! -e "$dir" ]; then
+		install -d -m700 -o magpie -g magpie "$dir"
+	elif [ ! -d "$dir" ] || [ -L "$dir" ] || [ "$(stat -c %U "$dir")" != magpie ]; then
+		echo "Refusing to take over an existing path: $dir" >&2
+		exit 1
+	fi
+	port="$(/usr/libexec/magpie/random-port)"
+	web_port="$(/usr/libexec/magpie/random-port)"
+	for _ in 1 2 3 4; do
+		[ "$web_port" = "$port" ] || break
+		web_port="$(/usr/libexec/magpie/random-port)"
+	done
+	[ "$web_port" != "$port" ] || exit 1
+	tmp="$(mktemp /etc/default/.magpie.XXXXXX)"
+	trap 'rm -f "$tmp"' EXIT
+	sed -e "s/@PORT@/$port/" -e "s/@WEB_PORT@/$web_port/" -e "s|@DATA_DIR@|$dir|" /usr/share/magpie/magpie.default > "$tmp"
+	mv "$tmp" /etc/default/magpie
+fi
+
+if [ -d /run/systemd/system ]; then
+	systemctl daemon-reload
+	if systemctl is-active --quiet magpie.service; then
+		# Reinstalling the same build for CLI changes need not interrupt requests.
+		pid="$(systemctl show --property=MainPID --value magpie.service)"
+		if [ "${2:-}" != "$(dpkg-query -W -f='${Version}' magpie)" ] ||
+			! cmp -s "/proc/$pid/exe" /usr/libexec/magpie/magpie; then
+			deb-systemd-invoke restart magpie.service
+		fi
+	else
+		echo '运行 magpie 启动，或运行 magpie enable 启动并设置开机自启。'
+	fi
+fi

@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+
+[ "$1" = configure ] || exit 0
+if ! getent passwd axonhub >/dev/null; then
+	adduser --quiet --system --group --no-create-home --home /var/lib/axonhub axonhub
+fi
+
+# Generate these only once. A reinstall must keep the chosen port and storage.
+if [ ! -e /etc/default/axonhub ]; then
+	dir="$(/usr/libexec/axonhub/find-storage)"
+	[ "$dir" != /etc/axonhub ] || dir=/var/lib/axonhub
+	if [ ! -e "$dir" ]; then
+		install -d -m700 -o axonhub -g axonhub "$dir"
+	elif [ ! -d "$dir" ] || [ -L "$dir" ] || [ "$(stat -c %U "$dir")" != axonhub ]; then
+		echo "Refusing to take over an existing path: $dir" >&2
+		exit 1
+	fi
+	port="$(/usr/libexec/axonhub/random-port)"
+	tmp="$(mktemp /etc/default/.axonhub.XXXXXX)"
+	trap 'rm -f "$tmp"' EXIT
+	sed -e "s/@PORT@/$port/" -e "s|@DATA_DIR@|$dir|" /usr/share/axonhub/axonhub.default > "$tmp"
+	mv "$tmp" /etc/default/axonhub
+fi
+
+if [ -d /run/systemd/system ]; then
+	systemctl daemon-reload
+	if systemctl is-active --quiet axonhub.service; then
+		# Reinstalling the same build for CLI changes need not interrupt requests.
+		pid="$(systemctl show --property=MainPID --value axonhub.service)"
+		if [ "${2:-}" != "$(dpkg-query -W -f='${Version}' axonhub)" ] ||
+			! cmp -s "/proc/$pid/exe" /usr/libexec/axonhub/axonhub; then
+			deb-systemd-invoke restart axonhub.service
+		fi
+	else
+		echo '运行 axonhub 启动，或运行 axonhub enable 启动并设置开机自启。'
+	fi
+fi

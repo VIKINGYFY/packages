@@ -1,0 +1,67 @@
+#!/bin/sh
+# SSH management stays quiet. Only an explicit root command prints the Web key.
+set -eu
+
+core=/usr/libexec/magpie/magpie
+unit=magpie.service
+action="${1:-start}"
+case "$action" in
+	version|--version|-v) exec "$core" version ;;
+	start|restart|stop|status|enable|disable|key) ;;
+	*) echo '用法：magpie [start|status|restart|stop|enable|disable|key|version]' >&2; exit 2 ;;
+esac
+if [ "$(id -u)" -ne 0 ]; then
+	echo "请运行 sudo magpie $action" >&2
+	exit 1
+fi
+
+case "$action" in
+	start|restart) systemctl "$action" "$unit" ;;
+	enable) systemctl enable --quiet --now "$unit" ;;
+	disable) systemctl disable --quiet "$unit" ;;
+	stop) systemctl stop "$unit"; echo 'Magpie 已停止'; exit 0 ;;
+	key)
+		systemctl is-active --quiet "$unit" && [ -s /run/magpie/web.key ] || exit 1
+		cat /run/magpie/web.key
+		echo
+		exit 0 ;;
+esac
+
+enabled=关闭
+if systemctl is-enabled --quiet "$unit"; then enabled=开启; fi
+printf "Magpie %s\n开机自启  %s\n" "$(cat /usr/share/magpie/version)" "$enabled"
+if ! systemctl is-active --quiet "$unit"; then
+	echo '配置文件  /etc/default/magpie'
+	echo '服务未运行，执行 magpie 启动。'
+	[ "$action" = disable ] && exit 0
+	exit 1
+fi
+
+attempts=60
+case "$action" in status|disable) attempts=2 ;; esac
+while [ "$attempts" -gt 0 ]; do
+	pid="$(systemctl show --property=MainPID --value "$unit")"
+	if [ "$pid" != 0 ] && [ "$(cat "/proc/$pid/comm" 2>/dev/null || true)" = magpie ]; then
+		settings="$(tr '\0' '\n' < "/proc/$pid/environ" | grep -E '^MAGPIE_(SERVER_HOST|WEB_PORT|ADDR|DATA_DIR)=' || true)"
+		host="$(printf '%s\n' "$settings" | sed -n 's/^MAGPIE_SERVER_HOST=//p')"
+		web="$(printf '%s\n' "$settings" | sed -n 's/^MAGPIE_WEB_PORT=//p')"
+		addr="$(printf '%s\n' "$settings" | sed -n 's/^MAGPIE_ADDR=//p')"
+		dir="$(printf '%s\n' "$settings" | sed -n 's/^MAGPIE_DATA_DIR=//p')"
+		# The LAN guard challenges even GET / before the usual health response.
+		gateway="$(curl --noproxy '*' -s --max-time 1 -w '%{http_code}' "http://$addr/" || true)"
+		case "$gateway" in
+			*'"magpie"'*200|*'"authentication_error"'*401) ready=true ;;
+			*) ready=false ;;
+		esac
+		if [ "$ready" = true ] &&
+			[ "$(curl --noproxy '*' -s --max-time 1 -o /dev/null -w '%{http_code}' "http://$host:$web/api/state")" = 401 ]; then
+			printf '登录地址  http://%s:%s/\n配置文件  /etc/default/magpie\n数据目录  %s\n' "$host" "$web" "$dir"
+			echo '查看 Web 密钥 magpie key'
+			exit 0
+		fi
+	fi
+	attempts=$((attempts - 1))
+	sleep 0.5
+done
+echo '服务尚未就绪，请用 magpie status 复查。' >&2
+exit 1

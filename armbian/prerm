@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = remove ] && [ -z "${DPKG_ROOT:-}" ] && [ -d /run/systemd/system ]; then
+	deb-systemd-invoke stop @PACKAGE@.service
+	systemctl disable --quiet @PACKAGE@.service
+fi
