@@ -1,4 +1,4 @@
-name: 每周清空 CI 缓存
+name: 每周清空 CI 构建缓存
 
 on:
   schedule:

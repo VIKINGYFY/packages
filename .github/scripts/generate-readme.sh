@@ -195,7 +195,10 @@ mapfile -t package_dirs < "$temp_file"
 	cat <<-'MARKDOWN'
 	## 自动维护与手动编译
 
-	[每日维护](.github/workflows/Daily-Maintenance-Queue.yml)汇总本轮成功更新的软件包，使用最后一次成功提交统一编译。没有软件包更新时跳过编译。手动运行每日维护时可关闭 `build_packages`，只更新源码。每周单独清理构建缓存。
+	[每日维护](.github/workflows/Daily-Maintenance-Queue.yml)汇总本轮成功更新的软件包，使用最后一次成功提交统一编译。没有软件包更新时跳过编译。手动运行每日维护时可关闭 `build_packages`，只更新源码。
+
+	- [每日清理 CI 缓存与运行记录](.github/workflows/Cleanup-CI-History.yml) 按保留规则删除过期缓存、超出份数的缓存和旧运行记录。
+	- [每周清空 CI 构建缓存](.github/workflows/Cache-Clean.yml) 清空本仓库全部 Actions 缓存，保留运行记录。
 
 	在 GitHub Actions 选择「统一编译并发布软件包」，可以指定格式 `format`、软件包目录 `packages` 和源提交 `source_sha`。多个目录用逗号分隔，留空编译所选格式的全部软件包。
 
