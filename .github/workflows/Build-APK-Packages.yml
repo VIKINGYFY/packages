@@ -58,19 +58,15 @@ jobs:
             "$GITHUB_EVENT_NAME" "$BEFORE_SHA" "$REQUESTED_PACKAGES" "$SOURCE_SHA"
 
   armbian:
-    name: Armbian Resolute · ${{ matrix.gateway }}
+    name: Armbian ARM64
     needs: resolve
     if: needs.resolve.outputs.gateways != '' && needs.resolve.outputs.gateways != '[]'
-    strategy:
-      fail-fast: false
-      matrix:
-        gateway: ${{ fromJSON(needs.resolve.outputs.gateways) }}
     permissions:
       contents: write
     uses: ./.github/workflows/Build-Armbian.yml
     with:
       source_sha: ${{ needs.resolve.outputs.source_sha }}
-      gateway: ${{ matrix.gateway }}
+      gateways: ${{ needs.resolve.outputs.gateways }}
 
   build:
     name: 编译 ${{ matrix.platform_name }} APK

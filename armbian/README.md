@@ -4,7 +4,9 @@
 
 ## 安装和登录
 
-在 [AxonHub 下载页](https://github.com/VIKINGYFY/packages/releases/tag/axonhub-armbian-resolute-arm64) 或 [Magpie 下载页](https://github.com/VIKINGYFY/packages/releases/tag/magpie-armbian-resolute-arm64) 下载所需的 `.deb` 和同名 `.deb.sha256`。把文件放到板子上的空目录，进入该目录后执行对应的一组命令。
+在 [Armbian DEB 软件包（ARM64）](https://github.com/VIKINGYFY/packages/releases/tag/deb-packages-arm64) 下载所需的 `.deb` 和同名 `.deb.sha256` 文件。把文件放到板子上的空目录，进入该目录后执行对应的一组命令。
+
+也可以下载最新 ZIP 整合包。解压后先运行 `sha256sum -c SHA256SUMS` 校验两个安装包，再执行下方所需的安装和启动命令。
 
 ```sh
 sha256sum -c axonhub_*_arm64.deb.sha256
@@ -48,4 +50,6 @@ armbian/build.sh axonhub /tmp/gateway-debs
 armbian/build.sh magpie /tmp/gateway-debs
 ```
 
-GitHub Actions 的 `Build-Armbian.yml` 可单独选择网关。统一编译工作流选中网关时，使用同一提交构建相应 DEB。两个网关各自发布最新安装包和校验文件，独立于 OpenWrt APK 整合包。
+GitHub Actions 的 `Build-Armbian.yml` 可以选择单个网关或同时编译两个网关。统一编译工作流使用同一提交构建选中的网关。所有选中的网关编译成功后，工作流统一发布一次。只更新一个网关时，整合包沿用另一个网关已发布的最新版本。
+
+固定标签为 `deb-packages-arm64`。每个网关仅保留最新 DEB 和对应的 SHA256 文件，另保留一份最新整合包 `armbian-deb-packages-arm64-YYYYMMDD-rN.zip`。整合包按上海日期独立编号，同日递增。

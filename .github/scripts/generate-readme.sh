@@ -154,9 +154,7 @@ mapfile -t package_dirs < "$temp_file"
 	echo
 	echo '- [ARM64 软件包](https://github.com/VIKINGYFY/packages/releases/tag/apk-packages-arm64)'
 	echo '- [AMD64 软件包](https://github.com/VIKINGYFY/packages/releases/tag/apk-packages-amd64)'
-	echo '- [AxonHub · Armbian Resolute ARM64（DEB）](https://github.com/VIKINGYFY/packages/releases/tag/axonhub-armbian-resolute-arm64)'
-	echo '- [Magpie · Armbian Resolute ARM64（DEB）](https://github.com/VIKINGYFY/packages/releases/tag/magpie-armbian-resolute-arm64)'
-	echo '- [Armbian 安装与 SSH 管理](armbian/README.md)'
+	echo '- [Armbian DEB 软件包（ARM64）](https://github.com/VIKINGYFY/packages/releases/tag/deb-packages-arm64) · [安装与 SSH 管理](armbian/README.md)'
 	echo
 	echo '## 插件简介'
 	echo
@@ -199,6 +197,8 @@ mapfile -t package_dirs < "$temp_file"
 	echo '软件包目录通过 Makefile 自动发现；新增或删除软件包后，构建范围和发布资产清理会自动调整，LuCI 插件列表也会自动更新。'
 	echo
 	echo 'APK 发布按 ARM64 和 AMD64 分开维护；每个包名仅保留最新版本，并提供包含各软件包最新版的整合包。'
+	echo
+	echo 'Armbian ARM64 的 AxonHub 和 Magpie 共用一个固定发布页。每个网关仅保留最新 DEB 和 SHA256 校验文件，最新 ZIP 包含两个网关及校验清单。'
 	echo
 	echo '## License'
 	echo
