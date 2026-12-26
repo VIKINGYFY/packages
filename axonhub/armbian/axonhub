@@ -23,12 +23,23 @@ case "$action" in
 	stop) systemctl stop "$unit"; echo 'AxonHub 已停止'; exit 0 ;;
 esac
 
-enabled=关闭
-if systemctl is-enabled --quiet "$unit"; then enabled=开启; fi
-printf 'AxonHub %s\n开机自启  %s\n' "$("$core" version)" "$enabled"
-if ! systemctl is-active --quiet "$unit"; then
+green='' red='' reset=''
+if [ -t 1 ] && [ "${TERM:-}" != dumb ] && [ -z "${NO_COLOR:-}" ]; then
+	green='\033[32m' red='\033[31m' reset='\033[0m'
+fi
+if systemctl is-active --quiet "$unit"; then
+	running=true
+	state="${green}运行中${reset}"
+else
+	running=false
+	state="${red}已停止${reset}"
+fi
+enabled="${red}关闭${reset}"
+if systemctl is-enabled --quiet "$unit"; then enabled="${green}开启${reset}"; fi
+printf 'AxonHub %s\n运行状态  %b\n开机自启  %b\n' "$("$core" version)" "$state" "$enabled"
+if [ "$running" = false ]; then
 	echo '配置文件  /etc/default/axonhub'
-	echo '服务未运行，执行 axonhub 启动。'
+	echo '执行 axonhub 启动。'
 	[ "$action" = disable ] && exit 0
 	exit 1
 fi

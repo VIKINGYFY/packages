@@ -29,11 +29,13 @@ sudo magpie enable
 
 | 操作 | AxonHub | Magpie |
 | --- | --- | --- |
-| 查看版本、开机自启、地址和路径 | `sudo axonhub status` | `sudo magpie status` |
+| 查看版本、运行状态、开机自启、地址和路径 | `sudo axonhub status` | `sudo magpie status` |
 | 修改配置 | `sudoedit /etc/default/axonhub` | `sudoedit /etc/default/magpie` |
 | 重启使配置生效 | `sudo axonhub restart` | `sudo magpie restart` |
 | 停止服务 | `sudo axonhub stop` | `sudo magpie stop` |
 | 取消开机自启，保持当前运行状态 | `sudo axonhub disable` | `sudo magpie disable` |
+
+运行状态和开机自启分别显示。在彩色终端中，「运行中」和「开启」显示为绿色，「已停止」和「关闭」显示为红色。输出到文件或管道时使用纯文本。设置 `NO_COLOR=1` 也可关闭颜色。
 
 首次安装会选择空闲端口并保存，升级时保留本机配置。启动时根据默认路由选择主 IPv4 地址。多网卡设备可把 `AXONHUB_SERVER_HOST` 或 `MAGPIE_SERVER_HOST` 从 `auto` 改为指定的局域网 IPv4。DHCP 地址变动后重启服务即可重新识别。默认使用 HTTP，请勿直接映射到公网。
 
