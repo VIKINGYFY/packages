@@ -398,7 +398,7 @@ Subject: [PATCH] requests: reconcile interrupted requests on local SQLite
  	"github.com/looplj/axonhub/internal/server/dependencies"
  	"github.com/looplj/axonhub/internal/server/events"
  	"github.com/looplj/axonhub/internal/server/gc"
-@@ -170,6 +172,29 @@ func Run(opts ...fx.Option) {
+@@ -171,6 +173,29 @@ func Run(opts ...fx.Option) {
  					},
  				})
  			}),
