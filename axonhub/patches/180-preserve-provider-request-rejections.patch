@@ -8,7 +8,7 @@ Base-Commit: 19146b488d5bc4a442a20e36437450c1a511bd99
 
 --- a/llm/model.go
 +++ b/llm/model.go
-@@ -1085,6 +1085,26 @@ func (e ResponseError) Error() string {
+@@ -1104,6 +1104,26 @@ func (e ResponseError) Error() string {
  	return sb.String()
  }
  

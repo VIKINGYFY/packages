@@ -68,7 +68,7 @@ Subject: [PATCH] responses: select the continuation owner before ranking
  		return nil, fmt.Errorf("%w: all candidates exhausted", biz.ErrInternal)
 --- a/internal/server/orchestrator/responses_attempt.go
 +++ b/internal/server/orchestrator/responses_attempt.go
-@@ -8,6 +8,7 @@ import (
+@@ -9,6 +9,7 @@ import (
  
  	"github.com/tidwall/gjson"
  
@@ -76,7 +76,7 @@ Subject: [PATCH] responses: select the continuation owner before ranking
  	"github.com/looplj/axonhub/llm"
  	"github.com/looplj/axonhub/llm/httpclient"
  	"github.com/looplj/axonhub/llm/pipeline"
-@@ -152,41 +153,62 @@ func (c *responsesContinuation) loadOwne
+@@ -153,41 +154,62 @@ func (c *responsesContinuation) loadOwne
  	return nil
  }
  
@@ -157,7 +157,7 @@ Subject: [PATCH] responses: select the continuation owner before ranking
  }
  
  func (c *responsesContinuation) releaseRetention() {
-@@ -213,9 +235,6 @@ func prepareResponsesAttempt(ctx context
+@@ -214,9 +236,6 @@ func prepareResponsesAttempt(ctx context
  	if p.state.ResponsesContinuation == nil {
  		return request, nil
  	}
