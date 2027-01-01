@@ -360,7 +360,7 @@ Subject: [PATCH] responses: select the continuation owner before ranking
  )
  
  // selectCandidates creates a middleware that selects available channel model candidates for the model.
-@@ -62,6 +63,9 @@ func selectCandidates(inbound *Persisten
+@@ -65,6 +66,9 @@ func selectCandidates(inbound *Persisten
  		}
  
  		selector = WithStreamPolicySelector(selector)
@@ -370,7 +370,7 @@ Subject: [PATCH] responses: select the continuation owner before ranking
  
  		settings := inbound.state.settings()
  		gate := NewQuotaRoutingGate(quotaProvider, settings.QuotaRouting)
-@@ -83,10 +87,10 @@ func selectCandidates(inbound *Persisten
+@@ -86,10 +90,10 @@ func selectCandidates(inbound *Persisten
  		}
  
  		candidates, err := selector.Select(ctx, llmRequest)

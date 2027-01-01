@@ -124,7 +124,7 @@ Base-Commit: 19146b488d5bc4a442a20e36437450c1a511bd99
  	realResponses, err := openairesponses.NewOutboundTransformer("https://api.openai.com", "test-api-key")
 --- a/llm/transformer/openai/responses/outbound.go
 +++ b/llm/transformer/openai/responses/outbound.go
-@@ -487,10 +487,9 @@ func (t *OutboundTransformer) transformS
+@@ -489,10 +489,9 @@ func (t *OutboundTransformer) transformS
  
  	// Map a structured response-level error so callers classify it as the
  	// upstream failure instead of an empty response. Non-streaming responses

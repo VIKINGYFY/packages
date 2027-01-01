@@ -664,7 +664,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
 +}
 --- a/internal/server/orchestrator/candidates.go
 +++ b/internal/server/orchestrator/candidates.go
-@@ -682,6 +682,7 @@ func (s *SelectedChannelsSelector) Selec
+@@ -718,6 +718,7 @@ func (s *SelectedChannelsSelector) Selec
  
  // LoadBalancedSelector is a decorator that sorts candidates using load balancing strategies.
  type LoadBalancedSelector struct {
@@ -672,7 +672,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  	wrapped                 CandidateSelector
  	loadBalancer            *LoadBalancer
  	loadBalancers           map[string]*LoadBalancer
-@@ -793,49 +794,109 @@ func (s *LoadBalancedSelector) selectCan
+@@ -829,49 +830,109 @@ func (s *LoadBalancedSelector) selectCan
  		stickyID, stickyOK = s.resolveStickyChannelID(ctx, req, candidates)
  	}
  
@@ -2430,7 +2430,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  func newRealtimePerformanceRecord(target *RealtimeTarget, started time.Time, firstOutput *time.Time, completionTokens int64) *biz.PerformanceRecord {
 --- a/internal/server/orchestrator/realtime_routing_test.go
 +++ b/internal/server/orchestrator/realtime_routing_test.go
-@@ -52,27 +52,51 @@ func TestRealtimeCandidateSelectionAppli
+@@ -64,27 +64,51 @@ func TestRealtimeCandidateSelectionExclu
  }
  
  func TestRealtimeCircuitBreakerRecordsUpstreamFailuresAndSuccesses(t *testing.T) {
@@ -2526,7 +2526,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  	"fmt"
  
  	"github.com/samber/lo"
-@@ -66,7 +67,7 @@ func selectCandidates(inbound *Persisten
+@@ -69,7 +70,7 @@ func selectCandidates(inbound *Persisten
  		gate := NewQuotaRoutingGate(quotaProvider, settings.QuotaRouting)
  
  		if len(inbound.state.LoadBalancers) > 0 {
@@ -2535,7 +2535,7 @@ Subject: [PATCH] routing: recover models and preserve eligible fallback routes
  				selector,
  				inbound.state.LoadBalancers,
  				&settings.RetryPolicy,
-@@ -75,11 +76,19 @@ func selectCandidates(inbound *Persisten
+@@ -78,11 +79,19 @@ func selectCandidates(inbound *Persisten
  				&inbound.state.RoutingPolicy,
  				gate,
  			)
