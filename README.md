@@ -41,7 +41,7 @@
 | `magpie` | `20270101-r1` | [yetone/magpie](https://github.com/yetone/magpie) |
 | `miniupnpd-nftables` | `20261223-r2` | [miniupnp/miniupnp](https://github.com/miniupnp/miniupnp) |
 | `miniupnpd-iptables` | `20261223-r2` | [miniupnp/miniupnp](https://github.com/miniupnp/miniupnp) |
-| `sing-box` | `1.15.0_beta7-r1` | [SagerNet/sing-box](https://github.com/SagerNet/sing-box) |
+| `sing-box` | `1.15.0_beta8-r1` | [SagerNet/sing-box](https://github.com/SagerNet/sing-box) |
 
 ## 自动维护与手动编译
 
